@@ -2,6 +2,12 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 4:27 AM CDT — 4,070 functions proven; a 2× faster interpreter is being verified
+
+- **Main is at 4,070 of 21,054 (19.33%).** The newest one is a bit-packing helper that returns a full 64-bit value. A second engine decoded all 14 of its instructions, then checked a model of them against our C code on 200,000 random inputs, and they matched every time. Two more are approved and queued behind it, which would make 4,072.
+- **Speed:** we measured where the time goes. About 63% of our interpreter's time was spent in our own measuring layers wrapped around every instruction, not running the game. A new direct path skips those layers when nothing is measuring and keeps everything save points depend on. In a synthetic test it runs **2.19× faster**. Now we're checking it on a real save point, where the game's state has to come out byte-for-byte identical.
+- **Bigger speedup in progress:** our native code core already runs much faster than Python, but save points didn't work with it, so every long test boot used the slow path. Making save points work with the native core is being built now.
+
 ## 2026-10-05 3:50 AM CDT — Timer stall fixed and verified; scripted button presses for unattended boots
 
 - **The timer stall wasn't a real deadlock.** The game was waiting on a 250 ms timer while one of the helper chips kept working. Our deadlock detector counted that real progress as "stuck" and gave up too early. Fixed for every kind of timed wait we support. A second engine checked that real deadlocks are still caught, and that a 250 ms timeout fires at exactly 250 ms, not a tick early or late.
