@@ -2,6 +2,25 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 6:33 AM CDT — Actual source repair registered; copy checks refreshed on the right base
+
+- Return/constant-store repair now has committed scope4,071 atab8c18cf, main4,070 +1. Its canonical
+ evidence remains **one fixed address/outcome, DEGENERATE**; full64 result/native192 are not all-input proof.
+- Parent measured **union4,078 across five committed sets**, not one accepted head or branch headline:
+ comparator2/copy1/equality2/getter1/store1/repair1 are eight pending unique rows.
+
+## 2026-10-05 6:22 AM CDT — Another actual source repair: defined return restored, but canonical evidence has one fixed address
+
+- `0x0004f4a8` old void hypothesis hid a defined return. Actual repaired C accepts a numeric32-bit guest
+ destination, writes BE `FFFFC7C0`, returns the zero-extended address at **full64 bits**; original pointer type unknown.
+- Committed default4,000 candidatePASS/stubFAIL and isolated verified record are actual, but **one outcome /
+ one path / body1, constant-effect/DEGENERATE**: destination fixed0x30000800. Not strong/data-varied or all-input proof.
+ Separate native192/64 owned addresses check guards and full64 return without masks; still bounded.
+- Main stays4,070. New +1 counted publication is pending; previous measured union4,077 remains cross-branch,
+ not one accepted head; **do not call4,078 measured until the new row commits and set comparison runs**.
+- Another eq7 check is VACUOUS (real and stub both pass), no count. Failed paths preserved; no global blocker.
+ Source-only: lead's second-console probe, timers and movie-decoder frontier below remain unchanged.
+
 ## 2026-10-05 6:13 AM CDT — Movie stall narrowed: the game's clock stops, not a timeout loop; RPCS3 fix batch 2 passes review
 
 - **Movie stall, first measurement (not yet independently reviewed):** replaying boot 5 from its save reproduces the wall exactly.

@@ -18,7 +18,26 @@ approximate answers exactly. This is work in progress, not a playable release.
 Bring your own legally obtained copy. No game code, assets or keys are distributed.
 Screenshots document progress only.
 
-Last updated: 2026-10-05, 6:13 AM CDT
+Last updated: 2026-10-05, 6:33 AM CDT
+
+## 2026-10-05 6:33 AM CDT — Actual source repair registered; copy checks refreshed on the right base
+
+- Return/constant-store repair now has committed scope4,071 atab8c18cf, main4,070 +1. Its canonical
+ evidence remains **one fixed address/outcome, DEGENERATE**; full64 result/native192 are not all-input proof.
+- Parent measured **union4,078 across five committed sets**, not one accepted head or branch headline:
+ comparator2/copy1/equality2/getter1/store1/repair1 are eight pending unique rows.
+
+## 2026-10-05 6:22 AM CDT — Another actual source repair: defined return restored, but canonical evidence has one fixed address
+
+- `0x0004f4a8` old void hypothesis hid a defined return. Actual repaired C accepts a numeric32-bit guest
+ destination, writes BE `FFFFC7C0`, returns the zero-extended address at **full64 bits**; original pointer type unknown.
+- Committed default4,000 candidatePASS/stubFAIL and isolated verified record are actual, but **one outcome /
+ one path / body1, constant-effect/DEGENERATE**: destination fixed0x30000800. Not strong/data-varied or all-input proof.
+ Separate native192/64 owned addresses check guards and full64 return without masks; still bounded.
+- Main stays4,070. New +1 counted publication is pending; previous measured union4,077 remains cross-branch,
+ not one accepted head; **do not call4,078 measured until the new row commits and set comparison runs**.
+- Another eq7 check is VACUOUS (real and stub both pass), no count. Failed paths preserved; no global blocker.
+ Source-only: lead's second-console probe, timers and movie-decoder frontier below remain unchanged.
 
 ## 2026-10-05 6:13 AM CDT — Movie stall narrowed: the game's clock stops, not a timeout loop; RPCS3 fix batch 2 passes review
 
@@ -50,18 +69,6 @@ Last updated: 2026-10-05, 6:13 AM CDT
 - **Nine differences between a real PS3 and RPCS3**, each with exact example inputs. Rounding modes are ignored, NaN values get rewritten, an SPU instruction isn't implemented, and more. These become fixes in our public RPCS3 fork.
 - **The run took about one second** on the console, not the 20 minutes we guessed. A bigger probe (v2) is being built to cover every float and vector instruction the game uses, plus integer edge cases and per-instruction timing. It touches no saves, reads no personal data, and gets a safety review before release.
 - Details: [Hardware Probe Results](Hardware-Probe-Results).
-
-## 2026-10-05 5:12 AM CDT — Boot 5 gets further (233.8M, 4 frames), then the game keeps waiting on the movie decoder
-
-- **The timer fix worked on the real game:** boot 5 passed the old stop at 231.7M instructions and reached **233.8M with 4 frames shown**. Its save points landed at exactly the same instruction counts as the previous boots again, so runs stay reproducible.
-- **Then it stalled on the same wait:** the main thread keeps waiting on a 250 ms timer for the movie decoder (which runs on the PS3's helper chips). The most likely story is that the timeout fires, the game checks, the decoder isn't done, and it waits again. That's normal for a game, but our deadlock detector called it stuck after 35,094 rounds. The other possibility is that the decoder isn't getting enough time. We're measuring which from the save at 225.6M before changing anything.
-- **More functions approved:** two more are approved on top of main's 4,070 (and two more besides), so main reaches **4,072** when the next one merges.
-
-## 2026-10-05 4:58 AM CDT — Save points work with the fast native core; a second PS3 sends its hardware data
-
-- **Save points now work with our native code core.** That core already runs much faster than our Python interpreter, but save points only worked in Python, so every long test boot used the slow path. A save-and-resume on the native core now ends in exactly the same state as a run that never stopped. A second engine checked it independently: every register and memory byte survives the round trip, and loading a save under the wrong engine is refused. The first full boot on it is running now. Its time to the first save point will give the real speed number.
-- **A second console ran our hardware probe:** a slim **CECH-2001A**, which has the newer 45 nm Cell (our first was a fat 65 nm). In one run it recorded 2.07 million results across nine areas: vector and scalar estimates, the never-measured `vexptefp`/`vlogefp`, rounding and conversions, fused multiply-add, SPU floating point, and timing. Seven sections completed, one was partly skipped on purpose for safety, and one (console identity) is always skipped.
-- **First number from it:** the main CPU runs its simple test loop at about **1,600–1,800 instructions per microsecond**. Our hardware-timed clock had assumed 1,600, so the guess was close, and now it's measured. The full comparison (45 nm vs 65 nm, vs exact math, vs RPCS3) is running.
 
 ## Explore
 
