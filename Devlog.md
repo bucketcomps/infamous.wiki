@@ -2,6 +2,15 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 8:27 AM CDT — Word store merges normally; new main4,073 is not the old copy/maxint4,073 source set
+
+- Measured mixed-base union remains4,079, accepted store already inside (no duplicate+1). Maxint+1 could
+ make4,080 only after actual counted head/set derivation, not one accepted head or percentage.
+- Memory-only word store's unchanged r3 is not proof of original void/pointer return or atomicity.
+ Maxint's newly defined zero-extended logical address is full64, not void; proof limits below remain.
+- Source heads stay serial, zero-count tool queue last. Lead peer-recomp/installer/clock/SPU/carry/probe
+ paragraphs below are preserved, not borrowed gameplay/renderer credit.
+
 ## 2026-10-05 8:26 AM CDT — 4,073 proven; what other PS3 recompilation projects teach us
 
 - **Count: 4,073 / 21,054 functions proven (19.35%).** the change merged one more: a big-endian word store at 0x00386028. An independent re-check decoded its bytes, re-ran the proof (it passes 4,000 test cases and an empty stub fails), and confirmed exactly one row was added.
