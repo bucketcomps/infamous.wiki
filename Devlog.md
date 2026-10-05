@@ -2,6 +2,13 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 5:35 AM CDT — A second PS3 confirms our tables and finds 9 places RPCS3 is wrong
+
+- **The slim (45 nm Cell) matches our model built from the fat (65 nm):** 577,616 of 577,616 estimate results bit for bit. The hardware tables we measured hold across chip revisions.
+- **Nine differences between a real PS3 and RPCS3**, each with exact example inputs. Rounding modes are ignored, NaN values get rewritten, an SPU instruction isn't implemented, and more. These become fixes in our public RPCS3 fork.
+- **The run took about one second** on the console, not the 20 minutes we guessed. A bigger probe (v2) is being built to cover every float and vector instruction the game uses, plus integer edge cases and per-instruction timing. It touches no saves, reads no personal data, and gets a safety review before release.
+- Details: [Hardware Probe Results](Hardware-Probe-Results).
+
 ## 2026-10-05 5:12 AM CDT — Boot 5 gets further (233.8M, 4 frames), then the game keeps waiting on the movie decoder
 
 - **The timer fix worked on the real game:** boot 5 passed the old stop at 231.7M instructions and reached **233.8M with 4 frames shown**. Its save points landed at exactly the same instruction counts as the previous boots again, so runs stay reproducible.

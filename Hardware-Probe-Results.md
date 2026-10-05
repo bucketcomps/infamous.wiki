@@ -9,6 +9,33 @@ Real PS3 consoles running our open-toolchain test programs. Each run records exa
 
 Probe: https://github.com/bucketcomps/ps3-hwprobe
 
+## What the slim showed (reviewed)
+
+Producer: one agent; every number re-derived independently by a second engine (verdict: ACCEPT).
+
+- **Estimate tables hold across chip revisions.** All **577,616 / 577,616** `vrefp`/`vrsqrtefp` results from the 45 nm slim match the model built from the 65 nm fat, bit for bit, in both NJ modes, including 3,540 inputs the fat never saw.
+
+- **`vexptefp` / `vlogefp`, measured for the first time:** both are **2048-entry, 11-bit piecewise-linear table estimates**, not exact exp2/log2. The tables were fitted on half the records and predicted the other half perfectly (216,370 / 216,370 and 194,353 / 194,353). Worst error: 0.491% relative (exp), 0.00629 absolute (log). Tiny exp results flush to zero; NaN payloads are kept.
+
+- **Scalar estimates:** all 627,792 `fres`/`frsqrte` results match our model. The FPSCR **NI bit always reads back 0** on this console, even after writing 1 (cause, silicon or system software, unknown).
+
+- **Rounding, conversions, multiply-add:** hardware equals exact IEEE with the selected rounding mode in every non-NaN case.
+
+- **Timing:** timebase 79,799,809 Hz; screen refresh 59.933 Hz (not 60), no dropped frames. CPU speed depends heavily on the kind of code: ~1,760 instructions/µs for simple integer chains, ~880 vector, ~340 float chains, ~176 memory-bound.
+
+### Where RPCS3 differs from this console
+
+| Area | Real PS3 | RPCS3 today |
+|---|---|---|
+| FPSCR rounding mode | honoured by conversions and multiply-add | ignored (the instruction that sets it does nothing) |
+| Vector multiply-add NaN | passes the NaN's bit pattern through | replaces it with a generic NaN |
+| VCTUXS saturation flag | set only if the truncated value is negative | also set for small negatives like -0.5 |
+| vexptefp / vlogefp | table estimate | exact math |
+| Single-precision multiply-add | out-of-range operand gives NaN; full NaN payload | computes a number; narrows the payload |
+| SPU float math | truncates, extended range | rounds to nearest, host float rules |
+| SPU `fi` | measured behaviour | not implemented |
+| SPU double ops | denormal inputs flushed, one fixed NaN | host behaviour |
+
 ---
 
 Run received 2026-10-05. Whole-file SHA-256 `5f48a4e6…` (confirmed by owner's agent against the console sidecar).
