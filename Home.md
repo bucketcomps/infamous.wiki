@@ -18,7 +18,13 @@ approximate answers exactly. This is work in progress, not a playable release.
 Bring your own legally obtained copy. No game code, assets or keys are distributed.
 Screenshots document progress only.
 
-Last updated: 2026-10-05, 4:58 AM CDT
+Last updated: 2026-10-05, 5:12 AM CDT
+
+## 2026-10-05 5:12 AM CDT — Boot 5 gets further (233.8M, 4 frames), then the game keeps waiting on the movie decoder
+
+- **The timer fix worked on the real game:** boot 5 passed the old stop at 231.7M instructions and reached **233.8M with 4 frames shown**. Its save points landed at exactly the same instruction counts as the previous boots again, so runs stay reproducible.
+- **Then it stalled on the same wait:** the main thread keeps waiting on a 250 ms timer for the movie decoder (which runs on the PS3's helper chips). The most likely story is that the timeout fires, the game checks, the decoder isn't done, and it waits again. That's normal for a game, but our deadlock detector called it stuck after 35,094 rounds. The other possibility is that the decoder isn't getting enough time. We're measuring which from the save at 225.6M before changing anything.
+- **More functions approved:** two more are approved on top of main's 4,070 (and two more besides), so main reaches **4,072** when the next one merges.
 
 ## 2026-10-05 4:58 AM CDT — Save points work with the fast native core; a second PS3 sends its hardware data
 
@@ -43,19 +49,6 @@ Last updated: 2026-10-05, 4:58 AM CDT
 - **The timer stall wasn't a real deadlock.** The game was waiting on a 250 ms timer while one of the helper chips kept working. Our deadlock detector counted that real progress as "stuck" and gave up too early. Fixed for every kind of timed wait we support. A second engine checked that real deadlocks are still caught, and that a 250 ms timeout fires at exactly 250 ms, not a tick early or late.
 - **Boot 5 is running with that fix** to prove it on the real game past the old stopping point (231.7M instructions).
 - **Scripted button presses.** Controller, keyboard and mouse support has existed since Oct 1 (modelled on RPCS3's pad, keyboard and mouse code, PRs and ). What's new is an opt-in script that feeds the existing controller queue on a schedule, so an unattended boot can press START + X the way a player would. On a test boot the game read the controller every frame (about 1,087 reads by 468M instructions) and saw the scripted presses 344 times. Whether that skips the intro movie is being checked now.
-
-## 2026-10-05 3:45 AM CDT — More source banks land; independent pending branches are not one merged count
-
-- **Separate packing/equality source banks are pending:** unchanged packing code preserves its full
- 64-bit return; two equality helpers are reviewed only for low32 return bits. Their committed tests
- pass4,000 and fail same-signature stubs, with parent isolated verified/PASS records, not all-input proof.
- Rebased packing branch is **4,070**, its equality child **4,072**; these are distinct pending source sets.
-- **The leading copy/comparator publication is still integrating:** its latest committed interim count
- is **4,071**, while the copy row is working publication and earlier complete staged **4,072** is dated history.
- Latest measured committed cross-branch union is **4,074**; **4,075 is expected only after the copy-row
- count commit and another set comparison**, not a single accepted head or formal headline.
-- **No renderer progress is borrowed from source counts.** Strict **4/13 and 2/2/0/0**, `screenshot: null`.
- The lead's hardware-clock/vblank, save and public-probe context below remains intact.
 
 ## Explore
 
