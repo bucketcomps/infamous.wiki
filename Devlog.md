@@ -2,6 +2,17 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 9:28 AM CDT — Copy-only PR pushed on current main; fresh CI and independent review pending
+
+- Remote **1db72ece0a9301074486af0d1723ff85b2a9f4df**, actual baseMAIN32f verified.
+ Owned scope4,074=acceptedmain4,073+copy1, not accepted4,074. Allparent full ABI/rows retained.
+- New actualpull_request37324761187 binds exactHEAD1db/base32f, unitCI **in progress**;
+ fresh full40 independentlead recheck5996495395, not prior626 approval reused. No merge/labels/status changed.
+- Actual sourcebank/control/isolated record and native5/HMC36/gates pass. Numericguest32 destination,
+ hostsrc, low32 result only; canonicalNULLalias unobserved, finite evidence not all-input/type/byteMatch proof.
+- Acceptedmain4,073 postgreen; actualmixedseven-set union4,080 separately qualified, not one head/ratio.
+ Next source push held until this exact head passes serial gates; zero-count tool queue last.
+
 ## 2026-10-05 8:57 AM CDT — Render-first route resumed: four captured inFAMOUS draws are all depth-tested
 
 - **What this is:** a renderer test, not the game running. We captured real graphics commands from the opening scene while the game ran in RPCS3, and we are now feeding them to our own renderer. It proves our renderer draws inFAMOUS's real commands correctly. Our own boot producing those commands is a separate, later milestone.

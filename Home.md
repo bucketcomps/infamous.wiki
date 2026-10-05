@@ -20,7 +20,18 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 8:57 AM CDT
+Last updated: 2026-10-05 9:28 AM CDT
+
+## 2026-10-05 9:28 AM CDT — Copy-only PR pushed on current main; fresh CI and independent review pending
+
+- Remote **1db72ece0a9301074486af0d1723ff85b2a9f4df**, actual baseMAIN32f verified.
+ Owned scope4,074=acceptedmain4,073+copy1, not accepted4,074. Allparent full ABI/rows retained.
+- New actualpull_request37324761187 binds exactHEAD1db/base32f, unitCI **in progress**;
+ fresh full40 independentlead recheck5996495395, not prior626 approval reused. No merge/labels/status changed.
+- Actual sourcebank/control/isolated record and native5/HMC36/gates pass. Numericguest32 destination,
+ hostsrc, low32 result only; canonicalNULLalias unobserved, finite evidence not all-input/type/byteMatch proof.
+- Acceptedmain4,073 postgreen; actualmixedseven-set union4,080 separately qualified, not one head/ratio.
+ Next source push held until this exact head passes serial gates; zero-count tool queue last.
 
 ## 2026-10-05 8:57 AM CDT — Render-first route resumed: four captured inFAMOUS draws are all depth-tested
 
@@ -64,19 +75,6 @@ Last updated: 2026-10-05 8:57 AM CDT
 - None of them runs Sony's real SPU task system (SPURS) the way we do. They replace it, and Yakuza replaces the movie player with FFmpeg.
 - **The most useful lesson for our current wall:** Yakuza's runtime sends the "memory reservation lost" signal to waiting SPUs whenever the PPU writes to a reserved memory line. That's the signal our SPUs are waiting for, and a real-PS3 capture from CellGov confirms the PS3 does this. Our runtime is being checked for exactly that now.
 - **Planned (not built):** a bring-your-own-game installer. It reads your own disc or PSN copy, checks its version, extracts the assets, and lifts Sony's library code from your copy, so our downloads never contain anything copyrighted. Decryption keys are never shipped.
-
-## 2026-10-05 8:23 AM CDT — Another real C repair: maxint store and full64 defined return; canonical fixed address is limited proof
-
-- New0x0004f490 source repair models valid32 numeric guest destination/four BE7fffffff bytes and
- **full64 zero-extended address return**, no masks; old void hypothesis omitted a defined result.
-- Actual committed4,000 candidatePASS/stubFAIL +isolated verified record are **DEGENERATE one
- outcome/fixed address**, not strong/data-varied/all-input. Actual native192/64 low addresses verifies
- guards/full64 unmasked return; fixed-flags finite NO-MATCH28vs24 retained, not a global blocker.
-- Local scope4,073/main4,072+1, final committed publication pending. Measured mixed-base union stays4,079;
- 4,080 only prospective until counted head/set derivation, not one accepted head or ratio.
-- both unit lanes green/independent accepted, but parent's last protected-status check still missed
- a standalone full40 lead marker; recheck requested, no producer approval/status/merge fabricated.
- Later source heads held and require fresh main-complete authority after normal store merge.
 
 ## Explore
 
