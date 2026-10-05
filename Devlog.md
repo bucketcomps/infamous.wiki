@@ -2,6 +2,29 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 8:26 AM CDT — 4,073 proven; what other PS3 recompilation projects teach us
+
+- **Count: 4,073 / 21,054 functions proven (19.35%).** the change merged one more: a big-endian word store at 0x00386028. An independent re-check decoded its bytes, re-ran the proof (it passes 4,000 test cases and an empty stub fails), and confirmed exactly one row was added.
+- **Other PS3 recompilation projects, studied:** Yakuza: Dead Souls, Uncharted 3, Dragon Ball Z Budokai HD and PS3Native.
+- Only the Yakuza project has a real graphics-chip-to-PC-GPU path. It claims gameplay at 19–30 FPS, which we have not verified.
+- The Uncharted 3 and DBZ projects draw only debug shapes so far.
+- None of them runs Sony's real SPU task system (SPURS) the way we do. They replace it, and Yakuza replaces the movie player with FFmpeg.
+- **The most useful lesson for our current wall:** Yakuza's runtime sends the "memory reservation lost" signal to waiting SPUs whenever the PPU writes to a reserved memory line. That's the signal our SPUs are waiting for, and a real-PS3 capture from CellGov confirms the PS3 does this. Our runtime is being checked for exactly that now.
+- **Planned (not built):** a bring-your-own-game installer. It reads your own disc or PSN copy, checks its version, extracts the assets, and lifts Sony's library code from your copy, so our downloads never contain anything copyrighted. Decryption keys are never shipped.
+
+## 2026-10-05 8:23 AM CDT — Another real C repair: maxint store and full64 defined return; canonical fixed address is limited proof
+
+- New0x0004f490 source repair models valid32 numeric guest destination/four BE7fffffff bytes and
+ **full64 zero-extended address return**, no masks; old void hypothesis omitted a defined result.
+- Actual committed4,000 candidatePASS/stubFAIL +isolated verified record are **DEGENERATE one
+ outcome/fixed address**, not strong/data-varied/all-input. Actual native192/64 low addresses verifies
+ guards/full64 unmasked return; fixed-flags finite NO-MATCH28vs24 retained, not a global blocker.
+- Local scope4,073/main4,072+1, final committed publication pending. Measured mixed-base union stays4,079;
+ 4,080 only prospective until counted head/set derivation, not one accepted head or ratio.
+- both unit lanes green/independent accepted, but parent's last protected-status check still missed
+ a standalone full40 lead marker; recheck requested, no producer approval/status/merge fabricated.
+ Later source heads held and require fresh main-complete authority after normal store merge.
+
 ## 2026-10-05 8:02 AM CDT — Movie-stall fix accepted: the game's clock no longer freezes
 
 - **Root cause:** when every thread was asleep waiting on something, our runtime refused to move the game's clock forward to the next wake-up. A real PS3 just lets time pass. So time froze at 277.77 ms, even though a sleeping thread was due to wake 2.7 µs later, and our deadlock detector tripped at 233.78M instructions.

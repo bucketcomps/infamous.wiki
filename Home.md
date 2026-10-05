@@ -20,7 +20,30 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 8:02 AM CDT
+Last updated: 2026-10-05 8:26 AM CDT
+
+## 2026-10-05 8:26 AM CDT — 4,073 proven; what other PS3 recompilation projects teach us
+
+- **Count: 4,073 / 21,054 functions proven (19.35%).** the change merged one more: a big-endian word store at 0x00386028. An independent re-check decoded its bytes, re-ran the proof (it passes 4,000 test cases and an empty stub fails), and confirmed exactly one row was added.
+- **Other PS3 recompilation projects, studied:** Yakuza: Dead Souls, Uncharted 3, Dragon Ball Z Budokai HD and PS3Native.
+- Only the Yakuza project has a real graphics-chip-to-PC-GPU path. It claims gameplay at 19–30 FPS, which we have not verified.
+- The Uncharted 3 and DBZ projects draw only debug shapes so far.
+- None of them runs Sony's real SPU task system (SPURS) the way we do. They replace it, and Yakuza replaces the movie player with FFmpeg.
+- **The most useful lesson for our current wall:** Yakuza's runtime sends the "memory reservation lost" signal to waiting SPUs whenever the PPU writes to a reserved memory line. That's the signal our SPUs are waiting for, and a real-PS3 capture from CellGov confirms the PS3 does this. Our runtime is being checked for exactly that now.
+- **Planned (not built):** a bring-your-own-game installer. It reads your own disc or PSN copy, checks its version, extracts the assets, and lifts Sony's library code from your copy, so our downloads never contain anything copyrighted. Decryption keys are never shipped.
+
+## 2026-10-05 8:23 AM CDT — Another real C repair: maxint store and full64 defined return; canonical fixed address is limited proof
+
+- New0x0004f490 source repair models valid32 numeric guest destination/four BE7fffffff bytes and
+ **full64 zero-extended address return**, no masks; old void hypothesis omitted a defined result.
+- Actual committed4,000 candidatePASS/stubFAIL +isolated verified record are **DEGENERATE one
+ outcome/fixed address**, not strong/data-varied/all-input. Actual native192/64 low addresses verifies
+ guards/full64 unmasked return; fixed-flags finite NO-MATCH28vs24 retained, not a global blocker.
+- Local scope4,073/main4,072+1, final committed publication pending. Measured mixed-base union stays4,079;
+ 4,080 only prospective until counted head/set derivation, not one accepted head or ratio.
+- both unit lanes green/independent accepted, but parent's last protected-status check still missed
+ a standalone full40 lead marker; recheck requested, no producer approval/status/merge fabricated.
+ Later source heads held and require fresh main-complete authority after normal store merge.
 
 ## 2026-10-05 8:02 AM CDT — Movie-stall fix accepted: the game's clock no longer freezes
 
@@ -55,25 +78,6 @@ Last updated: 2026-10-05 8:02 AM CDT
 - **Bink movie trigger is now source-backed.** The controller script's "movie finished" trigger is tied to the `BinkOpen`/`BinkClose` sites decoded from the game binary. A reviewer at first rejected it on a misread address; we re-decoded the bytes, and it was accepted on re-review.
 - **Probe results are public.** Raw dumps from both volunteer consoles (a fat CECHL01 and a slim CECH-2001A) are now in the public probe repo, published with the volunteers' OK.
  Probe v2 adds OS clock and wake timing, audio and vblank timing, SPU atomics and more, and is in its final build. An opt-in "extended" probe for volunteers willing to risk a crash, but never saves or IDs, is next.
-
-## 2026-10-05 7:03 AM CDT — Main4,072 after comparator merge; more real C repair without borrowed gameplay proof
-
-- Copy626 both fresh correct-base lanes succeeded, but new accepted CMP2 requires a fresh parent-complete
- signature-set rebase. Copy-only earlye247 has allmain2773+copy1=2774; source/low32 contract unchanged,
- parent fresh control/record pending. Current4,073 publication is local preparation, not publication approval.
-- New `0x00379c48` actual C alignment fix models vector-store EA floor16: old code fails180/256 native
- cases. Actual canonical4,000/stubFAIL/isolated record remains **one outcome, constant-effect/DEGENERATE**,
- no canonical unaligned variation/all-input/type proof; memory-only no GPR-return claim.
-- Measured union stays4,078, comparator2 already inside it. Alignment+1 expected4,079 only after real
- counted commit/six-set derivation, not one accepted head. Serial actual source heads first; census+0 stays local.
-- Source counts don't borrow probe, frozen-clock, movie-decoder or renderer credit; lead's newest text is intact.
-
-## 2026-10-05 6:33 AM CDT — Actual source repair registered; copy checks refreshed on the right base
-
-- Return/constant-store repair now has committed scope4,071 atab8c18cf, main4,070 +1. Its canonical
- evidence remains **one fixed address/outcome, DEGENERATE**; full64 result/native192 are not all-input proof.
-- Parent measured **union4,078 across five committed sets**, not one accepted head or branch headline:
- comparator2/copy1/equality2/getter1/store1/repair1 are eight pending unique rows.
 
 ## Explore
 
