@@ -18,7 +18,18 @@ approximate answers exactly. This is work in progress, not a playable release.
 Bring your own legally obtained copy. No game code, assets or keys are distributed.
 Screenshots document progress only.
 
-Last updated: 2026-10-05, 5:35 AM CDT
+Last updated: 2026-10-05, 5:50 AM CDT
+
+## 2026-10-05 5:50 AM CDT — Main reaches4,070; direct-main rebases fixed; seven pending source rows are not one merged count
+
+- **More unchanged source separately banked:** equality2 plus full64 numeric getter00546688 gives child4,073;
+ getter reads source+72/adds128 modulo32/zero-extends64, not a proven host-pointer return. A separate memory-only
+ four-byte store00386028 is locally4,071; no original return type, GPR return or atomicity proof claimed.
+- **Measured pending union4,077** is a unique address-set comparison across committed snapshots, **not one
+ accepted head or a formal headline**. Seven pending rows: comparator2, copy1, equality2, getter1, store1.
+ Finite tests/failing stubs do not prove all inputs or original-source uniqueness. Strict4/13 and2/2/0/0 unchanged.
+- **Hardware/runtime stays separate:** the newest second-console probe results, timer fix and movie-decoder
+ waiting frontier below remain intact; these source banks earn no renderer/gameplay/save/frame credit.
 
 ## 2026-10-05 5:35 AM CDT — A second PS3 confirms our tables and finds 9 places RPCS3 is wrong
 
@@ -44,12 +55,6 @@ Last updated: 2026-10-05, 5:35 AM CDT
 - **Measured on a real save point:** the new direct path runs **1.15–1.2× faster** on the game, not the 2.19× a synthetic test showed. We ran old and new side by side three times on the same 5-million-instruction stretch. The game's state came out **byte-for-byte identical** in all six runs, across 15 separate parts of it. A second engine reviewed the code and found no way to make it skip a measurement that's switched on.
 - **Why less than promised:** this stretch is the game waiting in a tight loop for the video decoder, and that part of the code doesn't benefit as much. The machine was also busy with several test boots at once, which slows every run.
 - **The bigger lever is next:** save points now work with our native code core, which ran about 8× faster than Python in earlier sampling. A full boot on it is running now. That's the number that matters, and we'll post it when it reaches its first save point.
-
-## 2026-10-05 4:27 AM CDT — 4,070 functions proven; a 2× faster interpreter is being verified
-
-- **Main is at 4,070 of 21,054 (19.33%).** The newest one is a bit-packing helper that returns a full 64-bit value. A second engine decoded all 14 of its instructions, then checked a model of them against our C code on 200,000 random inputs, and they matched every time. Two more are approved and queued behind it, which would make 4,072.
-- **Speed:** we measured where the time goes. About 63% of our interpreter's time was spent in our own measuring layers wrapped around every instruction, not running the game. A new direct path skips those layers when nothing is measuring and keeps everything save points depend on. In a synthetic test it runs **2.19× faster**. Now we're checking it on a real save point, where the game's state has to come out byte-for-byte identical.
-- **Bigger speedup in progress:** our native code core already runs much faster than Python, but save points didn't work with it, so every long test boot used the slow path. Making save points work with the native core is being built now.
 
 ## Explore
 

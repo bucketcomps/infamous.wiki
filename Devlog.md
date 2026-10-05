@@ -2,6 +2,17 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 5:50 AM CDT — Main reaches4,070; direct-main rebases fixed; seven pending source rows are not one merged count
+
+- **More unchanged source separately banked:** equality2 plus full64 numeric getter00546688 gives child4,073;
+ getter reads source+72/adds128 modulo32/zero-extends64, not a proven host-pointer return. A separate memory-only
+ four-byte store00386028 is locally4,071; no original return type, GPR return or atomicity proof claimed.
+- **Measured pending union4,077** is a unique address-set comparison across committed snapshots, **not one
+ accepted head or a formal headline**. Seven pending rows: comparator2, copy1, equality2, getter1, store1.
+ Finite tests/failing stubs do not prove all inputs or original-source uniqueness. Strict4/13 and2/2/0/0 unchanged.
+- **Hardware/runtime stays separate:** the newest second-console probe results, timer fix and movie-decoder
+ waiting frontier below remain intact; these source banks earn no renderer/gameplay/save/frame credit.
+
 ## 2026-10-05 5:35 AM CDT — A second PS3 confirms our tables and finds 9 places RPCS3 is wrong
 
 - **The slim (45 nm Cell) matches our model built from the fat (65 nm):** 577,616 of 577,616 estimate results bit for bit. The hardware tables we measured hold across chip revisions.
