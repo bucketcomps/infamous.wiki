@@ -20,7 +20,20 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 10:09 AM CDT
+Last updated: 2026-10-05 10:55 AM CDT
+
+## 2026-10-05 10:55 AM CDT — First depth-tested 3D draw through our own renderer (captured replay)
+
+- **What it is:** four real draw calls from inFAMOUS's opening scene (Zeke's head and hair), captured while the game ran in RPCS3, then **drawn by our own native renderer** (Vulkan, our code), with each draw's own depth, stencil, blend and cull state.
+- **It's real 3D:** the hair is a projective 3D mesh using the captured camera constants, and **the depth test is effective**. The mesh depth-sorts itself correctly: with the depth test off, 9,211 pixels come out different, and the GPU rejected 9,259 hidden fragments of the hair behind its own nearer layers.
+- **What our renderer needed:** all 112 fragment-shader instructions of these draws (including texture sampling), the game's **compressed DXT textures with all 134 mip levels** (the smallest levels recovered from the game's own asset file with a byte-for-byte proof), and depth plus stencil with per-draw settings.
+- **Honest limits:**
+- This is a **captured replay**, not the game running, and not our boot producing it.
+- The buffers start cleared, so it is not the game's exact frame.
+- The fourth draw produced no visible pixels yet; cause unknown.
+- No renderer credit is counted.
+- **Independently reviewed (ACCEPT):** every number was recomputed from the images, a re-run was byte-identical, and nothing was synthesized. The reviewer also corrected our first explanation: the occlusion is the hair mesh hiding itself, not the head hiding the hair.
+- **Next:** replay the whole frame (the 536 earlier draws), and keep pushing our own boot toward producing draws like this itself.
 
 ## 2026-10-05 10:09 AM CDT — Real PS3 timing measured: our clock fix was the right shape, now with real numbers
 
@@ -76,20 +89,6 @@ Last updated: 2026-10-05 10:09 AM CDT
 - **Reviewed:** the capture tool's draw-state export was independently checked. It is off by default and changes nothing when off. Each draw's state is copied at the moment of that draw, never borrowed from another.
 - **Next:** our native renderer is drawing those four with depth testing, plus a control run with depth testing switched off, to prove the depth test really changes the picture.
 - **Boot:** a longer boot run with today's clock and SPU-wake fixes is underway. An earlier attempt was lost because we edited its files mid-run, and the safety check correctly refused to save.
-
-## 2026-10-05 8:48 AM CDT — Main4,073 both post-merge green; measured union4,080 is seven mixed-base source sets, not one head
-
-- Current-main copydf307d/0797 now actually banked4,000/stubFAIL +isolated verified/data-varied record,
- exactmain2774+copy1; scoped4,074/new remote review remains held, no oldhead approval reuse.
-- Parent measured **4,080 unique registered addresses across seven committed source snapshots**
- (store122/copyf5/getter37ad/returnab8/alignmentc2/equalitye638/maxint3e5156), explicitly mixed927/f4 bases.
- Actual max counted commit/set derivation supersedes old “prospective4,080”; not latest-main seven heads,
- an accepted4,080 head/global ratio or extra+1 for the already-unioned accepted store.
-- Current-main maxint's full64 guestlogicaladdress return/stub-ret+memory failure/isolated record is
- **DEGENERATE one fixed address/outcome**, notBOOL/UINT narrowing, strong or address-varied proof.
- Native192/oldvoidmemory-only passes/fixedflagNO-MATCH28vs24 remain bounded, no type/hardware proof.
-- Source bank refresh isn't new-code double credit; later heads stay serial, zero-count queue last.
- Lead's peer-recomp/installer/clock/SPU/probe/carry text below remains untouched; no source-borrowed frames.
 
 ## Explore
 
