@@ -2,6 +2,19 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 7:32 AM CDT — Main4,072 both post-merge lanes green; actual source-set union4,079 is not one head
+
+- Current-main copy e247/42eb now has actual committed4,000/stubFAIL +isolated verified/data-varied record,
+ native5/HMC34/pins3+1 passed. Scope4,073 remains local until source serial slot/new CI/lead review.
+- Parent measured **4,079 across six committed source address sets**, explicitly mixed dated bases:
+ comparator685/copy626/getter37ad/oldstore/return-repairab8/count-committed alignmentf9ea.
+ Not six latest new-main signatures, not an accepted4,079 head or rewritten branch numerator.
+- New-main ordinary memory-only store is now remotely122d5f74/baseMAIN927 with exact CI **in progress**;
+ later source pushes wait. Alignment pure-memory evidence remains **DEGENERATE one outcome**, native256
+ covers all16 low4 bits/old180 mismatches but not all-input/canonical unaligned variation.
+- Newly main comparator2 was already in union; no extra+2. Seven pending above currentmain4,072;
+ zero-count tools aren't source progress. Strict4/13 and2/2/0/0 unchanged; carry/probe/Bink entries intact.
+
 ## 2026-10-05 7:05 AM CDT — Carry-flag bug fixed in every CPU model; probe data now public
 
 - **XER carry fixed everywhere.** An audit found that our CPU models mishandled the carry flag on the add/subtract-with-carry and shift instructions. That covers the boot interpreter, the C interpreter, the native core and the C generator.

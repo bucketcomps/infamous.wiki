@@ -18,7 +18,20 @@ approximate answers exactly. This is work in progress, not a playable release.
 Bring your own legally obtained copy. No game code, assets or keys are distributed.
 Screenshots document progress only.
 
-Last updated: 2026-10-05 7:05 AM CDT
+Last updated: 2026-10-05 7:32 AM CDT
+
+## 2026-10-05 7:32 AM CDT — Main4,072 both post-merge lanes green; actual source-set union4,079 is not one head
+
+- Current-main copy e247/42eb now has actual committed4,000/stubFAIL +isolated verified/data-varied record,
+ native5/HMC34/pins3+1 passed. Scope4,073 remains local until source serial slot/new CI/lead review.
+- Parent measured **4,079 across six committed source address sets**, explicitly mixed dated bases:
+ comparator685/copy626/getter37ad/oldstore/return-repairab8/count-committed alignmentf9ea.
+ Not six latest new-main signatures, not an accepted4,079 head or rewritten branch numerator.
+- New-main ordinary memory-only store is now remotely122d5f74/baseMAIN927 with exact CI **in progress**;
+ later source pushes wait. Alignment pure-memory evidence remains **DEGENERATE one outcome**, native256
+ covers all16 low4 bits/old180 mismatches but not all-input/canonical unaligned variation.
+- Newly main comparator2 was already in union; no extra+2. Seven pending above currentmain4,072;
+ zero-count tools aren't source progress. Strict4/13 and2/2/0/0 unchanged; carry/probe/Bink entries intact.
 
 ## 2026-10-05 7:05 AM CDT — Carry-flag bug fixed in every CPU model; probe data now public
 
@@ -61,19 +74,6 @@ Last updated: 2026-10-05 7:05 AM CDT
  not one accepted head; **do not call4,078 measured until the new row commits and set comparison runs**.
 - Another eq7 check is VACUOUS (real and stub both pass), no count. Failed paths preserved; no global blocker.
  Source-only: lead's second-console probe, timers and movie-decoder frontier below remain unchanged.
-
-## 2026-10-05 6:13 AM CDT — Movie stall narrowed: the game's clock stops, not a timeout loop; RPCS3 fix batch 2 passes review
-
-- **Movie stall, first measurement (not yet independently reviewed):** replaying boot 5 from its save reproduces the wall exactly.
- The main thread gets **zero** wait timeouts and does receive the movie player's signal at 251.018 ms.
- Then guest time **freezes at 277.766 ms** while the SPU is parked, even though the movie player's next wake-up is only 2.7 µs away.
- So the leading suspect is now our idle-time advance refusing to move the clock, not starved SPUs or a lost signal. The fix is in progress.
-- **RPCS3 fix batch 2 (8 files: NaN handling, XER carry, vector ops):** an independent reviewer re-ran the arithmetic and returned **ACCEPT with conditions**.
- Open conditions: one vector-sum lane fix is correct per the ISA but not yet shown on hardware, and NaN priority is ISA-text-only.
- Build and speed check before commit (the rule: never slower than stock).
-- **Probe v2 is built** (15,810,888 records, about 1 GB output, writes one new file in /dev_hdd0/tmp only). Not released yet:
- the remaining coverage and a separate safety review of the source and disassembly come first.
-- A host power-off at 6:05 AM stopped the running jobs. All in-progress work was saved and every job was resumed from where it stopped.
 
 ## Explore
 
