@@ -20,7 +20,21 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 8:27 AM CDT
+Last updated: 2026-10-05 8:48 AM CDT
+
+## 2026-10-05 8:48 AM CDT — Main4,073 both post-merge green; measured union4,080 is seven mixed-base source sets, not one head
+
+- Current-main copydf307d/0797 now actually banked4,000/stubFAIL +isolated verified/data-varied record,
+ exactmain2774+copy1; scoped4,074/new remote review remains held, no oldhead approval reuse.
+- Parent measured **4,080 unique registered addresses across seven committed source snapshots**
+ (store122/copyf5/getter37ad/returnab8/alignmentc2/equalitye638/maxint3e5156), explicitly mixed927/f4 bases.
+ Actual max counted commit/set derivation supersedes old “prospective4,080”; not latest-main seven heads,
+ an accepted4,080 head/global ratio or extra+1 for the already-unioned accepted store.
+- Current-main maxint's full64 guestlogicaladdress return/stub-ret+memory failure/isolated record is
+ **DEGENERATE one fixed address/outcome**, notBOOL/UINT narrowing, strong or address-varied proof.
+ Native192/oldvoidmemory-only passes/fixedflagNO-MATCH28vs24 remain bounded, no type/hardware proof.
+- Source bank refresh isn't new-code double credit; later heads stay serial, zero-count queue last.
+ Lead's peer-recomp/installer/clock/SPU/probe/carry text below remains untouched; no source-borrowed frames.
 
 ## 2026-10-05 8:27 AM CDT — Word store merges normally; new main4,073 is not the old copy/maxint4,073 source set
 
@@ -63,19 +77,6 @@ Last updated: 2026-10-05 8:27 AM CDT
 - **Next wall, a lead:** at that cap, every SPU is parked waiting for a "memory reservation lost" signal on one address. On a real PS3, another core writing to that memory line sends it. A longer boot (to 600M instructions) is running now to see whether that signal ever arrives.
 - **the change accepted by the lead:** one more proven function (a word store at 0x00386028). The count goes to **4,073 / 21,054 (19.35%)** once it merges.
 - **New outside resources being used:** RPCS3's ps3autotests (test programs with output recorded on a real PS3, now being run through our runtime), Sony's open-source Vector Math library (checking whether the game uses it), and CellGov (another team's deterministic PS3 interpreter with real-console test captures).
-
-## 2026-10-05 7:32 AM CDT — Main4,072 both post-merge lanes green; actual source-set union4,079 is not one head
-
-- Current-main copy e247/42eb now has actual committed4,000/stubFAIL +isolated verified/data-varied record,
- native5/HMC34/pins3+1 passed. Scope4,073 remains local until source serial slot/new CI/lead review.
-- Parent measured **4,079 across six committed source address sets**, explicitly mixed dated bases:
- comparator685/copy626/getter37ad/oldstore/return-repairab8/count-committed alignmentf9ea.
- Not six latest new-main signatures, not an accepted4,079 head or rewritten branch numerator.
-- New-main ordinary memory-only store is now remotely122d5f74/baseMAIN927 with exact CI **in progress**;
- later source pushes wait. Alignment pure-memory evidence remains **DEGENERATE one outcome**, native256
- covers all16 low4 bits/old180 mismatches but not all-input/canonical unaligned variation.
-- Newly main comparator2 was already in union; no extra+2. Seven pending above currentmain4,072;
- zero-count tools aren't source progress. Strict4/13 and2/2/0/0 unchanged; carry/probe/Bink entries intact.
 
 ## Explore
 

@@ -2,6 +2,20 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 8:48 AM CDT — Main4,073 both post-merge green; measured union4,080 is seven mixed-base source sets, not one head
+
+- Current-main copydf307d/0797 now actually banked4,000/stubFAIL +isolated verified/data-varied record,
+ exactmain2774+copy1; scoped4,074/new remote review remains held, no oldhead approval reuse.
+- Parent measured **4,080 unique registered addresses across seven committed source snapshots**
+ (store122/copyf5/getter37ad/returnab8/alignmentc2/equalitye638/maxint3e5156), explicitly mixed927/f4 bases.
+ Actual max counted commit/set derivation supersedes old “prospective4,080”; not latest-main seven heads,
+ an accepted4,080 head/global ratio or extra+1 for the already-unioned accepted store.
+- Current-main maxint's full64 guestlogicaladdress return/stub-ret+memory failure/isolated record is
+ **DEGENERATE one fixed address/outcome**, notBOOL/UINT narrowing, strong or address-varied proof.
+ Native192/oldvoidmemory-only passes/fixedflagNO-MATCH28vs24 remain bounded, no type/hardware proof.
+- Source bank refresh isn't new-code double credit; later heads stay serial, zero-count queue last.
+ Lead's peer-recomp/installer/clock/SPU/probe/carry text below remains untouched; no source-borrowed frames.
+
 ## 2026-10-05 8:27 AM CDT — Word store merges normally; new main4,073 is not the old copy/maxint4,073 source set
 
 - Measured mixed-base union remains4,079, accepted store already inside (no duplicate+1). Maxint+1 could
