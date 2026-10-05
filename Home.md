@@ -18,7 +18,13 @@ approximate answers exactly. This is work in progress, not a playable release.
 Bring your own legally obtained copy. No game code, assets or keys are distributed.
 Screenshots document progress only.
 
-Last updated: 2026-10-05, 3:12 AM CDT
+Last updated: 2026-10-05, 3:26 AM CDT
+
+## 2026-10-05 3:26 AM CDT — 10 more functions proven: 4,069
+
+- **Main is at 4,069 of 21,054 (19.33%).** These ten were checked a different way than usual: the inputs and outputs of each function were reviewed by hand from its machine code, because the automatic tool refused their shape. A second engine then re-ran every one twice against the original game code and against a do-nothing stub. The real function passed and the stub failed every time.
+- **Honest limits, published with them:** six of the ten have branches and one has a loop, so "passes 4,000 tests" means the paths we exercised, not every possible input. Four only ever take one path in testing, so the check proves they aren't empty stubs, not that they're complete.
+- **Next in line:** three more (+3) are approved on content and waiting to be updated against the latest main, and one more (+1) is newly submitted.
 
 ## 2026-10-05 3:12 AM CDT — Screen-refresh stall fixed on the real game; the next stall is a timer; 4,059 proven
 
@@ -51,13 +57,6 @@ Last updated: 2026-10-05, 3:12 AM CDT
 - The "frozen" picture is the Sony card's long still section (frames ~24 to ~140 are nearly identical). At this pace the movie needs about 5 billion more instructions to finish: roughly a day of run time.
 - **Why so slow:** the game draws about 55 screen refreshes per movie frame, where a real PS3 draws 2, so the video runs ~27× slower than the game's own clock. Something is pacing the movie: either the video decoding (which seems to run on just one helper chip) or the sound clock the movie syncs to. That's the next thing to measure.
 - **Save points proven end to end at full size:** a fresh process resumed from the 500M save and saved again at 600M.
-
-## 2026-10-04 6:49 PM CDT — Correction: the boot stalls *inside* the splash movie, before the Sucker Punch logo
-
-- **What I got wrong at 6:33 PM:** I said the game "finishes the intro movie, then holds its last frame" and that "the Sucker Punch logo comes next". Measuring the movie file itself shows that's wrong. `splash_america.bik` is **one** 11.8-second movie (353 frames): the Sony card for the first ~5 seconds, then a white flash, a star burst, and the **Sucker Punch logo** for the rest. Our boot never shows any of the Sucker Punch half.
-- So the picture we're stuck on is **not** the movie's ending. Playback stops partway through and keeps showing a Sony-card frame.
-- **Not a lock deadlock.** A separate investigation (reviewer, read-only) traced the game's code and RPCS3's reference run: the Bink sound/file threads polling a held lock is **normal** (RPCS3 does the same), and our lock and condition models check out. The real difference is that the game's movie player never reaches its "movie finished" exit, which fits a movie that never finishes decoding.
-- **Next:** find out why decoding stops around the white flash, using the save points (no two-hour reboot needed).
 
 ## Explore
 
