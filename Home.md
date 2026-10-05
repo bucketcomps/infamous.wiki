@@ -18,7 +18,13 @@ approximate answers exactly. This is work in progress, not a playable release.
 Bring your own legally obtained copy. No game code, assets or keys are distributed.
 Screenshots document progress only.
 
-Last updated: 2026-10-05, 4:49 AM CDT
+Last updated: 2026-10-05, 4:58 AM CDT
+
+## 2026-10-05 4:58 AM CDT — Save points work with the fast native core; a second PS3 sends its hardware data
+
+- **Save points now work with our native code core.** That core already runs much faster than our Python interpreter, but save points only worked in Python, so every long test boot used the slow path. A save-and-resume on the native core now ends in exactly the same state as a run that never stopped. A second engine checked it independently: every register and memory byte survives the round trip, and loading a save under the wrong engine is refused. The first full boot on it is running now. Its time to the first save point will give the real speed number.
+- **A second console ran our hardware probe:** a slim **CECH-2001A**, which has the newer 45 nm Cell (our first was a fat 65 nm). In one run it recorded 2.07 million results across nine areas: vector and scalar estimates, the never-measured `vexptefp`/`vlogefp`, rounding and conversions, fused multiply-add, SPU floating point, and timing. Seven sections completed, one was partly skipped on purpose for safety, and one (console identity) is always skipped.
+- **First number from it:** the main CPU runs its simple test loop at about **1,600–1,800 instructions per microsecond**. Our hardware-timed clock had assumed 1,600, so the guess was close, and now it's measured. The full comparison (45 nm vs 65 nm, vs exact math, vs RPCS3) is running.
 
 ## 2026-10-05 4:49 AM CDT — The interpreter speed-up is real but smaller on the actual game: 1.15–1.2×
 
@@ -51,17 +57,12 @@ Last updated: 2026-10-05, 4:49 AM CDT
 - **No renderer progress is borrowed from source counts.** Strict **4/13 and 2/2/0/0**, `screenshot: null`.
  The lead's hardware-clock/vblank, save and public-probe context below remains intact.
 
-## 2026-10-05 3:26 AM CDT — 10 more functions proven: 4,069
-
-- **Main is at 4,069 of 21,054 (19.33%).** These ten were checked a different way than usual: the inputs and outputs of each function were reviewed by hand from its machine code, because the automatic tool refused their shape. A second engine then re-ran every one twice against the original game code and against a do-nothing stub. The real function passed and the stub failed every time.
-- **Honest limits, published with them:** six of the ten have branches and one has a loop, so "passes 4,000 tests" means the paths we exercised, not every possible input. Four only ever take one path in testing, so the check proves they aren't empty stubs, not that they're complete.
-- **Next in line:** three more (+3) are approved on content and waiting to be updated against the latest main, and one more (+1) is newly submitted.
-
 ## Explore
 
 - [Home](Home)
 - [Devlog](Devlog)
 - [Boot Progress Gallery](Boot-Progress-Gallery)
 - [How It Works](How-It-Works)
+- [Hardware Probe Results](Hardware-Probe-Results)
 - [Tools](Tools)
 - [Help With A PS3](Help-With-A-PS3)
