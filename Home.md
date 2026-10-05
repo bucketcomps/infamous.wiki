@@ -20,7 +20,17 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 11:45 AM CDT
+Last updated: 2026-10-05 12:05 PM CDT
+
+## 2026-10-05 12:05 PM CDT — Our clock now runs on real PS3 timing; extended probe built, in safety review
+
+- **the change merged** (`b7af964`, main CI green before merge). Our runtime's game clock now uses timing **measured on a real PS3** (the volunteer's CECH-2001A, probe v2) instead of guesses:
+- a sleep runs 7–8 µs long and never short;
+- a 250 ms timed wait ends at 250.014–250.023 ms;
+- a woken thread starts 8–12 µs later (3–8 µs if it outranks the waker).
+ Every number in the code cites the probe record it came from.
+- **It isn't released yet.** An independent safety review is running now: an import/syscall audit, a file-path audit, and a headless emulator run. The run must show on-screen progress the whole way, because a black screen is an automatic fail. It goes to the volunteer only after that passes.
+- **Next PR:** the light-weight condition variable fix (`sys_lwcond_t` layout: mutex at +0, queue id at +4, 8 bytes). It waits its turn for CI.
 
 ## 2026-10-05 11:45 AM CDT — Another defined-return source bank and a full-width correction; mixed-set count is not one accepted head
 
@@ -71,28 +81,6 @@ Last updated: 2026-10-05 11:45 AM CDT
 - **Our exact stall shape doesn't stall on hardware.** A thread sleeping 3 µs at a time while the main thread waits 250 ms on an lwcond keeps waking about every 10 µs. That confirms today's fix: when everything is waiting, time must advance to the *earliest* wake-up.
 - **Next:** our runtime's hardware-clock mode is being changed to use these measured values instead of guesses. Every constant cites the exact probe records it came from.
 - **the change merged:** the carry and `dcbz` fixes across every CPU model are on main (no count change). The clock-fix and SPU-wake PR is queued for CI.
-
-## 2026-10-05 9:58 AM CDT — First real-PS3 run of probe v2: 6½ minutes, 1.1 GB of hardware data
-
-- **What came back:**
-- the six PPU instruction sections, about **14.8 million results**;
-- the PPU integer/flag addendum, **396,571 results**;
-- pad timing;
-- **4,136 measurements of the PS3 OS's clock, sleep, timeout and wake behaviour**, the exact questions behind our stuck intro movie. They are being analysed now.
-- The timebase measured again at **79.8 MHz**.
-- **One real bug in the probe, found on hardware:** the SPU float test used `dfceq`, a double-precision compare that exists on IBM's later **PowerXCell 8i** chip but **not on the PS3's Cell**. The PS3's SPU stopped there, and RPCS3 independently flags the same instruction as invalid. That's a hardware fact worth knowing, but the probe shouldn't have included it, and the next version drops it. A knock-on SPU section also failed.
-- **Lessons for the next version:**
-- the screen stays **black** for the whole run, which looked like a failure. Next time it shows progress text without changing any video settings;
-- the output is **1.1 GB**, too big to share easily. Next time it compresses on the console.
-- **Coming next: an opt-in "extended" probe**, now being built:
-- Sony's real SPU task system (SPURS);
-- every system call inFAMOUS imports;
-- graphics-chip test scenes, audio, OS limits, and CPU-versus-SPU atomic fairness.
-- **Other progress today:**
-- **4,073 functions proven (19.35%).**
-- The carry-flag fix is in final CI.
-- A **C++ compiler** for the game's GCC 4.1.1 toolchain was built and reviewed (a first vtable thunk matches byte-for-byte).
-- The captured opening-scene draws are confirmed as **real 3D geometry with depth testing**, and our renderer is being taught their compressed textures.
 
 ## Explore
 

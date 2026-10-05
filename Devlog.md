@@ -2,6 +2,16 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 12:05 PM CDT — Our clock now runs on real PS3 timing; extended probe built, in safety review
+
+- **the change merged** (`b7af964`, main CI green before merge). Our runtime's game clock now uses timing **measured on a real PS3** (the volunteer's CECH-2001A, probe v2) instead of guesses:
+- a sleep runs 7–8 µs long and never short;
+- a 250 ms timed wait ends at 250.014–250.023 ms;
+- a woken thread starts 8–12 µs later (3–8 µs if it outranks the waker).
+ Every number in the code cites the probe record it came from.
+- **It isn't released yet.** An independent safety review is running now: an import/syscall audit, a file-path audit, and a headless emulator run. The run must show on-screen progress the whole way, because a black screen is an automatic fail. It goes to the volunteer only after that passes.
+- **Next PR:** the light-weight condition variable fix (`sys_lwcond_t` layout: mutex at +0, queue id at +4, 8 bytes). It waits its turn for CI.
+
 ## 2026-10-05 11:45 AM CDT — Another defined-return source bank and a full-width correction; mixed-set count is not one accepted head
 
 - Alreadycounted0x0053ecf0 **+0 quality**: actualbody storeslow32 but returns allincoming scalar64.
