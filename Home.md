@@ -18,7 +18,26 @@ approximate answers exactly. This is work in progress, not a playable release.
 Bring your own legally obtained copy. No game code, assets or keys are distributed.
 Screenshots document progress only.
 
-Last updated: 2026-10-05, 3:26 AM CDT
+Last updated: 2026-10-05, 3:50 AM CDT
+
+## 2026-10-05 3:50 AM CDT — Timer stall fixed and verified; scripted button presses for unattended boots
+
+- **The timer stall wasn't a real deadlock.** The game was waiting on a 250 ms timer while one of the helper chips kept working. Our deadlock detector counted that real progress as "stuck" and gave up too early. Fixed for every kind of timed wait we support. A second engine checked that real deadlocks are still caught, and that a 250 ms timeout fires at exactly 250 ms, not a tick early or late.
+- **Boot 5 is running with that fix** to prove it on the real game past the old stopping point (231.7M instructions).
+- **Scripted button presses.** Controller, keyboard and mouse support has existed since Oct 1 (modelled on RPCS3's pad, keyboard and mouse code, PRs and ). What's new is an opt-in script that feeds the existing controller queue on a schedule, so an unattended boot can press START + X the way a player would. On a test boot the game read the controller every frame (about 1,087 reads by 468M instructions) and saw the scripted presses 344 times. Whether that skips the intro movie is being checked now.
+
+## 2026-10-05 3:45 AM CDT — More source banks land; independent pending branches are not one merged count
+
+- **Separate packing/equality source banks are pending:** unchanged packing code preserves its full
+ 64-bit return; two equality helpers are reviewed only for low32 return bits. Their committed tests
+ pass4,000 and fail same-signature stubs, with parent isolated verified/PASS records, not all-input proof.
+ Rebased packing branch is **4,070**, its equality child **4,072**; these are distinct pending source sets.
+- **The leading copy/comparator publication is still integrating:** its latest committed interim count
+ is **4,071**, while the copy row is working publication and earlier complete staged **4,072** is dated history.
+ Latest measured committed cross-branch union is **4,074**; **4,075 is expected only after the copy-row
+ count commit and another set comparison**, not a single accepted head or formal headline.
+- **No renderer progress is borrowed from source counts.** Strict **4/13 and 2/2/0/0**, `screenshot: null`.
+ The lead's hardware-clock/vblank, save and public-probe context below remains intact.
 
 ## 2026-10-05 3:26 AM CDT — 10 more functions proven: 4,069
 
@@ -41,22 +60,6 @@ Last updated: 2026-10-05, 3:26 AM CDT
 - **Getting past the intros:** a new controller-script feature presses START and X the way a player would, starting from a save point, to skip the movies and head for the first 3D scene.
 - **Busy-wait shortcut hung** after ~200M instructions, so it stays off.
 - **Public now:** this site and wiki, our RPCS3 fork [rpcs3-repro](https://github.com/deucebucket/rpcs3-repro), and a [PS3 hardware probe](https://github.com/bucketcomps/ps3-hwprobe): one run on a HEN/CFW console records what its Cell CPU really returns.
-
-## 2026-10-04 10:00 PM CDT — Why the movie crawls: our clock and the missing screen refresh. Both being rebuilt
-
-- **The movie plays slowly for two different reasons.** One is expected: we run the game one instruction at a time in Python (about 71,000 per second; a real PS3 does billions), so everything takes ages on the wall clock. The other is a real bug in our model: **inside the game's own world** the movie is ~27× too slow, because the game redraws the screen 55 times per movie frame instead of 2.
-- **Cause 1, the clock:** our model counts **1 microsecond of game time for every instruction**. A real PS3 does over a thousand instructions in that microsecond, so the game's sense of time races ~1,000× ahead of the work. To the game, the video decoder looks hopelessly slow, the sound buffer keeps running dry, and timeouts fire far too early.
-- **Cause 2, no screen refresh:** a real PS3 shows a new frame only on the TV's refresh, 59.94 times a second. **Our model has no refresh at all.** A frame is shown the instant the game asks.
-- **Being built now:** a hardware-scaled clock plus a 59.94 Hz refresh on that same clock, behind a switch that's off by default, so nothing changes until it's proven. The pass mark: the movie plays at ~30 frames per second of *game* time with ~2 refreshes per frame.
-- **Speed work, separate:** the main processor spends most of its effort asking "is the decode done yet?" in a tight loop. A shortcut that skips that loop **exactly** (the game sees identical numbers) is built, and two boots, one with it on and one off, are running side by side to prove the game can't tell the difference and to measure the gain. Native helper-chip code measured ~1.35× faster.
-- **Save points:** saves now split giant lists across several checked files (format v4), after a save at ~750M refused because one log outgrew a single file.
-
-## 2026-10-04 7:18 PM CDT — Measured: the movie isn't frozen, it's playing in slow motion
-
-- We read the movie's own frame counter out of three save points: **frame 5 at 400 million instructions, 12 at 500 million, 18 at 600 million** (of 353). It keeps moving.
-- The "frozen" picture is the Sony card's long still section (frames ~24 to ~140 are nearly identical). At this pace the movie needs about 5 billion more instructions to finish: roughly a day of run time.
-- **Why so slow:** the game draws about 55 screen refreshes per movie frame, where a real PS3 draws 2, so the video runs ~27× slower than the game's own clock. Something is pacing the movie: either the video decoding (which seems to run on just one helper chip) or the sound clock the movie syncs to. That's the next thing to measure.
-- **Save points proven end to end at full size:** a fresh process resumed from the 500M save and saved again at 600M.
 
 ## Explore
 

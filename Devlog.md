@@ -2,6 +2,25 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 3:50 AM CDT — Timer stall fixed and verified; scripted button presses for unattended boots
+
+- **The timer stall wasn't a real deadlock.** The game was waiting on a 250 ms timer while one of the helper chips kept working. Our deadlock detector counted that real progress as "stuck" and gave up too early. Fixed for every kind of timed wait we support. A second engine checked that real deadlocks are still caught, and that a 250 ms timeout fires at exactly 250 ms, not a tick early or late.
+- **Boot 5 is running with that fix** to prove it on the real game past the old stopping point (231.7M instructions).
+- **Scripted button presses.** Controller, keyboard and mouse support has existed since Oct 1 (modelled on RPCS3's pad, keyboard and mouse code, PRs and ). What's new is an opt-in script that feeds the existing controller queue on a schedule, so an unattended boot can press START + X the way a player would. On a test boot the game read the controller every frame (about 1,087 reads by 468M instructions) and saw the scripted presses 344 times. Whether that skips the intro movie is being checked now.
+
+## 2026-10-05 3:45 AM CDT — More source banks land; independent pending branches are not one merged count
+
+- **Separate packing/equality source banks are pending:** unchanged packing code preserves its full
+ 64-bit return; two equality helpers are reviewed only for low32 return bits. Their committed tests
+ pass4,000 and fail same-signature stubs, with parent isolated verified/PASS records, not all-input proof.
+ Rebased packing branch is **4,070**, its equality child **4,072**; these are distinct pending source sets.
+- **The leading copy/comparator publication is still integrating:** its latest committed interim count
+ is **4,071**, while the copy row is working publication and earlier complete staged **4,072** is dated history.
+ Latest measured committed cross-branch union is **4,074**; **4,075 is expected only after the copy-row
+ count commit and another set comparison**, not a single accepted head or formal headline.
+- **No renderer progress is borrowed from source counts.** Strict **4/13 and 2/2/0/0**, `screenshot: null`.
+ The lead's hardware-clock/vblank, save and public-probe context below remains intact.
+
 ## 2026-10-05 3:26 AM CDT — 10 more functions proven: 4,069
 
 - **Main is at 4,069 of 21,054 (19.33%).** These ten were checked a different way than usual: the inputs and outputs of each function were reviewed by hand from its machine code, because the automatic tool refused their shape. A second engine then re-ran every one twice against the original game code and against a do-nothing stub. The real function passed and the stub failed every time.
