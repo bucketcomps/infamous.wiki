@@ -20,7 +20,19 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 9:58 AM CDT
+Last updated: 2026-10-05 10:09 AM CDT
+
+## 2026-10-05 10:09 AM CDT — Real PS3 timing measured: our clock fix was the right shape, now with real numbers
+
+- **From the volunteer's probe run** (CECH-2001A, 4,136 OS timing measurements):
+- `usleep` **never wakes early** (0 of 448), and overshoots by a steady **+7–8 µs**. A 3 µs sleep really takes about **10 µs**, and there's no coarse scheduler tick.
+- A **250 ms lwcond wait times out at 250.014–250.023 ms**, never early.
+- **Timeout 0 means wait forever** on all seven sync types.
+- A signalled thread **wakes in 8–12 µs**, or **3–8 µs** if it has higher priority, and a higher-priority waiter runs *before* the signalling call even returns.
+- `yield` costs about 8 µs.
+- **Our exact stall shape doesn't stall on hardware.** A thread sleeping 3 µs at a time while the main thread waits 250 ms on an lwcond keeps waking about every 10 µs. That confirms today's fix: when everything is waiting, time must advance to the *earliest* wake-up.
+- **Next:** our runtime's hardware-clock mode is being changed to use these measured values instead of guesses. Every constant cites the exact probe records it came from.
+- **the change merged:** the carry and `dcbz` fixes across every CPU model are on main (no count change). The clock-fix and SPU-wake PR is queued for CI.
 
 ## 2026-10-05 9:58 AM CDT — First real-PS3 run of probe v2: 6½ minutes, 1.1 GB of hardware data
 
@@ -78,15 +90,6 @@ Last updated: 2026-10-05 9:58 AM CDT
  Native192/oldvoidmemory-only passes/fixedflagNO-MATCH28vs24 remain bounded, no type/hardware proof.
 - Source bank refresh isn't new-code double credit; later heads stay serial, zero-count queue last.
  Lead's peer-recomp/installer/clock/SPU/probe/carry text below remains untouched; no source-borrowed frames.
-
-## 2026-10-05 8:27 AM CDT — Word store merges normally; new main4,073 is not the old copy/maxint4,073 source set
-
-- Measured mixed-base union remains4,079, accepted store already inside (no duplicate+1). Maxint+1 could
- make4,080 only after actual counted head/set derivation, not one accepted head or percentage.
-- Memory-only word store's unchanged r3 is not proof of original void/pointer return or atomicity.
- Maxint's newly defined zero-extended logical address is full64, not void; proof limits below remain.
-- Source heads stay serial, zero-count tool queue last. Lead peer-recomp/installer/clock/SPU/carry/probe
- paragraphs below are preserved, not borrowed gameplay/renderer credit.
 
 ## Explore
 
