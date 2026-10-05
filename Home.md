@@ -20,7 +20,17 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 7:32 AM CDT
+Last updated: 2026-10-05 8:02 AM CDT
+
+## 2026-10-05 8:02 AM CDT — Movie-stall fix accepted: the game's clock no longer freezes
+
+- **Root cause:** when every thread was asleep waiting on something, our runtime refused to move the game's clock forward to the next wake-up. A real PS3 just lets time pass. So time froze at 277.77 ms, even though a sleeping thread was due to wake 2.7 µs later, and our deadlock detector tripped at 233.78M instructions.
+- **Fix:** when everything is parked, time now jumps to the *earliest* pending wake-up: a sleeper, a wait timeout, an SPU timer or a screen refresh. It never jumps past one, and never while any thread can run.
+- **Measured:** the corrected boot passed the old deadlock. Time keeps moving (287.63 ms reached), with 5 screen flips instead of 4, and the intro movie reached frame 3 of 353. It stopped only at the instruction cap we set for the test.
+- **Independently reviewed (ACCEPT):** taking the fix out reproduces the deadlock in the new test, 123 focused tests pass, and the default (non-hardware-clock) behaviour is byte-for-byte unchanged.
+- **Next wall, a lead:** at that cap, every SPU is parked waiting for a "memory reservation lost" signal on one address. On a real PS3, another core writing to that memory line sends it. A longer boot (to 600M instructions) is running now to see whether that signal ever arrives.
+- **the change accepted by the lead:** one more proven function (a word store at 0x00386028). The count goes to **4,073 / 21,054 (19.35%)** once it merges.
+- **New outside resources being used:** RPCS3's ps3autotests (test programs with output recorded on a real PS3, now being run through our runtime), Sony's open-source Vector Math library (checking whether the game uses it), and CellGov (another team's deterministic PS3 interpreter with real-console test captures).
 
 ## 2026-10-05 7:32 AM CDT — Main4,072 both post-merge lanes green; actual source-set union4,079 is not one head
 
@@ -64,18 +74,6 @@ Last updated: 2026-10-05 7:32 AM CDT
  evidence remains **one fixed address/outcome, DEGENERATE**; full64 result/native192 are not all-input proof.
 - Parent measured **union4,078 across five committed sets**, not one accepted head or branch headline:
  comparator2/copy1/equality2/getter1/store1/repair1 are eight pending unique rows.
-
-## 2026-10-05 6:22 AM CDT — Another actual source repair: defined return restored, but canonical evidence has one fixed address
-
-- `0x0004f4a8` old void hypothesis hid a defined return. Actual repaired C accepts a numeric32-bit guest
- destination, writes BE `FFFFC7C0`, returns the zero-extended address at **full64 bits**; original pointer type unknown.
-- Committed default4,000 candidatePASS/stubFAIL and isolated verified record are actual, but **one outcome /
- one path / body1, constant-effect/DEGENERATE**: destination fixed0x30000800. Not strong/data-varied or all-input proof.
- Separate native192/64 owned addresses check guards and full64 return without masks; still bounded.
-- Main stays4,070. New +1 counted publication is pending; previous measured union4,077 remains cross-branch,
- not one accepted head; **do not call4,078 measured until the new row commits and set comparison runs**.
-- Another eq7 check is VACUOUS (real and stub both pass), no count. Failed paths preserved; no global blocker.
- Source-only: lead's second-console probe, timers and movie-decoder frontier below remain unchanged.
 
 ## Explore
 
