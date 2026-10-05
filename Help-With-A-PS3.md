@@ -1,7 +1,7 @@
 # Help with a PS3
 
 Got a PS3 with HEN or CFW? You can help us measure how its Cell processor
-really behaves. One run takes about 20 minutes.
+really behaves. One run took about a second on a slim.
 
 1. Visit [ps3-hwprobe](https://github.com/bucketcomps/ps3-hwprobe) and
    [download the latest release](https://github.com/bucketcomps/ps3-hwprobe/releases/latest).
