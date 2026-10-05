@@ -13,6 +13,18 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 - **Probe results are public.** Raw dumps from both volunteer consoles (a fat CECHL01 and a slim CECH-2001A) are now in the public probe repo, published with the volunteers' OK.
  Probe v2 adds OS clock and wake timing, audio and vblank timing, SPU atomics and more, and is in its final build. An opt-in "extended" probe for volunteers willing to risk a crash, but never saves or IDs, is next.
 
+## 2026-10-05 7:03 AM CDT — Main4,072 after comparator merge; more real C repair without borrowed gameplay proof
+
+- Copy626 both fresh correct-base lanes succeeded, but new accepted CMP2 requires a fresh parent-complete
+ signature-set rebase. Copy-only earlye247 has allmain2773+copy1=2774; source/low32 contract unchanged,
+ parent fresh control/record pending. Current4,073 publication is local preparation, not publication approval.
+- New `0x00379c48` actual C alignment fix models vector-store EA floor16: old code fails180/256 native
+ cases. Actual canonical4,000/stubFAIL/isolated record remains **one outcome, constant-effect/DEGENERATE**,
+ no canonical unaligned variation/all-input/type proof; memory-only no GPR-return claim.
+- Measured union stays4,078, comparator2 already inside it. Alignment+1 expected4,079 only after real
+ counted commit/six-set derivation, not one accepted head. Serial actual source heads first; census+0 stays local.
+- Source counts don't borrow probe, frozen-clock, movie-decoder or renderer credit; lead's newest text is intact.
+
 ## 2026-10-05 6:33 AM CDT — Actual source repair registered; copy checks refreshed on the right base
 
 - Return/constant-store repair now has committed scope4,071 atab8c18cf, main4,070 +1. Its canonical
