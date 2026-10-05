@@ -2,6 +2,15 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 1:26 AM CDT — The new clock saves, then waits forever for a screen refresh; more functions proven; a public site and PS3 probe
+
+- **The hardware-timed clock now survives saving.** Two kinds of game state it couldn't store before (a refresh wait, and the game's trophy setup caught halfway) now save and resume exactly. A second engine tried 14 ways to break that and every one was refused. The real boot saved at 173.7M and 225.6M instructions.
+- **Then it found the next bug.** At 231.3M instructions the game waited for a screen refresh that never came: only 2 frames had been shown. On a real PS3 the TV refresh ticks every 1/59.94 s no matter what; our model only moved time forward in some kinds of waits. That fix is being built now, and there's a save 5.7M instructions before the stall to test it fast.
+- **More functions proven:** 4,027 of 21,054 are on main. 32 more are approved, which makes 4,059 once they merge. Another 13 are being checked; each new function is re-run against the original and against a do-nothing stub by a second engine before it counts.
+- **Getting past the intros:** a new controller-script feature presses START and X the way a player would, starting from a save point, to skip the movies and head for the first 3D scene.
+- **Busy-wait shortcut hung** after ~200M instructions, so it stays off.
+- **Public now:** this site and wiki, our RPCS3 fork [rpcs3-repro](https://github.com/deucebucket/rpcs3-repro), and a [PS3 hardware probe](https://github.com/bucketcomps/ps3-hwprobe): one run on a HEN/CFW console records what its Cell CPU really returns.
+
 ## 2026-10-04 10:00 PM CDT — Why the movie crawls: our clock and the missing screen refresh. Both being rebuilt
 
 - **The movie plays slowly for two different reasons.** One is expected: we run the game one instruction at a time in Python (about 71,000 per second; a real PS3 does billions), so everything takes ages on the wall clock. The other is a real bug in our model: **inside the game's own world** the movie is ~27× too slow, because the game redraws the screen 55 times per movie frame instead of 2.
