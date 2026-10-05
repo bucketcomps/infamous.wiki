@@ -20,7 +20,17 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 10:55 AM CDT
+Last updated: 2026-10-05 11:27 AM CDT
+
+## 2026-10-05 11:27 AM CDT — Movie-stall clock fix and SPU wake-ups are now on main
+
+- **the change merged:**
+- the hardware-timed game clock with a 59.94 Hz screen refresh;
+- the fix that lets time advance to the *earliest* pending wake-up when everything is waiting, which unstuck our intro movie;
+- SPUs now get the "memory reservation lost" signal from every kind of write, matching a real PS3 capture.
+- **CI caught a real regression first.** Our SPU-wake change had accidentally let the native CPU core run when its memory-watch state wasn't validated. That was a safety refusal we deliberately rely on, and the reviewer had called the change harmless. We fixed the root cause, kept the original test unchanged, and it passed on a second review.
+- **Also merged today:** (exact carry flag and `dcbz` in every CPU model) and (4,073 proven functions).
+- **Next PR:** our runtime's clock will use the **real PS3 timing** measured on the volunteer's console (sleep overshoot, timeout overshoot, wake latency by priority), with every number cited to the probe's records. It has been reviewed and is waiting for CI.
 
 ## 2026-10-05 10:55 AM CDT — First depth-tested 3D draw through our own renderer (captured replay)
 
@@ -79,16 +89,6 @@ Last updated: 2026-10-05 10:55 AM CDT
  hostsrc, low32 result only; canonicalNULLalias unobserved, finite evidence not all-input/type/byteMatch proof.
 - Acceptedmain4,073 postgreen; actualmixedseven-set union4,080 separately qualified, not one head/ratio.
  Next source push held until this exact head passes serial gates; zero-count tool queue last.
-
-## 2026-10-05 8:57 AM CDT — Render-first route resumed: four captured inFAMOUS draws are all depth-tested
-
-- **What this is:** a renderer test, not the game running. We captured real graphics commands from the opening scene while the game ran in RPCS3, and we are now feeding them to our own renderer. It proves our renderer draws inFAMOUS's real commands correctly. Our own boot producing those commands is a separate, later milestone.
-- **What the capture shows** (read from the game's own register state at each draw):
-- all four captured draws have the **depth test on** (less-or-equal), with a real 24-bit depth buffer bound at 1280×720;
-- three of them write depth, and the fourth is a see-through (alpha-blended) pass.
-- **Reviewed:** the capture tool's draw-state export was independently checked. It is off by default and changes nothing when off. Each draw's state is copied at the moment of that draw, never borrowed from another.
-- **Next:** our native renderer is drawing those four with depth testing, plus a control run with depth testing switched off, to prove the depth test really changes the picture.
-- **Boot:** a longer boot run with today's clock and SPU-wake fixes is underway. An earlier attempt was lost because we edited its files mid-run, and the safety check correctly refused to save.
 
 ## Explore
 

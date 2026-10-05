@@ -2,6 +2,16 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 11:27 AM CDT — Movie-stall clock fix and SPU wake-ups are now on main
+
+- **the change merged:**
+- the hardware-timed game clock with a 59.94 Hz screen refresh;
+- the fix that lets time advance to the *earliest* pending wake-up when everything is waiting, which unstuck our intro movie;
+- SPUs now get the "memory reservation lost" signal from every kind of write, matching a real PS3 capture.
+- **CI caught a real regression first.** Our SPU-wake change had accidentally let the native CPU core run when its memory-watch state wasn't validated. That was a safety refusal we deliberately rely on, and the reviewer had called the change harmless. We fixed the root cause, kept the original test unchanged, and it passed on a second review.
+- **Also merged today:** (exact carry flag and `dcbz` in every CPU model) and (4,073 proven functions).
+- **Next PR:** our runtime's clock will use the **real PS3 timing** measured on the volunteer's console (sleep overshoot, timeout overshoot, wake latency by priority), with every number cited to the probe's records. It has been reviewed and is waiting for CI.
+
 ## 2026-10-05 10:55 AM CDT — First depth-tested 3D draw through our own renderer (captured replay)
 
 - **What it is:** four real draw calls from inFAMOUS's opening scene (Zeke's head and hair), captured while the game ran in RPCS3, then **drawn by our own native renderer** (Vulkan, our code), with each draw's own depth, stencil, blend and cull state.
