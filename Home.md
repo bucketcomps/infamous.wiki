@@ -20,7 +20,29 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 9:28 AM CDT
+Last updated: 2026-10-05 9:58 AM CDT
+
+## 2026-10-05 9:58 AM CDT — First real-PS3 run of probe v2: 6½ minutes, 1.1 GB of hardware data
+
+- **What came back:**
+- the six PPU instruction sections, about **14.8 million results**;
+- the PPU integer/flag addendum, **396,571 results**;
+- pad timing;
+- **4,136 measurements of the PS3 OS's clock, sleep, timeout and wake behaviour**, the exact questions behind our stuck intro movie. They are being analysed now.
+- The timebase measured again at **79.8 MHz**.
+- **One real bug in the probe, found on hardware:** the SPU float test used `dfceq`, a double-precision compare that exists on IBM's later **PowerXCell 8i** chip but **not on the PS3's Cell**. The PS3's SPU stopped there, and RPCS3 independently flags the same instruction as invalid. That's a hardware fact worth knowing, but the probe shouldn't have included it, and the next version drops it. A knock-on SPU section also failed.
+- **Lessons for the next version:**
+- the screen stays **black** for the whole run, which looked like a failure. Next time it shows progress text without changing any video settings;
+- the output is **1.1 GB**, too big to share easily. Next time it compresses on the console.
+- **Coming next: an opt-in "extended" probe**, now being built:
+- Sony's real SPU task system (SPURS);
+- every system call inFAMOUS imports;
+- graphics-chip test scenes, audio, OS limits, and CPU-versus-SPU atomic fairness.
+- **Other progress today:**
+- **4,073 functions proven (19.35%).**
+- The carry-flag fix is in final CI.
+- A **C++ compiler** for the game's GCC 4.1.1 toolchain was built and reviewed (a first vtable thunk matches byte-for-byte).
+- The captured opening-scene draws are confirmed as **real 3D geometry with depth testing**, and our renderer is being taught their compressed textures.
 
 ## 2026-10-05 9:28 AM CDT — Copy-only PR pushed on current main; fresh CI and independent review pending
 
@@ -65,16 +87,6 @@ Last updated: 2026-10-05 9:28 AM CDT
  Maxint's newly defined zero-extended logical address is full64, not void; proof limits below remain.
 - Source heads stay serial, zero-count tool queue last. Lead peer-recomp/installer/clock/SPU/carry/probe
  paragraphs below are preserved, not borrowed gameplay/renderer credit.
-
-## 2026-10-05 8:26 AM CDT — 4,073 proven; what other PS3 recompilation projects teach us
-
-- **Count: 4,073 / 21,054 functions proven (19.35%).** the change merged one more: a big-endian word store at 0x00386028. An independent re-check decoded its bytes, re-ran the proof (it passes 4,000 test cases and an empty stub fails), and confirmed exactly one row was added.
-- **Other PS3 recompilation projects, studied:** Yakuza: Dead Souls, Uncharted 3, Dragon Ball Z Budokai HD and PS3Native.
-- Only the Yakuza project has a real graphics-chip-to-PC-GPU path. It claims gameplay at 19–30 FPS, which we have not verified.
-- The Uncharted 3 and DBZ projects draw only debug shapes so far.
-- None of them runs Sony's real SPU task system (SPURS) the way we do. They replace it, and Yakuza replaces the movie player with FFmpeg.
-- **The most useful lesson for our current wall:** Yakuza's runtime sends the "memory reservation lost" signal to waiting SPUs whenever the PPU writes to a reserved memory line. That's the signal our SPUs are waiting for, and a real-PS3 capture from CellGov confirms the PS3 does this. Our runtime is being checked for exactly that now.
-- **Planned (not built):** a bring-your-own-game installer. It reads your own disc or PSN copy, checks its version, extracts the assets, and lifts Sony's library code from your copy, so our downloads never contain anything copyrighted. Decryption keys are never shipped.
 
 ## Explore
 

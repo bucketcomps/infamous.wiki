@@ -2,6 +2,28 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 9:58 AM CDT — First real-PS3 run of probe v2: 6½ minutes, 1.1 GB of hardware data
+
+- **What came back:**
+- the six PPU instruction sections, about **14.8 million results**;
+- the PPU integer/flag addendum, **396,571 results**;
+- pad timing;
+- **4,136 measurements of the PS3 OS's clock, sleep, timeout and wake behaviour**, the exact questions behind our stuck intro movie. They are being analysed now.
+- The timebase measured again at **79.8 MHz**.
+- **One real bug in the probe, found on hardware:** the SPU float test used `dfceq`, a double-precision compare that exists on IBM's later **PowerXCell 8i** chip but **not on the PS3's Cell**. The PS3's SPU stopped there, and RPCS3 independently flags the same instruction as invalid. That's a hardware fact worth knowing, but the probe shouldn't have included it, and the next version drops it. A knock-on SPU section also failed.
+- **Lessons for the next version:**
+- the screen stays **black** for the whole run, which looked like a failure. Next time it shows progress text without changing any video settings;
+- the output is **1.1 GB**, too big to share easily. Next time it compresses on the console.
+- **Coming next: an opt-in "extended" probe**, now being built:
+- Sony's real SPU task system (SPURS);
+- every system call inFAMOUS imports;
+- graphics-chip test scenes, audio, OS limits, and CPU-versus-SPU atomic fairness.
+- **Other progress today:**
+- **4,073 functions proven (19.35%).**
+- The carry-flag fix is in final CI.
+- A **C++ compiler** for the game's GCC 4.1.1 toolchain was built and reviewed (a first vtable thunk matches byte-for-byte).
+- The captured opening-scene draws are confirmed as **real 3D geometry with depth testing**, and our renderer is being taught their compressed textures.
+
 ## 2026-10-05 9:28 AM CDT — Copy-only PR pushed on current main; fresh CI and independent review pending
 
 - Remote **1db72ece0a9301074486af0d1723ff85b2a9f4df**, actual baseMAIN32f verified.
