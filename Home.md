@@ -18,7 +18,14 @@ approximate answers exactly. This is work in progress, not a playable release.
 Bring your own legally obtained copy. No game code, assets or keys are distributed.
 Screenshots document progress only.
 
-Last updated: 2026-10-05, 1:26 AM CDT
+Last updated: 2026-10-05, 3:12 AM CDT
+
+## 2026-10-05 3:12 AM CDT — Screen-refresh stall fixed on the real game; the next stall is a timer; 4,059 proven
+
+- **The refresh stall is fixed.** The new hardware-timed clock had stopped at 231.3M instructions, waiting for a screen refresh that never came. The refresh deadline existed, but three idle things (a waiting trophy callback, a paused helper chip, and its timer) counted as "busy", so time never moved forward. Those exact idle states are now allowed to let time pass; anything ready to run still blocks. A second engine tried five ways to break it and found none.
+- **Proven on the real game:** boot 4 got past that point with 3 frames shown and 2 draws, where boot 3 had 2 and 1. Its save points landed at exactly the same instruction counts as the last boot, so runs are reproducible.
+- **Next stall, same family:** 0.4M instructions later the game waits on a 250 ms timer that never runs out. Rather than fix these one at a time, every kind of timed wait is being checked at once. A save just before the stall makes each test fast.
+- **More functions proven: 4,059 of 21,054 on main** (+32 merged). Ten more are approved (4,069 once merged), and four more are in review. Every one is re-run against the original and against a do-nothing stub by a second engine.
 
 ## 2026-10-05 1:26 AM CDT — The new clock saves, then waits forever for a screen refresh; more functions proven; a public site and PS3 probe
 
@@ -51,14 +58,6 @@ Last updated: 2026-10-05, 1:26 AM CDT
 - So the picture we're stuck on is **not** the movie's ending. Playback stops partway through and keeps showing a Sony-card frame.
 - **Not a lock deadlock.** A separate investigation (reviewer, read-only) traced the game's code and RPCS3's reference run: the Bink sound/file threads polling a held lock is **normal** (RPCS3 does the same), and our lock and condition models check out. The real difference is that the game's movie player never reaches its "movie finished" exit, which fits a movie that never finishes decoding.
 - **Next:** find out why decoding stops around the white flash, using the save points (no two-hour reboot needed).
-
-## 2026-10-04 6:33 PM CDT — Next wall: the boot freezes on one frame of the intro *(corrected at 6:49 PM: the freeze is mid-movie, see above)*
-
-- Two more recordings (586M–649M and 700M–764M instructions) show the whole intro playing through to its final frame: the clean "Sony Computer Entertainment presents" card with the copyright line.
-- **Then it stops there.** From about instruction 630 million on, every frame the game puts on screen is **byte-for-byte the same picture**: all 340 frames in the 700M–764M recording. On a real PS3 the Sucker Punch logo comes next. That's the next wall.
-- The game isn't crashed: it keeps drawing the same frame 60 times a second, and its movie-player thread keeps running. Its movie-loader thread has nearly stopped, and its two Bink sound/file threads sit waiting on a lock.
-- **Best guess (not proven yet):** the player decides "the movie is over" from the sound clock, and our sound side never says "finished", so it waits forever. Next step: test that from the 500-million save point instead of booting from scratch.
-- **Save points at full size work:** saves at 100, 225, 300, 400 and **500 million** all succeeded (the old format failed at 500). A resume from the 500M save is running now.
 
 ## Explore
 
