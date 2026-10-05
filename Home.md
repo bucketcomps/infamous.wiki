@@ -18,7 +18,20 @@ approximate answers exactly. This is work in progress, not a playable release.
 Bring your own legally obtained copy. No game code, assets or keys are distributed.
 Screenshots document progress only.
 
-Last updated: 2026-10-05, 5:50 AM CDT
+Last updated: 2026-10-05, 6:13 AM CDT
+
+## 2026-10-05 6:13 AM CDT — Movie stall narrowed: the game's clock stops, not a timeout loop; RPCS3 fix batch 2 passes review
+
+- **Movie stall, first measurement (not yet independently reviewed):** replaying boot 5 from its save reproduces the wall exactly.
+ The main thread gets **zero** wait timeouts and does receive the movie player's signal at 251.018 ms.
+ Then guest time **freezes at 277.766 ms** while the SPU is parked, even though the movie player's next wake-up is only 2.7 µs away.
+ So the leading suspect is now our idle-time advance refusing to move the clock, not starved SPUs or a lost signal. The fix is in progress.
+- **RPCS3 fix batch 2 (8 files: NaN handling, XER carry, vector ops):** an independent reviewer re-ran the arithmetic and returned **ACCEPT with conditions**.
+ Open conditions: one vector-sum lane fix is correct per the ISA but not yet shown on hardware, and NaN priority is ISA-text-only.
+ Build and speed check before commit (the rule: never slower than stock).
+- **Probe v2 is built** (15,810,888 records, about 1 GB output, writes one new file in /dev_hdd0/tmp only). Not released yet:
+ the remaining coverage and a separate safety review of the source and disassembly come first.
+- A host power-off at 6:05 AM stopped the running jobs. All in-progress work was saved and every job was resumed from where it stopped.
 
 ## 2026-10-05 5:50 AM CDT — Main reaches4,070; direct-main rebases fixed; seven pending source rows are not one merged count
 
@@ -49,12 +62,6 @@ Last updated: 2026-10-05, 5:50 AM CDT
 - **Save points now work with our native code core.** That core already runs much faster than our Python interpreter, but save points only worked in Python, so every long test boot used the slow path. A save-and-resume on the native core now ends in exactly the same state as a run that never stopped. A second engine checked it independently: every register and memory byte survives the round trip, and loading a save under the wrong engine is refused. The first full boot on it is running now. Its time to the first save point will give the real speed number.
 - **A second console ran our hardware probe:** a slim **CECH-2001A**, which has the newer 45 nm Cell (our first was a fat 65 nm). In one run it recorded 2.07 million results across nine areas: vector and scalar estimates, the never-measured `vexptefp`/`vlogefp`, rounding and conversions, fused multiply-add, SPU floating point, and timing. Seven sections completed, one was partly skipped on purpose for safety, and one (console identity) is always skipped.
 - **First number from it:** the main CPU runs its simple test loop at about **1,600–1,800 instructions per microsecond**. Our hardware-timed clock had assumed 1,600, so the guess was close, and now it's measured. The full comparison (45 nm vs 65 nm, vs exact math, vs RPCS3) is running.
-
-## 2026-10-05 4:49 AM CDT — The interpreter speed-up is real but smaller on the actual game: 1.15–1.2×
-
-- **Measured on a real save point:** the new direct path runs **1.15–1.2× faster** on the game, not the 2.19× a synthetic test showed. We ran old and new side by side three times on the same 5-million-instruction stretch. The game's state came out **byte-for-byte identical** in all six runs, across 15 separate parts of it. A second engine reviewed the code and found no way to make it skip a measurement that's switched on.
-- **Why less than promised:** this stretch is the game waiting in a tight loop for the video decoder, and that part of the code doesn't benefit as much. The machine was also busy with several test boots at once, which slows every run.
-- **The bigger lever is next:** save points now work with our native code core, which ran about 8× faster than Python in earlier sampling. A full boot on it is running now. That's the number that matters, and we'll post it when it reaches its first save point.
 
 ## Explore
 
