@@ -2,6 +2,21 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 11:45 AM CDT — Another defined-return source bank and a full-width correction; mixed-set count is not one accepted head
+
+- Alreadycounted0x0053ecf0 **+0 quality**: actualbody storeslow32 but returns allincoming scalar64.
+ ActualnewC/full64 tests correct oldnarrow model; 4,000/stubFAIL +verifiedrecord/data-varied, native16,428,
+ finite fixedflagsNO-MATCH40vs12. No duplicate count/originaltype/all-input/hardware claim.
+- New0x0039d740 **+1 localrow**, oldvoid hid defined logicaladdress return from callee on everypath.
+ Guest32base/hosts8 pointer/full64raw return, indexedBE stores; actual4,000/stubFAIL +verifiedFULLrecord,
+ native352/fullcallclosure/96compiledfixtures; NO-MATCH140vs48. Baseline32f local4,074, not acceptedmain4,074.
+- Parent actualeightcommittedMIXEDdatedsets now **union4,081**, not latest8heads/one acceptedhead/ratio.
+ Acceptedcount stays4,073; quality+0 noextraunion. Latest-main rebases/freshauthority required before push.
+- Copy1dbbothunitsgreen, lastprotectedleadstatusawaitacceptlabel/base32fdated; no extraCI/merge/status
+ edits. Leadclock/LLR/Bink serialpriority held; source counts borrow no renderer/runtime/pixel credit.
+- Parentreceipt confirmedf2cbcarrymainbothpostgreen; newer2251clock/LLR merge is documentedbythelead
+ below, not inferred to inheritf2cbgreen. Lead's captured3D images/runtime/probe history remains untouched.
+
 ## 2026-10-05 11:27 AM CDT — Movie-stall clock fix and SPU wake-ups are now on main
 
 - **the change merged:**

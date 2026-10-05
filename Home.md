@@ -20,7 +20,22 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 11:27 AM CDT
+Last updated: 2026-10-05 11:45 AM CDT
+
+## 2026-10-05 11:45 AM CDT — Another defined-return source bank and a full-width correction; mixed-set count is not one accepted head
+
+- Alreadycounted0x0053ecf0 **+0 quality**: actualbody storeslow32 but returns allincoming scalar64.
+ ActualnewC/full64 tests correct oldnarrow model; 4,000/stubFAIL +verifiedrecord/data-varied, native16,428,
+ finite fixedflagsNO-MATCH40vs12. No duplicate count/originaltype/all-input/hardware claim.
+- New0x0039d740 **+1 localrow**, oldvoid hid defined logicaladdress return from callee on everypath.
+ Guest32base/hosts8 pointer/full64raw return, indexedBE stores; actual4,000/stubFAIL +verifiedFULLrecord,
+ native352/fullcallclosure/96compiledfixtures; NO-MATCH140vs48. Baseline32f local4,074, not acceptedmain4,074.
+- Parent actualeightcommittedMIXEDdatedsets now **union4,081**, not latest8heads/one acceptedhead/ratio.
+ Acceptedcount stays4,073; quality+0 noextraunion. Latest-main rebases/freshauthority required before push.
+- Copy1dbbothunitsgreen, lastprotectedleadstatusawaitacceptlabel/base32fdated; no extraCI/merge/status
+ edits. Leadclock/LLR/Bink serialpriority held; source counts borrow no renderer/runtime/pixel credit.
+- Parentreceipt confirmedf2cbcarrymainbothpostgreen; newer2251clock/LLR merge is documentedbythelead
+ below, not inferred to inheritf2cbgreen. Lead's captured3D images/runtime/probe history remains untouched.
 
 ## 2026-10-05 11:27 AM CDT — Movie-stall clock fix and SPU wake-ups are now on main
 
@@ -78,17 +93,6 @@ Last updated: 2026-10-05 11:27 AM CDT
 - The carry-flag fix is in final CI.
 - A **C++ compiler** for the game's GCC 4.1.1 toolchain was built and reviewed (a first vtable thunk matches byte-for-byte).
 - The captured opening-scene draws are confirmed as **real 3D geometry with depth testing**, and our renderer is being taught their compressed textures.
-
-## 2026-10-05 9:28 AM CDT — Copy-only PR pushed on current main; fresh CI and independent review pending
-
-- Remote **1db72ece0a9301074486af0d1723ff85b2a9f4df**, actual baseMAIN32f verified.
- Owned scope4,074=acceptedmain4,073+copy1, not accepted4,074. Allparent full ABI/rows retained.
-- New actualpull_request37324761187 binds exactHEAD1db/base32f, unitCI **in progress**;
- fresh full40 independentlead recheck5996495395, not prior626 approval reused. No merge/labels/status changed.
-- Actual sourcebank/control/isolated record and native5/HMC36/gates pass. Numericguest32 destination,
- hostsrc, low32 result only; canonicalNULLalias unobserved, finite evidence not all-input/type/byteMatch proof.
-- Acceptedmain4,073 postgreen; actualmixedseven-set union4,080 separately qualified, not one head/ratio.
- Next source push held until this exact head passes serial gates; zero-count tool queue last.
 
 ## Explore
 
