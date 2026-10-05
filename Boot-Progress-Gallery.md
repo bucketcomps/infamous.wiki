@@ -1,0 +1,32 @@
+# Boot Progress Gallery
+
+What the native boot has put on screen, oldest first. Every picture here is the **game's own output**, captured from a boot of the decomp and labelled with how it was produced. These are **diagnostic** captures: none of them is proven-source credit, and the labels say what was faithful and what was not.
+
+| date | what | how far into the boot | faithful? | full entry |
+|---|---|---|---|---|
+| 2026-10-01 | Sony card and Sucker Punch logo, through our own renderer | icount 90M–130M | **No.** Diagnostic shortcuts: an FFmpeg stand-in for the game's video decoder, a SPURS bypass, an estimated `vrefp`, culling forced off | [Devlog](Devlog#2026-10-01-1005-pm-cdt---first-picture-the-game-draws-its-own-intro-through-our-renderer-diagnostic) |
+| 2026-10-04 | The full intro movie, "Sony Computer Entertainment presents" to the © 2009 line | icount 450M–586M (route 2) | **Closer.** The game's own decoder (no stand-in loaded), the real SPURS kernel, hardware-measured float maths. Still diagnostic: frames are viewed straight from the captured video planes, not through the game's own draw path | [Devlog](Devlog#2026-10-04-1051-am-cdt--the-boot-plays-the-intro-movie-save-points-are-in-the-official-code), [Devlog](Devlog#2026-10-04-252-pm-cdt--the-limit-fix-works-the-boot-runs-further-and-the-intro-movie-is-still-playing-at-586-million) |
+| 2026-10-04 | One Sony-card frame, **held**: identical from ~630M through 764M. *Corrected 6:49 PM: this is mid-movie; the Sucker Punch half of `splash_america.bik` is never reached* | icount 630M–764M (route 2) | Same as the row above. This marks the next wall, not progress | [Devlog](Devlog#2026-10-04-633-pm-cdt--next-wall-the-boot-freezes-on-one-frame-of-the-intro-corrected-at-649-pm-the-freeze-is-mid-movie-see-above) |
+
+## 2026-10-04: the intro movie, route 2
+
+![The intro movie as our boot plays it (GIF, 15 fps, 640 wide)](images/route2/route2-intro-450m-586m.gif)
+
+- MP4, icount 450M–527M (media omitted from public export), MP4, icount 527M–586M (media omitted from public export), MP4, icount 586M–649M (media omitted from public export)
+
+- Contact sheets: [450M–527M](images/route2/route2-intro-450m-527m-contact.png), [527M–586M](images/route2/route2-intro-527m-586m-contact.png)
+
+- **Half-white frames** were captured while the next frame was still being written. They are kept as captured; the cause is UNKNOWN.
+
+## 2026-10-04: the held frame (next wall; mid-movie, not the ending)
+
+![Held frame, identical from ~630M to 764M (mid-movie)](images/route2/route2-held-final-frame-700m-764m.png)
+
+## 2026-10-01: first native render
+
+![First native render: Sony card](images/native/first-native-render-sony-card.png)
+
+![Sony card and Sucker Punch logo (GIF)](images/native/first-native-render-splash.gif)
+
+---
+*New visual milestones are added here in the same cycle as their devlog entry.*
