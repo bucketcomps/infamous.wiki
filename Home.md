@@ -22,6 +22,17 @@ Screenshots document progress only.
 
 Last updated: 2026-10-05 8:56 PM CDT
 
+## 2026-10-05 9:10 PM CDT — One genuinely new source function; duplicate-getter proposal corrected
+
+- New0038b838 C correctly zeros16 bytes at a16-byte-aligned address. Native256 passes; old C fails240
+ misaligned cases. Actual4,000/stub memory failure/isolated verified record are **DEGENERATE one outcome**,
+ not all-input/address-varied proof; fixed-flags byte mismatch remains. Memory-only, no newly defined return.
+- **Correction:** getter00546688 already existed in R64537ad. Full CSV membership caught the missed
+ novelty before credit; getter rebank and earlierzero quality refresh each add **zero global functions**.
+- Parent measured4,083 addresses across eleven mixed committed sets: only0038b838 new beyond4,082,
+ not one head or global ratio. Forgotten own mirror-page hashes were corrected under unchanged strict checks;
+ baseline pins valid, failures retained. No source push/merge release inferred.
+
 ## 2026-10-05 8:56 PM CDT — Renderer v5 merged; 419 of the frame's 536 draws now renderable (review ACCEPT)
 
 - The renderer work is merged into main: shader ops, real RSX render-target state and the full-frame census, with CI green on both runners.
@@ -70,17 +81,6 @@ Last updated: 2026-10-05 8:56 PM CDT
 - 395 still blocked, mostly by texture filtering (271) and some pixel shaders (115).
 - **Next:** take those missing mip levels from the game's own texture files, byte-matched, never generated. Then replay the frame. That would be our first multi-draw inFAMOUS frame from our own renderer.
 - **On the movie freeze:** a separate PS3 recompilation project working on this same game got past the intro movie. Their public notes credit fixes to wait objects, SPU event queues and SPU thread slots, not audio. We're testing those ideas against our runtime now. We read their notes only, not their code.
-
-## 2026-10-05 7:23 PM CDT — Renderer: shader blockers cleared from 412 of a frame's 536 draws; render targets next
-
-- **Six missing GPU shader instructions** are now implemented:
-- pixel shaders: "set if greater", log₂, divide-by-square-root;
-- vertex shaders: sign, reciprocal, log₂.
-- **Draws no longer blocked by shaders: 35 → 412** of 536. 7 more vertex programs and 2 more pixel programs now translate.
-- **Checked by a second engine:** it compared every instruction line by line against RPCS3's source and recounted the census itself.
-- **Still unknown:** whether the real PS3 GPU matches RPCS3 on edge cases (log of zero, precision). Our research agent Carl is digging into that. Draws that depend on an unclear register-overlap rule are still refused, on purpose.
-- **Render targets:** that work has cut render-state refusals from 531 to 0 (`0x13` turned out to be a target selector, not a colour format). The GPU side is being finished. After that, textures (missing small mip levels, filtering settings) are the last blockers before a full captured frame.
-- **Fully renderable draws: still 0**, until render targets and textures land.
 
 ## Explore
 

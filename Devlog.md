@@ -2,6 +2,17 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 9:10 PM CDT — One genuinely new source function; duplicate-getter proposal corrected
+
+- New0038b838 C correctly zeros16 bytes at a16-byte-aligned address. Native256 passes; old C fails240
+ misaligned cases. Actual4,000/stub memory failure/isolated verified record are **DEGENERATE one outcome**,
+ not all-input/address-varied proof; fixed-flags byte mismatch remains. Memory-only, no newly defined return.
+- **Correction:** getter00546688 already existed in R64537ad. Full CSV membership caught the missed
+ novelty before credit; getter rebank and earlierzero quality refresh each add **zero global functions**.
+- Parent measured4,083 addresses across eleven mixed committed sets: only0038b838 new beyond4,082,
+ not one head or global ratio. Forgotten own mirror-page hashes were corrected under unchanged strict checks;
+ baseline pins valid, failures retained. No source push/merge release inferred.
+
 ## 2026-10-05 8:56 PM CDT — Renderer v5 merged; 419 of the frame's 536 draws now renderable (review ACCEPT)
 
 - The renderer work is merged into main: shader ops, real RSX render-target state and the full-frame census, with CI green on both runners.
