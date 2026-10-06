@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-06 1:32 AM CDT
+Last updated: 2026-10-06 1:49 AM CDT
+
+## 2026-10-06 1:49 AM CDT — Proof: what our own native boot is showing right now
+
+- These are the actual frames our native boot has decoded so far. This is our code running the game's real Bink video decoder, **not** RPCS3. Each is stamped with its flip count and instruction count.
+- From flip 26 to flip 126 it shows the Sony "presents" card with the © 2009 line. In the real game that card is supposed to sit still for a few seconds, and 100 flips is about 3 seconds of game time.
+ So this looks like the card on screen in slow motion, not a crash. The longer run now under way will show whether the Sucker Punch card follows.
+- Luma (brightness) only: the colour plane is captured at a timing-dependent moment and isn't reliable yet.
 
 ## 2026-10-06 1:32 AM CDT — Correction: the "intro movie freeze" is not a proven stall when measured in game time
 
@@ -51,10 +58,6 @@ Last updated: 2026-10-06 1:32 AM CDT
  Still a captured replay from RPCS3, not our boot running the game, so it earns no credit. Clear-scissor behaviour and anisotropy are labelled unknown or approximated until the hardware probe measures them.
 
 ## 2026-10-06 12:36 AM CDT — Offset300 source PR opened; CI and independent lead review pending
-
-
-
-## 2026-10-06 12:24 AM CDT — Current-root copy branch verified at4,075; acceptedmain still4,074
 
 
 
