@@ -11,7 +11,7 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 - Anisotropy is labelled **approximated** until the hardware probe measures it. The 117 draws still refused hit register aliasing or unwritten lanes, and those stay refused rather than guessed.
 - New probe question list: **118 hardware questions** (9 top priority, including clock source, SPU wake, shader register overlap, aniso and vblank/flip).
  The next probe release (RC4) is planned from that list, so it skips failed tests instead of dying and resumes after a crash.
-- Still a captured-frame replay, not the game running natively. It earns no decomp or gameplay credit; the before/after picture at 419 draws is rendering now.
+- Still a captured-frame replay, not the game running natively. It earns no decomp or gameplay credit. Before/after below: chain-link fences, asphalt, a barrel and a character head fill in; the sky, city and the rest of the body are still missing.
 
 ## 2026-10-05 8:11 PM CDT — Another function's real C repaired and banked locally
 

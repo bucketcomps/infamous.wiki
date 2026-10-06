@@ -9,6 +9,17 @@ What the native boot has put on screen, oldest first. Every picture here is the 
 | 2026-10-04 | The full intro movie, "Sony Computer Entertainment presents" to the © 2009 line | icount 450M–586M (route 2) | **Closer.** The game's own decoder (no stand-in loaded), the real SPURS kernel, hardware-measured float maths. Still diagnostic: frames are viewed straight from the captured video planes, not through the game's own draw path | [Devlog](Devlog#2026-10-04-1051-am-cdt--the-boot-plays-the-intro-movie-save-points-are-in-the-official-code), [Devlog](Devlog#2026-10-04-252-pm-cdt--the-limit-fix-works-the-boot-runs-further-and-the-intro-movie-is-still-playing-at-586-million) |
 | 2026-10-05 | **First depth-tested 3D draw through our own renderer:** a captured opening-scene character head and hair mesh (Zeke) | not from our boot: a captured replay of the game's own draw commands from RPCS3 | **Diagnostic.** Our Vulkan renderer runs the game's real shaders, compressed DXT textures (134 mip levels) and per-draw depth/stencil state. Start buffers are cleared, not the game's exact frame. The depth test is effective: the hair mesh depth-sorts itself, with 9,259 fragments rejected | Devlog |
 | 2026-10-04 | One Sony-card frame, **held**: identical from ~630M through 764M. *Corrected 6:49 PM: this is mid-movie; the Sucker Punch half of `splash_america.bik` is never reached* | icount 630M–764M (route 2) | Same as the row above. This marks the next wall, not progress | [Devlog](Devlog#2026-10-04-633-pm-cdt--next-wall-the-boot-freezes-on-one-frame-of-the-intro-corrected-at-649-pm-the-freeze-is-mid-movie-see-above) |
+| 2026-10-06 | The same captured frame at **419 of 536 draws**: chain-link fences, asphalt, a barrel, a character head | not from our boot: a captured replay from RPCS3 | **Diagnostic.** Missing mip tails come from the game's own packages (byte-identical levels only); anisotropy is approximated; 117 draws refused (register aliasing, unwritten lanes). No sky or city yet | [Home](Home) |
+
+## 2026-10-06: the same frame at 419 of 536 draws (captured replay)
+
+Fences, asphalt, a rusty barrel and a character head now render. The sky, the distant city and the rest of the body are still missing (117 draws refused). Anisotropic filtering is approximated.
+
+![Before/after: 141 vs 419 draws](images/native/frame-before-after-141-vs-419-20261006.png)
+
+![419 of 536 draws](images/native/frame-419-of-536-20261006.png)
+
+![Build-up every ~50 draws](images/native/frame-419-buildup-20261006.png)
 
 ## 2026-10-05: first multi-draw frame (captured replay, 141 of 536 draws)
 
