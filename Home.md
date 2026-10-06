@@ -22,6 +22,10 @@ Screenshots document progress only.
 
 Last updated: 2026-10-06 6:15 PM CDT
 
+## 2026-10-06 6:42 PM CDT — Three-word reset C qualified; acceptedcount remains4,074
+
+
+
 ## 2026-10-06 6:15 PM CDT — First full-colour frame from our own boot
 
 - This is our own boot's frame at flip 321, in **full colour**, and it is **byte-for-byte identical to the real movie's frame** in all three colour planes, not just brightness.
@@ -46,13 +50,6 @@ Last updated: 2026-10-06 6:15 PM CDT
 - One of them came back with new answers that make our SPU emulation more exact. A second, independent AI engine re-checked every number from the raw results and agreed. The fixes are being built now.
 - The other one ran safely but hit a bug on our side before it could ask its questions. That's fixed and going back through review.
 - The volunteer gets a private write-up of their own results.
-
-## 2026-10-06 12:13 PM CDT — Correction: the movie's brightness is exact, its colour is not yet
-
-- Today's "frame-perfect" results compared only the **brightness** (black-and-white) part of each movie frame. That part is still exact on every saved frame.
-- We have now checked the **colour** too. Colour matches the real movie on only **83 of 362** saved frames. On the others, one of the two colour channels is wrong: in the first part of the movie it is wrong on every other frame, and it stays wrong on many frames later on.
-- We don't know the cause yet. It may be in the game's movie output or in how we save the frames. It's filed as a bug and being traced.
-- The earlier entries today now say "brightness" where they said "identical".
 
 ## Explore
 

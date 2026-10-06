@@ -2,6 +2,10 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 6:42 PM CDT — Three-word reset C qualified; acceptedcount remains4,074
+
+
+
 ## 2026-10-06 6:15 PM CDT — First full-colour frame from our own boot
 
 - This is our own boot's frame at flip 321, in **full colour**, and it is **byte-for-byte identical to the real movie's frame** in all three colour planes, not just brightness.
