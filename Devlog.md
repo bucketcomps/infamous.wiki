@@ -2,6 +2,10 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 12:24 AM CDT — Current-root copy branch verified at4,075; acceptedmain still4,074
+
+
+
 ## 2026-10-06 12:18 AM CDT — Main4,074 both post-merge units green; current-root copy bank reverified
 
 - Acceptedcount4,074 unchanged; final local4,075 publication head still pending. Rebank adds zero global

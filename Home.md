@@ -22,6 +22,10 @@ Screenshots document progress only.
 
 Last updated: 2026-10-05 11:50 PM CDT
 
+## 2026-10-06 12:24 AM CDT — Current-root copy branch verified at4,075; acceptedmain still4,074
+
+
+
 ## 2026-10-06 12:18 AM CDT — Main4,074 both post-merge units green; current-root copy bank reverified
 
 - Acceptedcount4,074 unchanged; final local4,075 publication head still pending. Rebank adds zero global
@@ -50,12 +54,6 @@ Last updated: 2026-10-05 11:50 PM CDT
 - **Proof the output didn't change:** all 1,705 per-draw images (colour, depth and stencil) are byte-identical to the earlier render. An independent review re-compared every one.
 - The same PR corrects the status page to the full frame: 425 of 3,521 draws.
 - **Probe RC4:** built and safety-reviewed (round 1 ACCEPT). The final build is in an RPCS3 smoke test, with independent reviews of the last changes underway. It goes to volunteers only after those pass.
-
-## 2026-10-05 11:20 PM CDT — Lead now accepts vector-zero PR's exact head; it is not merged yet
-
-- PR remains OPEN/UNMERGED. Acceptedmain4,073 unchanged, zero rebank adds no global function.
- Next copy push still waits for renderer CI; no producer labels/status/admin/merge actions.
-- All prior lead hardware/renderer/media history remains intact; no borrowed source/frame credit.
 
 ## Explore
 
