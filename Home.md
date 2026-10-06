@@ -22,6 +22,10 @@ Screenshots document progress only.
 
 Last updated: 2026-10-05 11:50 PM CDT
 
+## 2026-10-06 12:36 AM CDT — Offset300 source PR opened; CI and independent lead review pending
+
+
+
 ## 2026-10-06 12:24 AM CDT — Current-root copy branch verified at4,075; acceptedmain still4,074
 
 
@@ -46,14 +50,6 @@ Last updated: 2026-10-05 11:50 PM CDT
 - **Probe RC4 is held back on purpose.** A reviewer found that its emergency "give up and exit" path used the wrong system call: syscall 1 asks for the process ID, it doesn't exit.
  On a real PS3 the safety timeouts would have spun forever instead of quitting. Three earlier reviews and the probe's own test missed it, because the test checked the wrong number against itself.
 - The fix cross-checks the number against two public sources and adds a test that can't validate itself. RC4 goes out only after that passes re-review.
-
-## 2026-10-05 11:31 PM CDT — Renderer: textures deduplicated (the change merged); RC4 probe in final checks
-
-- The renderer now loads each distinct texture once instead of once per use. The captured frame needs 289 unique textures (147 MB), not 1,796 uses (1.16 GB).
- Its memory limit is unchanged, and the frame now renders on the committed renderer instead of a scratch build.
-- **Proof the output didn't change:** all 1,705 per-draw images (colour, depth and stencil) are byte-identical to the earlier render. An independent review re-compared every one.
-- The same PR corrects the status page to the full frame: 425 of 3,521 draws.
-- **Probe RC4:** built and safety-reviewed (round 1 ACCEPT). The final build is in an RPCS3 smoke test, with independent reviews of the last changes underway. It goes to volunteers only after those pass.
 
 ## Explore
 
