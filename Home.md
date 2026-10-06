@@ -11,9 +11,9 @@ Our PPU/SPU runtime runs the game's code, Sony's SPURS job system and the
 game's own helper-chip programs. It boots into the intro movie using the
 game's own decoder; it is slow, built to study behavior rather than play on.
 A clean-room renderer translates RSX graphics commands to Vulkan and has drawn
-the Sony and Sucker Punch splash screens in diagnostic runs. We measured
-844,920 instruction results on a real CECHL01 PS3 to model the Cell chip's
-approximate answers exactly. This is work in progress, not a playable release.
+the Sony and Sucker Punch splash screens in diagnostic runs. We use
+measurements from real PS3 consoles to model the Cell chip's approximate
+answers exactly. This is work in progress, not a playable release.
 
 Bring your own legally obtained copy. No game code, assets or keys are distributed.
 Screenshots document progress only.
@@ -42,7 +42,6 @@ Last updated: 2026-10-06 4:32 AM CDT
  Nothing in the reports was wrong about what the frames showed; we were wrong about what they meant.
 - The frame at flip 146 (below) is bright, almost white. It could be the Sucker Punch card fading in, or something else. The next saved frames will tell, and we're also watching for any loop back to the start.
 - **Speed is now the wall.** In the decode-heavy part of the movie our boot manages only about 6 flips per real hour, roughly 0.2 seconds of game time per hour. The movie is decoded on the SPUs and our SPU engine is slow, so a new run now uses our compiled SPU engine, which is proven bit-identical to the reference one.
-- Every boot now records its frames and is tracked in flips and real time against the real game. All runs play with no caps.
 - Also merged tonight: the test fix for local checks, and the design for running proven C inside the boot (ADR 0011).
 
 ## 2026-10-06 3:35 AM CDT — New sentinel-store C bank; final publication review still underway
@@ -59,6 +58,4 @@ Last updated: 2026-10-06 4:32 AM CDT
 - [Devlog](Devlog)
 - [Boot Progress Gallery](Boot-Progress-Gallery)
 - [How It Works](How-It-Works)
-- [Hardware Probe Results](Hardware-Probe-Results)
 - [Tools](Tools)
-- [Help With A PS3](Help-With-A-PS3)

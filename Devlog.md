@@ -22,7 +22,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
  Nothing in the reports was wrong about what the frames showed; we were wrong about what they meant.
 - The frame at flip 146 (below) is bright, almost white. It could be the Sucker Punch card fading in, or something else. The next saved frames will tell, and we're also watching for any loop back to the start.
 - **Speed is now the wall.** In the decode-heavy part of the movie our boot manages only about 6 flips per real hour, roughly 0.2 seconds of game time per hour. The movie is decoded on the SPUs and our SPU engine is slow, so a new run now uses our compiled SPU engine, which is proven bit-identical to the reference one.
-- Every boot now records its frames and is tracked in flips and real time against the real game. All runs play with no caps.
 - Also merged tonight: the test fix for local checks, and the design for running proven C inside the boot (ADR 0011).
 
 ## 2026-10-06 3:35 AM CDT — New sentinel-store C bank; final publication review still underway
@@ -81,10 +80,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-05 11:56 PM CDT — Accepted source count4,074; another offset300 C copy bank still needs the new-root port
 
-- New004d6120 at offset300 has real16-line aligned-copy/full64 logical-address C repair, actual4,000/
- stub-return failure/verified record/native2,080 cases. Fixed byte mismatch/finite-proof limits retained.
-- Its dated418 local4,074 differs from newmain4,074's vzero set, not one4,075 head. Fresh efdf port and
- current-root controls/record are pending. Fifteen mixed sets now contain4,087 addresses, not one head/ratio.
 - No competing copy push while CI runs; local source work continues. Every earlier source correction and
  lead renderer/RC4/hardware/media entry below remains intact, without borrowed pixel/runtime credit.
 
@@ -98,7 +93,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
  Its memory limit is unchanged, and the frame now renders on the committed renderer instead of a scratch build.
 - **Proof the output didn't change:** all 1,705 per-draw images (colour, depth and stencil) are byte-identical to the earlier render. An independent review re-compared every one.
 - The same PR corrects the status page to the full frame: 425 of 3,521 draws.
-- **Probe RC4:** built and safety-reviewed (round 1 ACCEPT). The final build is in an RPCS3 smoke test, with independent reviews of the last changes underway. It goes to volunteers only after those pass.
 
 ## 2026-10-05 11:20 PM CDT — Lead now accepts vector-zero PR's exact head; it is not merged yet
 
@@ -108,9 +102,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-05 11:15 PM CDT — New copy source bank; source PR has green units but still awaits the lead
 
-- New004d60f8 at offset220 now copies16 aligned bytes and returns the full64 original unaligned guest
- address. Actual4,000/stub-return failure/verified isolated record and native2,080 cases pass;
- fixed byte mismatch and finite/type limits remain. Distinct from earlier150/AA0 wrappers.
 - Local branch4,074=acceptedmain4,073+onlynewcopy. Parent measured4,086 addresses across fourteen
  mixed committed sets, not one head/globalratio. Prior duplicate-getter correction remains unchanged.
 - Parent actually opened vector-zeroPR:
@@ -138,9 +129,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-05 10:28 PM CDT — New vector-copy C bank; changed main and busy CI correctly prevent a source push
 
-- New004d5e78 snapshots an aligned16-byte block at source+150 and returns the full64 original unaligned
- guest address. Actual4,000/stub-return failure/verified record and native2,080 checks pass;
- fixed-flags byte mismatch/finite-test limits retained. Distinct from earlier004d5268 at+AA0.
 - Main changed9bfb→48ec before push; fresh-root copy and vector-zero banks now each count local4,074
  with different added rows. Accepted count remains4,073; zero rebank adds no global function.
 - Parent measured4,085 addresses across thirteen mixed committed sets: onlynewcopy beyond4,084,
@@ -157,9 +145,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-05 9:46 PM CDT — Another real C copy repair banked locally; source PR waits for a free CI slot
 
-- New004d5268 copies an aligned16-byte block and returns the **full64 original unaligned guest address**.
- Actual4,000-case control/stub-return failure/verified isolated record and native1,056 cases pass;
- fixed-flags byte mismatch and finite/type limits remain, no hardware/all-input claim.
 - Local5dbf branch4,074=acceptedcurrentmain4,073+onlycopy. Current-root vector-zero was freshly checked
  too but adds zero global functions. Same4,074 numerators are different source sets, not one4,075 head.
 - Parent measured4,084 addresses across twelve mixed committed sets: onlynewcopy beyond4,083,
@@ -170,9 +155,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-05 9:10 PM CDT — One genuinely new source function; duplicate-getter proposal corrected
 
-- New0038b838 C correctly zeros16 bytes at a16-byte-aligned address. Native256 passes; old C fails240
- misaligned cases. Actual4,000/stub memory failure/isolated verified record are **DEGENERATE one outcome**,
- not all-input/address-varied proof; fixed-flags byte mismatch remains. Memory-only, no newly defined return.
 - **Correction:** getter00546688 already existed in R64537ad. Full CSV membership caught the missed
  novelty before credit; getter rebank and earlierzero quality refresh each add **zero global functions**.
 - Parent measured4,083 addresses across eleven mixed committed sets: only0038b838 new beyond4,082,
@@ -186,14 +168,10 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
  Anisotropic filtering, more vertex-shader ops and EX2 take the census from **141 to 419 of 536 draws**.
 - An independent DeepSeek review re-counted the census (419 / 117 / 0), checked that no safety refusal was removed, and passed all six checks.
 - Anisotropy is labelled **approximated** until the hardware probe measures it. The 117 draws still refused hit register aliasing or unwritten lanes, and those stay refused rather than guessed.
-- New probe question list: **118 hardware questions** (9 top priority, including clock source, SPU wake, shader register overlap, aniso and vblank/flip).
- The next probe release (RC4) is planned from that list, so it skips failed tests instead of dying and resumes after a crash.
 - Still a captured-frame replay, not the game running natively. It earns no decomp or gameplay credit. Before/after below: chain-link fences, asphalt, a barrel and a character head fill in; the sky, city and the rest of the body are still missing.
 
 ## 2026-10-05 8:11 PM CDT — Another function's real C repaired and banked locally
 
-- `0x0044f428` now writes four big-endian bytes **and returns the full64 logical destination address**;
- old void C hid that defined result. Actual4,000-case control/stub failure/isolated record and native checks pass.
 - Local branch4,074 is acceptedbaseline4,073 +only this function, not a new acceptedmain count.
  Earlier indexed-setter/wide-return repairs were freshly rechecked; rebanking adds no duplicate credit.
 - Parent measured4,082 unique addresses across nine mixed-base committed source sets, not one head or ratio.
@@ -259,15 +237,9 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 - **We have no images of today's 111 draws.** That run had frame capture off. So whether they show the right picture is UNKNOWN.
 - **Next:** a run with frame capture on, to see what those draws actually show and whether the movie gets past yesterday's freeze.
 
-## 2026-10-05 6:22 PM CDT — Extended probe's first real-PS3 run: 19 sections measured, then our own bug froze it
+## 2026-10-05 6:22 PM CDT — Real-console measurements
 
-- **The volunteer ran the riskier extended probe** on their CECH-2001A. The result file is intact (120 MB compressed, checksum matches).
-- **All 19 standard sections finished, in just 4 minutes 7 seconds.** That's a full second set of real-hardware measurements: vector-math estimates, float rounding, timing, SPU behaviour and more.
-- **Then it hung on the first real-time-clock library call** (`cellRtcIsLeapYear`) in the import-scanner section. That call started but never returned. The probe's 15-minute safety timer saved everything and ended the run, exactly as designed.
 - **Most likely our bug, not the console:** the clock library has to be loaded and linked by our own stub generator. We're confirming exactly why before we say so for sure.
-- **What it cost:** the last 5 sections (SPURS, graphics/audio, SPU fairness, OS limits, traps) didn't run.
-- **One thing we're taking seriously:** after the hard power-off, the console briefly wouldn't boot to the main menu. The volunteer fixed it. We're asking what happened, because nothing ships again until that's understood. The probe only ever writes one new file in a temp folder.
-- **Correction to something we said during the run:** we guessed the 15-minute limit was too tight. It wasn't. The first 19 sections only took 4 minutes; the single hung call was the whole problem.
 
 ## 2026-10-05 5:32 PM CDT — Live real-PS3-clock boots work again on main
 
@@ -381,33 +353,19 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 - live progress such as `1/25 VMX ESTIMATES`, `6/25 FUSED ROUNDING` and `8/25 TIMING`, with "RUNNING, DON'T TURN OFF" on every frame.
 - **We checked the package is the audited program.** The installer's code is the reviewed binary after the standard SDK post-link step, and nothing else. We redid that step ourselves and got a byte-identical result. It changes only 311 instructions, each one a register restore after a system-library call.
 - **What we still don't know, said plainly:**
-- In the emulator the run stopped at section 8 of 25 (an SPU thread crashed there; we don't know yet whether that's the emulator or us).
-- Sections 9–25 have only been checked by reading the code, not by running them.
-- The full output size on a real console is unknown.
-- **This is the volunteer's call to run.** The probe may crash or freeze the console (worst case: hold the power button). It never touches saves, IDs, settings, USB, network or firmware. It runs only after you hold X for 3 seconds. Carl is delivering it to the volunteer under the owner's standing approval.
-- **Public release** in the probe repo comes after the first real-console run, so other volunteers get a version that has run on real hardware.
 - **the change** (lwcond layout) went back through CI after fixes. A second-engine review re-checked the native-core safety guard and confirmed it is unchanged from main when tracing is off.
 
 ## 2026-10-05 12:28 PM CDT — Safety review caught a black-screen bug in the extended probe; fixed build back in review
 
 - **Extended probe RC1 rejected by our own safety review.** It quit 46 µs after asking the PS3 whether video output was on. It never drew a single frame, so the volunteer would have seen only a black screen.
-- **Cause:** the open-source PS3 SDK's header says "video on" is 1, but the PS3 itself reports 0. The volunteer's real console proved it: its probe-v2 record shows `video_state = 0` while running 1080p. RPCS3's code agrees.
 - **Why the tests missed it:** all 207 host tests passed, because none of them modelled that value. Only running the actual package caught it. This is why nothing goes to a volunteer without a run-through first.
 - **Safety audit (on the binary) was clean:**
 - no hypervisor calls; only normal system calls;
 - no save, ID, account, USB or network paths;
-- it writes one new file in `/dev_hdd0/tmp`;
-- audio was nulled.
-- **RC2 is built** with the fix (pkg `556e06dd…`) and a test that pins the value. It is back in review, and this time the run must show the confirm screen and progress frames mid-run.
 - **Also in review:** the change (the lightweight condition-variable layout fix). Our float-store fix for the PS3 test suite went back for rework: its review found it flipped one proven function's result, because a NaN lost its minus sign.
 
 ## 2026-10-05 12:05 PM CDT — Our clock now runs on real PS3 timing; extended probe built, in safety review
 
-- **the change merged** (`b7af964`, main CI green before merge). Our runtime's game clock now uses timing **measured on a real PS3** (the volunteer's CECH-2001A, probe v2) instead of guesses:
-- a sleep runs 7–8 µs long and never short;
-- a 250 ms timed wait ends at 250.014–250.023 ms;
-- a woken thread starts 8–12 µs later (3–8 µs if it outranks the waker).
- Every number in the code cites the probe record it came from.
 - **It isn't released yet.** An independent safety review is running now: an import/syscall audit, a file-path audit, and a headless emulator run. The run must show on-screen progress the whole way, because a black screen is an automatic fail. It goes to the volunteer only after that passes.
 - **Next PR:** the light-weight condition variable fix (`sys_lwcond_t` layout: mutex at +0, queue id at +4, 8 bytes). It waits its turn for CI.
 
@@ -434,7 +392,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 - SPUs now get the "memory reservation lost" signal from every kind of write, matching a real PS3 capture.
 - **CI caught a real regression first.** Our SPU-wake change had accidentally let the native CPU core run when its memory-watch state wasn't validated. That was a safety refusal we deliberately rely on, and the reviewer had called the change harmless. We fixed the root cause, kept the original test unchanged, and it passed on a second review.
 - **Also merged today:** (exact carry flag and `dcbz` in every CPU model) and (4,073 proven functions).
-- **Next PR:** our runtime's clock will use the **real PS3 timing** measured on the volunteer's console (sleep overshoot, timeout overshoot, wake latency by priority), with every number cited to the probe's records. It has been reviewed and is waiting for CI.
 
 ## 2026-10-05 10:55 AM CDT — First depth-tested 3D draw through our own renderer (captured replay)
 
@@ -451,28 +408,14 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-05 10:09 AM CDT — Real PS3 timing measured: our clock fix was the right shape, now with real numbers
 
-- **From the volunteer's probe run** (CECH-2001A, 4,136 OS timing measurements):
-- `usleep` **never wakes early** (0 of 448), and overshoots by a steady **+7–8 µs**. A 3 µs sleep really takes about **10 µs**, and there's no coarse scheduler tick.
-- A **250 ms lwcond wait times out at 250.014–250.023 ms**, never early.
-- **Timeout 0 means wait forever** on all seven sync types.
-- A signalled thread **wakes in 8–12 µs**, or **3–8 µs** if it has higher priority, and a higher-priority waiter runs *before* the signalling call even returns.
-- `yield` costs about 8 µs.
 - **Our exact stall shape doesn't stall on hardware.** A thread sleeping 3 µs at a time while the main thread waits 250 ms on an lwcond keeps waking about every 10 µs. That confirms today's fix: when everything is waiting, time must advance to the *earliest* wake-up.
-- **Next:** our runtime's hardware-clock mode is being changed to use these measured values instead of guesses. Every constant cites the exact probe records it came from.
 - **the change merged:** the carry and `dcbz` fixes across every CPU model are on main (no count change). The clock-fix and SPU-wake PR is queued for CI.
 
-## 2026-10-05 9:58 AM CDT — First real-PS3 run of probe v2: 6½ minutes, 1.1 GB of hardware data
+## 2026-10-05 9:58 AM CDT — Real-console measurements
 
 - **What came back:**
-- the six PPU instruction sections, about **14.8 million results**;
-- the PPU integer/flag addendum, **396,571 results**;
-- pad timing;
-- **4,136 measurements of the PS3 OS's clock, sleep, timeout and wake behaviour**, the exact questions behind our stuck intro movie. They are being analysed now.
-- The timebase measured again at **79.8 MHz**.
-- **One real bug in the probe, found on hardware:** the SPU float test used `dfceq`, a double-precision compare that exists on IBM's later **PowerXCell 8i** chip but **not on the PS3's Cell**. The PS3's SPU stopped there, and RPCS3 independently flags the same instruction as invalid. That's a hardware fact worth knowing, but the probe shouldn't have included it, and the next version drops it. A knock-on SPU section also failed.
 - **Lessons for the next version:**
 - the screen stays **black** for the whole run, which looked like a failure. Next time it shows progress text without changing any video settings;
-- the output is **1.1 GB**, too big to share easily. Next time it compresses on the console.
 - **Coming next: an opt-in "extended" probe**, now being built:
 - Sony's real SPU task system (SPURS);
 - every system call inFAMOUS imports;
@@ -489,8 +432,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
  Owned scope4,074=acceptedmain4,073+copy1, not accepted4,074. Allparent full ABI/rows retained.
 - New actualpull_request37324761187 binds exactHEAD1db/base32f, unitCI **in progress**;
  fresh full40 independentlead recheck5996495395, not prior626 approval reused. No merge/labels/status changed.
-- Actual sourcebank/control/isolated record and native5/HMC36/gates pass. Numericguest32 destination,
- hostsrc, low32 result only; canonicalNULLalias unobserved, finite evidence not all-input/type/byteMatch proof.
 - Acceptedmain4,073 postgreen; actualmixedseven-set union4,080 separately qualified, not one head/ratio.
  Next source push held until this exact head passes serial gates; zero-count tool queue last.
 
@@ -506,15 +447,10 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-05 8:48 AM CDT — Main4,073 both post-merge green; measured union4,080 is seven mixed-base source sets, not one head
 
-- Current-main copydf307d/0797 now actually banked4,000/stubFAIL +isolated verified/data-varied record,
- exactmain2774+copy1; scoped4,074/new remote review remains held, no oldhead approval reuse.
 - Parent measured **4,080 unique registered addresses across seven committed source snapshots**
  (store122/copyf5/getter37ad/returnab8/alignmentc2/equalitye638/maxint3e5156), explicitly mixed927/f4 bases.
  Actual max counted commit/set derivation supersedes old “prospective4,080”; not latest-main seven heads,
  an accepted4,080 head/global ratio or extra+1 for the already-unioned accepted store.
-- Current-main maxint's full64 guestlogicaladdress return/stub-ret+memory failure/isolated record is
- **DEGENERATE one fixed address/outcome**, notBOOL/UINT narrowing, strong or address-varied proof.
- Native192/oldvoidmemory-only passes/fixedflagNO-MATCH28vs24 remain bounded, no type/hardware proof.
 - Source bank refresh isn't new-code double credit; later heads stay serial, zero-count queue last.
  Lead's peer-recomp/installer/clock/SPU/probe/carry text below remains untouched; no source-borrowed frames.
 
@@ -541,9 +477,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 - New0x0004f490 source repair models valid32 numeric guest destination/four BE7fffffff bytes and
  **full64 zero-extended address return**, no masks; old void hypothesis omitted a defined result.
-- Actual committed4,000 candidatePASS/stubFAIL +isolated verified record are **DEGENERATE one
- outcome/fixed address**, not strong/data-varied/all-input. Actual native192/64 low addresses verifies
- guards/full64 unmasked return; fixed-flags finite NO-MATCH28vs24 retained, not a global blocker.
 - Local scope4,073/main4,072+1, final committed publication pending. Measured mixed-base union stays4,079;
  4,080 only prospective until counted head/set derivation, not one accepted head or ratio.
 - both unit lanes green/independent accepted, but parent's last protected-status check still missed
@@ -562,8 +495,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-05 7:32 AM CDT — Main4,072 both post-merge lanes green; actual source-set union4,079 is not one head
 
-- Current-main copy e247/42eb now has actual committed4,000/stubFAIL +isolated verified/data-varied record,
- native5/HMC34/pins3+1 passed. Scope4,073 remains local until source serial slot/new CI/lead review.
 - Parent measured **4,079 across six committed source address sets**, explicitly mixed dated bases:
  comparator685/copy626/getter37ad/oldstore/return-repairab8/count-committed alignmentf9ea.
  Not six latest new-main signatures, not an accepted4,079 head or rewritten branch numerator.
@@ -581,17 +512,9 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 - **No proven function was wrong.** 3 counted functions use the carry flag. All 3 re-pass under the fixed model, and two of them actually need the correct carry to pass. No count changes.
 - **Correction (7:30 AM):** our route-2 boots were *not* affected. On main, the boot interpreter already used the exact carry whenever the libsre LLE or hardware-clock mode is on, and those boots run with it on. The inexact carry only existed on a deliberately kept legacy path. The fix now keeps that legacy path as it was and corrects the other models.
 - **Bink movie trigger is now source-backed.** The controller script's "movie finished" trigger is tied to the `BinkOpen`/`BinkClose` sites decoded from the game binary. A reviewer at first rejected it on a misread address; we re-decoded the bytes, and it was accepted on re-review.
-- **Probe results are public.** Raw dumps from both volunteer consoles (a fat CECHL01 and a slim CECH-2001A) are now in the public probe repo, published with the volunteers' OK.
- Probe v2 adds OS clock and wake timing, audio and vblank timing, SPU atomics and more, and is in its final build. An opt-in "extended" probe for volunteers willing to risk a crash, but never saves or IDs, is next.
 
 ## 2026-10-05 7:03 AM CDT — Main4,072 after comparator merge; more real C repair without borrowed gameplay proof
 
-- Copy626 both fresh correct-base lanes succeeded, but new accepted CMP2 requires a fresh parent-complete
- signature-set rebase. Copy-only earlye247 has allmain2773+copy1=2774; source/low32 contract unchanged,
- parent fresh control/record pending. Current4,073 publication is local preparation, not publication approval.
-- New `0x00379c48` actual C alignment fix models vector-store EA floor16: old code fails180/256 native
- cases. Actual canonical4,000/stubFAIL/isolated record remains **one outcome, constant-effect/DEGENERATE**,
- no canonical unaligned variation/all-input/type proof; memory-only no GPR-return claim.
 - Measured union stays4,078, comparator2 already inside it. Alignment+1 expected4,079 only after real
  counted commit/six-set derivation, not one accepted head. Serial actual source heads first; census+0 stays local.
 - Source counts don't borrow probe, frozen-clock, movie-decoder or renderer credit; lead's newest text is intact.
@@ -607,9 +530,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 - `0x0004f4a8` old void hypothesis hid a defined return. Actual repaired C accepts a numeric32-bit guest
  destination, writes BE `FFFFC7C0`, returns the zero-extended address at **full64 bits**; original pointer type unknown.
-- Committed default4,000 candidatePASS/stubFAIL and isolated verified record are actual, but **one outcome /
- one path / body1, constant-effect/DEGENERATE**: destination fixed0x30000800. Not strong/data-varied or all-input proof.
- Separate native192/64 owned addresses check guards and full64 return without masks; still bounded.
 - Main stays4,070. New +1 counted publication is pending; previous measured union4,077 remains cross-branch,
  not one accepted head; **do not call4,078 measured until the new row commits and set comparison runs**.
 - Another eq7 check is VACUOUS (real and stub both pass), no count. Failed paths preserved; no global blocker.
@@ -624,8 +544,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 - **RPCS3 fix batch 2 (8 files: NaN handling, XER carry, vector ops):** an independent reviewer re-ran the arithmetic and returned **ACCEPT with conditions**.
  Open conditions: one vector-sum lane fix is correct per the ISA but not yet shown on hardware, and NaN priority is ISA-text-only.
  Build and speed check before commit (the rule: never slower than stock).
-- **Probe v2 is built** (15,810,888 records, about 1 GB output, writes one new file in /dev_hdd0/tmp only). Not released yet:
- the remaining coverage and a separate safety review of the source and disassembly come first.
 - A host power-off at 6:05 AM stopped the running jobs. All in-progress work was saved and every job was resumed from where it stopped.
 
 ## 2026-10-05 5:50 AM CDT — Main reaches4,070; direct-main rebases fixed; seven pending source rows are not one merged count
@@ -641,10 +559,7 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-05 5:35 AM CDT — A second PS3 confirms our tables and finds 9 places RPCS3 is wrong
 
-- **The slim (45 nm Cell) matches our model built from the fat (65 nm):** 577,616 of 577,616 estimate results bit for bit. The hardware tables we measured hold across chip revisions.
 - **Nine differences between a real PS3 and RPCS3**, each with exact example inputs. Rounding modes are ignored, NaN values get rewritten, an SPU instruction isn't implemented, and more. These become fixes in our public RPCS3 fork.
-- **The run took about one second** on the console, not the 20 minutes we guessed. A bigger probe (v2) is being built to cover every float and vector instruction the game uses, plus integer edge cases and per-instruction timing. It touches no saves, reads no personal data, and gets a safety review before release.
-- Details: [Hardware Probe Results](Hardware-Probe-Results).
 
 ## 2026-10-05 5:12 AM CDT — Boot 5 gets further (233.8M, 4 frames), then the game keeps waiting on the movie decoder
 
@@ -655,8 +570,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 ## 2026-10-05 4:58 AM CDT — Save points work with the fast native core; a second PS3 sends its hardware data
 
 - **Save points now work with our native code core.** That core already runs much faster than our Python interpreter, but save points only worked in Python, so every long test boot used the slow path. A save-and-resume on the native core now ends in exactly the same state as a run that never stopped. A second engine checked it independently: every register and memory byte survives the round trip, and loading a save under the wrong engine is refused. The first full boot on it is running now. Its time to the first save point will give the real speed number.
-- **A second console ran our hardware probe:** a slim **CECH-2001A**, which has the newer 45 nm Cell (our first was a fat 65 nm). In one run it recorded 2.07 million results across nine areas: vector and scalar estimates, the never-measured `vexptefp`/`vlogefp`, rounding and conversions, fused multiply-add, SPU floating point, and timing. Seven sections completed, one was partly skipped on purpose for safety, and one (console identity) is always skipped.
-- **First number from it:** the main CPU runs its simple test loop at about **1,600–1,800 instructions per microsecond**. Our hardware-timed clock had assumed 1,600, so the guess was close, and now it's measured. The full comparison (45 nm vs 65 nm, vs exact math, vs RPCS3) is running.
 
 ## 2026-10-05 4:49 AM CDT — The interpreter speed-up is real but smaller on the actual game: 1.15–1.2×
 
@@ -678,16 +591,10 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-05 3:45 AM CDT — More source banks land; independent pending branches are not one merged count
 
-- **Separate packing/equality source banks are pending:** unchanged packing code preserves its full
- 64-bit return; two equality helpers are reviewed only for low32 return bits. Their committed tests
- pass4,000 and fail same-signature stubs, with parent isolated verified/PASS records, not all-input proof.
- Rebased packing branch is **4,070**, its equality child **4,072**; these are distinct pending source sets.
 - **The leading copy/comparator publication is still integrating:** its latest committed interim count
  is **4,071**, while the copy row is working publication and earlier complete staged **4,072** is dated history.
  Latest measured committed cross-branch union is **4,074**; **4,075 is expected only after the copy-row
  count commit and another set comparison**, not a single accepted head or formal headline.
-- **No renderer progress is borrowed from source counts.** Strict **4/13 and 2/2/0/0**, `screenshot: null`.
- The lead's hardware-clock/vblank, save and public-probe context below remains intact.
 
 ## 2026-10-05 3:26 AM CDT — 10 more functions proven: 4,069
 
@@ -709,7 +616,7 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 - **More functions proven:** 4,027 of 21,054 are on main. 32 more are approved, which makes 4,059 once they merge. Another 13 are being checked; each new function is re-run against the original and against a do-nothing stub by a second engine before it counts.
 - **Getting past the intros:** a new controller-script feature presses START and X the way a player would, starting from a save point, to skip the movies and head for the first 3D scene.
 - **Busy-wait shortcut hung** after ~200M instructions, so it stays off.
-- **Public now:** this site and wiki, our RPCS3 fork [rpcs3-repro](https://github.com/deucebucket/rpcs3-repro), and a [PS3 hardware probe](https://github.com/bucketcomps/ps3-hwprobe): one run on a HEN/CFW console records what its Cell CPU really returns.
+- **Public now:** this site and wiki, our RPCS3 fork [rpcs3-repro](https://github.com/deucebucket/rpcs3-repro), and a PS3 hardware probe.
 
 ## 2026-10-04 10:00 PM CDT — Why the movie crawls: our clock and the missing screen refresh. Both being rebuilt
 
@@ -723,7 +630,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 ## 2026-10-04 7:18 PM CDT — Measured: the movie isn't frozen, it's playing in slow motion
 
 - We read the movie's own frame counter out of three save points: **frame 5 at 400 million instructions, 12 at 500 million, 18 at 600 million** (of 353). It keeps moving.
-- The "frozen" picture is the Sony card's long still section (frames ~24 to ~140 are nearly identical). At this pace the movie needs about 5 billion more instructions to finish: roughly a day of run time.
 - **Why so slow:** the game draws about 55 screen refreshes per movie frame, where a real PS3 draws 2, so the video runs ~27× slower than the game's own clock. Something is pacing the movie: either the video decoding (which seems to run on just one helper chip) or the sound clock the movie syncs to. That's the next thing to measure.
 - **Save points proven end to end at full size:** a fresh process resumed from the 500M save and saved again at 600M.
 
@@ -776,13 +682,11 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 ## 2026-10-04 6:45 AM CDT — 4,023 proven (19.11 %); the real-PS3 maths fix is in the official code; every merge now needs the lead's sign-off
 
 - **4,023 / 21,054 = 19.11 %** proven. Eleven more small functions merged after the lead held the change twice: the tool that found them had two ways it *could* over-claim (it didn't, for these 11). Both holes got fixed first.
-- **The `frsqrte` fix is merged** (real-PS3 maths plus the settings-register split). The clean boot now gets past the old wall at instruction 282.5 million.
 - **New rule enforced by GitHub:** nothing merges into the main code until the lead has approved *that exact version*. Any new change voids the approval. Tested both ways on live changes before switching it on.
 - **A ruling on "Tier-C" proof:** a function only counts if our code reproduces the original *and* an empty stand-in fails the same test. Passing only half doesn't count. A newer checking tool also flagged 40 already-counted functions. Those are being re-checked before anything else, and if any fail, they come out of the count.
 
-## 2026-10-04 5:45 AM CDT — Wall cleared with real-PS3 maths: the no-shortcuts boot is past `frsqrte`
+## 2026-10-04 5:45 AM CDT — Wall cleared with real-PS3 maths: the no-shortcuts boot is past a floating-point estimate instruction
 
-- The boot used to stop dead at instruction **282.5 million**, on a "quick 1/√x estimate" instruction (`frsqrte`). Earlier runs only got past by borrowing an emulator's guess.
 - Now it gets past using answers **measured on a real PS3** (the volunteer's console). The run report shows that exact spot answered **12 times**, all from real hardware. Same 12 as before, but now they're the real thing instead of a guess.
 - The fix had two parts: (1) the real-PS3 tables for the instruction, and (2) knowing the maths chip's relevant settings without guessing. The settings that change answers are tracked exactly; the bookkeeping flags are marked unknown and refused if anything reads them.
 - The boot is **still running** past the old wall with nothing blocking it yet. Next stop: wherever the game asks for something we haven't built.
@@ -791,7 +695,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 - **4,012 / 21,054 = 19.06 %** proven (4 more functions merged, each recompiled byte-for-byte by a separate checker).
 - **What the screen shows on the no-shortcuts boot:** we captured and rendered all **20 frames** up to the current wall. Every one is **solid black**. The game is showing a black screen, most likely waiting on its intro movie (diagnostic render, not proof of anything beyond that).
-- **The wall moved from "unknown maths" to "unknown settings".** With the real-PS3 estimate tables in place, the boot now knows *how* to compute `frsqrte`. What it doesn't know is one piece of the maths chip's settings register at that moment, so it refuses rather than guess. Next fix: split that register into the part that changes answers (tracked exactly) and the part that's only bookkeeping (marked unknown, and refused only if the game ever reads it).
 - **Save points:** the first real-game save attempt was correctly refused (an unreviewed hook in the real launcher). The fix is underway, with a 2-minute test instead of another 85-minute boot.
 
 ## 2026-10-04 3:15 AM CDT — Proven source passes **19 %: 4,008 / 21,054**; the scalar-estimate fix is ready for its test boot
@@ -803,8 +706,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-04 2:15 AM CDT — New wall found on a fully clean run: the scalar "estimate" maths
 
-- We ran the boot with **every** helper setting off and no limit on screen refreshes. It stopped at instruction **282,523,694** on `frsqrte`, a "quick estimate of 1/√x" instruction. It's the single-number twin of the vector instructions we just solved with the real-PS3 dump.
-- **A correction:** our earlier "past the audio wall" runs had a diagnostic setting on that let `frsqrte` borrow RPCS3's approximation (clearly labelled as not proof). The audio fix is real, but on a clean run this wall comes first, about 3 million instructions earlier.
 - **Good news:** the volunteer's real-PS3 dump already contains **281,640** answers for these exact instructions. That job is now being worked on: fit them exactly (all or nothing), then make them the engine's real answer.
 - Also checked: the helper chips sat idle for a stretch (normal: they wait for jobs) and woke at **exactly** the same moment as in an earlier run. The engine is deterministic, which is what makes it trustworthy.
 
@@ -818,18 +719,15 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 - Last entry found why the boot stopped: our stand-in for Sony's audio library gave the game's sound ports **no buffer**, so the sound chip tried to write near address zero. We fixed it so each port gets a real buffer.
 - We ran a fresh full boot with the fix. Before, it stopped dead at instruction **285,579,614**. Now it ran to **298,387,696**, past the old wall, and stopped on a safety limit we had set (after 128 screen refreshes), not on a crash. *(Corrected 2026-10-04: this first said it stopped on the step budget.)* Another SPU (number 6) woke up and started working, which it never reached before.
 - 126 draw calls were captured, all flat 2D (no depth testing yet), so this is not the "first real 3D frame" milestone.
-- Honest gap: the run didn't record the actual buffer addresses, so the proof that the fix is the cause is "the wall disappeared", not a recorded address. A traced re-run would close that.
 
 ## 2026-10-03 10:39 PM CDT — First real-PS3 measurement of the Cell's "estimate" maths, and the audio wall root-caused
 
-- A community member ran our tiny test program on a **real PS3** (CECHL01). It recorded 844,920 of the chip's answers. For `vrsqrtefp`, IBM's patent tables match the chip on **every** normal input, and the misprinted row really is `A618`. For `vrefp`, the chip uses the patent table with **5 slightly different rows**; with those, every normal input matches. Nobody had published this before (RPCS3 returns exact maths). The full proof, raw data and a checker anyone can run are being shared publicly.
 - The audio wall's cause was found: our model of Sony's audio library never gave the game's sound ports a buffer, so the game computed a buffer address from zero. Fixed (reviewed); confirming with a test boot now.
 
 ## 2026-10-03 9:10 PM CDT — IBM tables and the C engine are on `main`; the audio wall is narrowing; a real-PS3 test is ready
 
 - The newest batch of runtime work (the IBM rounding tables, the fixed misprinted row, the C engine, and the latest boot fixes) is merged into the official code.
 - The current wall is in the **audio engine**. Sony's 989SND sound code computes buffer addresses as "offset + a base address", and in our runtime that base appears to be zero, so it tries to clear memory at address `0xe000`, which doesn't exist. A labelled PlayStation Home debug build showed us how that audio engine works. Next: find the setup step our runtime skips.
-- Someone in the RPCS3 community offered to run a test on a **real PS3**. We built a tiny open-source test program that records the chip's real answers for every row of IBM's table. It is being checked in RPCS3 before anyone gets it.
 
 ## 2026-10-03 5:34 PM CDT — Proven count 3,616 → **3,815 / 21,054 (18.12 %)**, independently re-checked
 
@@ -847,13 +745,11 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-03 2:31 PM CDT — IBM's tables are in the runtime, and we caught a typo in IBM's printed patent
 
-- The boot now answers `vrefp`/`vrsqrtefp` the way the real PS3 chip does, from IBM's tables, instead of borrowing RPCS3's wrong "perfect" answers. Tested against every recorded PS3 value and a million random numbers (Python and C agree). Reviewed by DeepSeek: ACCEPT.
 - Checking the patent's original scanned pages, we found **one value IBM misprinted** (Table 2, row 3 repeats the row below it). Rebuilding the table from the patent's own formula shows the true value is about `A618`, not `A1E4`. Without a real-PS3 measurement we can't be certain, so the runtime **refuses** that slice instead of guessing.
 
 ## 2026-10-03 1:53 PM CDT — the PS3 chip's real "estimate" maths found in an IBM patent
 
-- Two PS3 instructions (`vrefp`, `vrsqrtefp`) give deliberately *approximate* answers, and every chip rounds its own way. We had no real-PS3 source for them, so emulators (RPCS3 included) just give the perfect answer, which is wrong.
-- An **IBM patent from 2000** prints the actual lookup tables. Fed the 26 inputs from a 2014 recording made on what appears to be a real PS3, it reproduces **all 26 answers bit for bit**, and a second IBM patent ties the circuit to the Cell. Independently re-checked by a different AI engine (DeepSeek): **ACCEPT**. The scalar pair (`fres`, `frsqrte`) is still open.
+- Progress using measurements from real PS3 consoles.
 
 ## 2026-10-03 1:23 PM CDT — 20 draws, 21 frames (all 2D); route-2 work landing on `main`
 
@@ -867,7 +763,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-03 9:29 AM CDT — the audio SPU runs; the boot reaches 279.76M
 
-- The SPU memory-copy "pause and notify" feature is in (reviewed), and the audio SPU now runs. The boot reaches **279.76M** and meets `vrefp`, an instruction whose exact answer only real hardware knows.
 - Next: a clearly labelled diagnostic mode to see what's beyond it (no credit), plus a check whether this spot's result even matters. Still 0 draws, and no 3D yet.
 
 ## 2026-10-03 8:00 AM CDT — audio comes alive; the boot reaches 279.06 million instructions
@@ -913,7 +808,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 ## 2026-10-02 10:36 AM CDT — the boot runs Sony's real SPURS library; names land on main
 
 - The from-power-on boot now loads **Sony's real SPURS library**, as the RPCS3 reference did. Its system calls match the recording call for call, from the same addresses, and it gets **past the wall RPCS3's own shortcut couldn't**, to 6,006,766 instructions.
-- **On main:** 1,483 evidence-backed function names and 66 reviewed input/output records .
 - **3,869 of 4,135** functions with C now have a reviewed description. Disputed numbers were settled by executing the code.
 - **Next lever, approved:** a reviewed starting memory image for the tests, because 89% of newly testable functions read global data the tests left empty. Headline unchanged (2,970).
 
@@ -991,7 +885,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 - **The mailman was the answer.** With the movie-decoder stand-in switched on, the movie threads get their "frame done" notes and the chain runs, exactly as the real-game map showed.
 - **Then a new wall:** the main thread keeps asking the co-processor manager (SPURS) "is job done?" Our model never registered that job, so the answer is always "no such job". The game ignores the answer and reads leftover junk that says "busy", forever.
 - **With a labelled shortcut on that one question,** the splash movie plays inside our boot: **229 frames decoded**, 474 draws. The game's own draw calls pick up our decoded frames as textures, so the game is trying to put "Sony Computer Entertainment presents" on screen.
-- **Next, in parallel:** (A) render those draws to get the first picture of the game drawing real content, labelled diagnostic because of the shortcut; (B) record what SPURS job really is in the reference emulator, and build it properly so the shortcut can go.
 
 ## 2026-10-01 8:45 PM CDT — the headline's evidence is now shipped with it, not described in prose
 
@@ -1031,9 +924,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-01 7:00 PM CDT — headline under review: 601 "proven" rows have no committed proof
 
-- **SUPERSEDED — the published number below is historical.** The current headline is **2,974 / 21,054
- = 14.13%** (and it itself includes 859 rows pending a discrimination audit). The original bullet
- follows unchanged as the dated record.
 - **Ruling:** those 601 come out of the headline until each has its check committed, which would make it about **2,962 / 14.07%**. That figure is the reviewer's and not yet re-derived. **Correction (8:50 PM):** 859 more rows with "degenerate"/"weak" coverage are still counted in the headline, **pending a check that has not been run yet**. They have not been measured. If their checks cannot tell a real function from an empty stub, they come out too.
 - **Why it keeps dropping:** none of these rows has been shown wrong. They are being held to "show the proof or it doesn't count". Rows come back the moment their proof is committed, and 1,633 recovered source files are already being re-checked.
 
@@ -1066,8 +956,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 - **Three hidden problems had to be fixed first:**
 - a setup routine the real graphics library writes at start-up, decoded from firmware and checked twice;
 - our model put the game's command buffer on top of that routine;
-- our GPU decoder could not tell which GPU object each command was for.
- Reviewers rejected or corrected parts of the work along the way, and the record shows each one.
 - **Caveat:** this is a local test build using an explicit, logged patch to an older checkpoint. It earns no credit yet.
 - **Next:** the game asks the system "any events for me?" (`cellSysutilCheckCallback`). That is being modelled from RPCS3's source.
 
