@@ -2,6 +2,10 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 2:22 AM CDT — New sequential64-byte C copy banked; accepted count stays4,074
+
+
+
 ## 2026-10-06 1:49 AM CDT — Proof: what our own native boot is showing right now
 
 - These are the actual frames our native boot has decoded so far. This is our code running the game's real Bink video decoder, **not** RPCS3. Each is stamped with its flip count and instruction count.

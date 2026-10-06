@@ -22,6 +22,10 @@ Screenshots document progress only.
 
 Last updated: 2026-10-06 1:49 AM CDT
 
+## 2026-10-06 2:22 AM CDT — New sequential64-byte C copy banked; accepted count stays4,074
+
+
+
 ## 2026-10-06 1:49 AM CDT — Proof: what our own native boot is showing right now
 
 - These are the actual frames our native boot has decoded so far. This is our code running the game's real Bink video decoder, **not** RPCS3. Each is stamped with its flip count and instruction count.
@@ -56,10 +60,6 @@ Last updated: 2026-10-06 1:49 AM CDT
 - An independent review re-counted the frame (2,595 / 926 / 0), checked that no draw reads an unknown area, and rendered it.
 - Still missing: 926 draws, mostly shader features. They include the sky, lighting and post-processing.
  Still a captured replay from RPCS3, not our boot running the game, so it earns no credit. Clear-scissor behaviour and anisotropy are labelled unknown or approximated until the hardware probe measures them.
-
-## 2026-10-06 12:36 AM CDT — Offset300 source PR opened; CI and independent lead review pending
-
-
 
 ## Explore
 
