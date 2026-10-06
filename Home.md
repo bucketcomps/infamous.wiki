@@ -20,7 +20,19 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 9:56 PM CDT
+Last updated: 2026-10-05 10:50 PM CDT
+
+## 2026-10-05 10:50 PM CDT — Correction: the frame has 3,521 draws, not 536 (419/536 was the first 536 only)
+
+- **We overstated the denominator.** "419 of 536 draws" counted only the first 536 draws of the captured frame. The full frame has **3,521 draws**, and **425 of them (12.1%) are supported** today.
+ The 419/536 figure itself reproduces exactly, but it describes a prefix, not the frame.
+- Most of the unsupported draws have **no colour target**: depth-only and shadow passes our renderer does not handle yet.
+ That is plain renderer work with no hardware question attached, and it is the next renderer unit.
+- **First menu frames captured (RPCS3, headless):** the title screen (10,219 draws, 1,421 supported, 13.9%) and the pause menu (13,494 draws, 1,161 supported, 8.6%).
+ They need almost nothing the gameplay frame doesn't. The one menu-only fix is a vertex-constant rule blocking 231 title draws.
+- With no save, START on the title goes straight to the opening cutscene, so a Continue/New Game menu was not reached: UNKNOWN until a save exists.
+- These counts come from one worker's census, re-derived three times by the tool itself. An independent review is pending.
+ The earlier pictures are unchanged; only the fraction they represent was wrong.
 
 ## 2026-10-05 10:28 PM CDT — New vector-copy C bank; changed main and busy CI correctly prevent a source push
 
@@ -64,17 +76,6 @@ Last updated: 2026-10-05 9:56 PM CDT
 - Parent measured4,083 addresses across eleven mixed committed sets: only0038b838 new beyond4,082,
  not one head or global ratio. Forgotten own mirror-page hashes were corrected under unchanged strict checks;
  baseline pins valid, failures retained. No source push/merge release inferred.
-
-## 2026-10-05 8:56 PM CDT — Renderer v5 merged; 419 of the frame's 536 draws now renderable (review ACCEPT)
-
-- The renderer work is merged into main: shader ops, real RSX render-target state and the full-frame census, with CI green on both runners.
-- Next PR, reviewed and waiting to push: missing small texture mips come from the game's own packages, but only when every captured level is byte-identical.
- Anisotropic filtering, more vertex-shader ops and EX2 take the census from **141 to 419 of 536 draws**.
-- An independent DeepSeek review re-counted the census (419 / 117 / 0), checked that no safety refusal was removed, and passed all six checks.
-- Anisotropy is labelled **approximated** until the hardware probe measures it. The 117 draws still refused hit register aliasing or unwritten lanes, and those stay refused rather than guessed.
-- New probe question list: **118 hardware questions** (9 top priority, including clock source, SPU wake, shader register overlap, aniso and vblank/flip).
- The next probe release (RC4) is planned from that list, so it skips failed tests instead of dying and resumes after a crash.
-- Still a captured-frame replay, not the game running natively. It earns no decomp or gameplay credit. Before/after below: chain-link fences, asphalt, a barrel and a character head fill in; the sky, city and the rest of the body are still missing.
 
 ## Explore
 

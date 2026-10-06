@@ -2,6 +2,18 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 10:50 PM CDT — Correction: the frame has 3,521 draws, not 536 (419/536 was the first 536 only)
+
+- **We overstated the denominator.** "419 of 536 draws" counted only the first 536 draws of the captured frame. The full frame has **3,521 draws**, and **425 of them (12.1%) are supported** today.
+ The 419/536 figure itself reproduces exactly, but it describes a prefix, not the frame.
+- Most of the unsupported draws have **no colour target**: depth-only and shadow passes our renderer does not handle yet.
+ That is plain renderer work with no hardware question attached, and it is the next renderer unit.
+- **First menu frames captured (RPCS3, headless):** the title screen (10,219 draws, 1,421 supported, 13.9%) and the pause menu (13,494 draws, 1,161 supported, 8.6%).
+ They need almost nothing the gameplay frame doesn't. The one menu-only fix is a vertex-constant rule blocking 231 title draws.
+- With no save, START on the title goes straight to the opening cutscene, so a Continue/New Game menu was not reached: UNKNOWN until a save exists.
+- These counts come from one worker's census, re-derived three times by the tool itself. An independent review is pending.
+ The earlier pictures are unchanged; only the fraction they represent was wrong.
+
 ## 2026-10-05 10:28 PM CDT — New vector-copy C bank; changed main and busy CI correctly prevent a source push
 
 - New004d5e78 snapshots an aligned16-byte block at source+150 and returns the full64 original unaligned
