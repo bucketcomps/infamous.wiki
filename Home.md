@@ -22,6 +22,10 @@ Screenshots document progress only.
 
 Last updated: 2026-10-06 4:32 AM CDT
 
+## 2026-10-06 5:02 AM CDT — New pair-store C verified; counted publication still pending
+
+
+
 ## 2026-10-06 4:32 AM CDT — Captured frame: 2,883 of 3,521 draws now render (up from 2,595)
 
 - Our renderer replays one frame captured from the real game (from RPCS3, not from our own boot yet). It now draws **2,883 of the frame's 3,521 draw calls**, up from 2,595. The other 638 still refuse, and we count them openly rather than guess.
@@ -48,13 +52,6 @@ Last updated: 2026-10-06 4:32 AM CDT
 ## 2026-10-06 2:22 AM CDT — New sequential64-byte C copy banked; accepted count stays4,074
 
 
-
-## 2026-10-06 1:49 AM CDT — Proof: what our own native boot is showing right now
-
-- These are the actual frames our native boot has decoded so far. This is our code running the game's real Bink video decoder, **not** RPCS3. Each is stamped with its flip count and instruction count.
-- From flip 26 to flip 126 it shows the Sony "presents" card with the © 2009 line. In the real game that card is supposed to sit still for a few seconds, and 100 flips is about 3 seconds of game time.
- So this looks like the card on screen in slow motion, not a crash. The longer run now under way will show whether the Sucker Punch card follows.
-- Luma (brightness) only: the colour plane is captured at a timing-dependent moment and isn't reliable yet.
 
 ## Explore
 
