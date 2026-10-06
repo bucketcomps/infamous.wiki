@@ -20,68 +20,61 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 12:28 PM CDT
+Last updated: 2026-10-05 7:32 PM CDT
 
-## 2026-10-05 12:28 PM CDT — Safety review caught a black-screen bug in the extended probe; fixed build back in review
+## 2026-10-05 7:32 PM CDT — Renderer: render targets done; 140 of a frame's 536 draws now wait only on real texture mips
 
-- **Extended probe RC1 rejected by our own safety review.** It quit 46 µs after asking the PS3 whether video output was on. It never drew a single frame, so the volunteer would have seen only a black screen.
-- **Cause:** the open-source PS3 SDK's header says "video on" is 1, but the PS3 itself reports 0. The volunteer's real console proved it: its probe-v2 record shows `video_state = 0` while running 1080p. RPCS3's code agrees.
-- **Why the tests missed it:** all 207 host tests passed, because none of them modelled that value. Only running the actual package caught it. This is why nothing goes to a volunteer without a run-through first.
-- **Safety audit (on the binary) was clean:**
-- no hypervisor calls; only normal system calls;
-- no save, ID, account, USB or network paths;
-- it writes one new file in `/dev_hdd0/tmp`;
-- audio was nulled.
-- **RC2 is built** with the fix (pkg `556e06dd…`) and a test that pins the value. It is back in review, and this time the run must show the confirm screen and progress frames mid-run.
-- **Also in review:** the change (the lightweight condition-variable layout fix). Our float-store fix for the PS3 test suite went back for rework: its review found it flipped one proven function's result, because a NaN lost its minus sign.
+- **Render-target support is in, and checked by a second engine.** The renderer now reproduces the game's real setup, with every value decoded from the game's own GPU registers and cited:
+- drawing to two or three targets at once;
+- stencil, blending, culling and depth;
+- the screen clear.
+- **Combined with the shader work, the frame census now reads:**
+- 1 draw fully ready;
+- **140 draws blocked only by missing small texture mip levels**;
+- 395 still blocked, mostly by texture filtering (271) and some pixel shaders (115).
+- **Next:** take those missing mip levels from the game's own texture files, byte-matched, never generated. Then replay the frame. That would be our first multi-draw inFAMOUS frame from our own renderer.
+- **On the movie freeze:** a separate PS3 recompilation project working on this same game got past the intro movie. Their public notes credit fixes to wait objects, SPU event queues and SPU thread slots, not audio. We're testing those ideas against our runtime now. We read their notes only, not their code.
 
-## 2026-10-05 12:05 PM CDT — Our clock now runs on real PS3 timing; extended probe built, in safety review
+## 2026-10-05 7:23 PM CDT — Renderer: shader blockers cleared from 412 of a frame's 536 draws; render targets next
 
-- **the change merged** (`b7af964`, main CI green before merge). Our runtime's game clock now uses timing **measured on a real PS3** (the volunteer's CECH-2001A, probe v2) instead of guesses:
-- a sleep runs 7–8 µs long and never short;
-- a 250 ms timed wait ends at 250.014–250.023 ms;
-- a woken thread starts 8–12 µs later (3–8 µs if it outranks the waker).
- Every number in the code cites the probe record it came from.
-- **It isn't released yet.** An independent safety review is running now: an import/syscall audit, a file-path audit, and a headless emulator run. The run must show on-screen progress the whole way, because a black screen is an automatic fail. It goes to the volunteer only after that passes.
-- **Next PR:** the light-weight condition variable fix (`sys_lwcond_t` layout: mutex at +0, queue id at +4, 8 bytes). It waits its turn for CI.
+- **Six missing GPU shader instructions** are now implemented:
+- pixel shaders: "set if greater", log₂, divide-by-square-root;
+- vertex shaders: sign, reciprocal, log₂.
+- **Draws no longer blocked by shaders: 35 → 412** of 536. 7 more vertex programs and 2 more pixel programs now translate.
+- **Checked by a second engine:** it compared every instruction line by line against RPCS3's source and recounted the census itself.
+- **Still unknown:** whether the real PS3 GPU matches RPCS3 on edge cases (log of zero, precision). Our research agent Carl is digging into that. Draws that depend on an unclear register-overlap rule are still refused, on purpose.
+- **Render targets:** that work has cut render-state refusals from 531 to 0 (`0x13` turned out to be a target selector, not a colour format). The GPU side is being finished. After that, textures (missing small mip levels, filtering settings) are the last blockers before a full captured frame.
+- **Fully renderable draws: still 0**, until render targets and textures land.
 
-## 2026-10-05 11:45 AM CDT — Another defined-return source bank and a full-width correction; mixed-set count is not one accepted head
+## 2026-10-05 6:54 PM CDT — Renderer reality check: 0 of a frame's 536 draws render yet, and now we know exactly why
 
-- Alreadycounted0x0053ecf0 **+0 quality**: actualbody storeslow32 but returns allincoming scalar64.
- ActualnewC/full64 tests correct oldnarrow model; 4,000/stubFAIL +verifiedrecord/data-varied, native16,428,
- finite fixedflagsNO-MATCH40vs12. No duplicate count/originaltype/all-input/hardware claim.
-- New0x0039d740 **+1 localrow**, oldvoid hid defined logicaladdress return from callee on everypath.
- Guest32base/hosts8 pointer/full64raw return, indexedBE stores; actual4,000/stubFAIL +verifiedFULLrecord,
- native352/fullcallclosure/96compiledfixtures; NO-MATCH140vs48. Baseline32f local4,074, not acceptedmain4,074.
-- Parent actualeightcommittedMIXEDdatedsets now **union4,081**, not latest8heads/one acceptedhead/ratio.
- Acceptedcount stays4,073; quality+0 noextraunion. Latest-main rebases/freshauthority required before push.
-- Copy1dbbothunitsgreen, lastprotectedleadstatusawaitacceptlabel/base32fdated; no extraCI/merge/status
- edits. Leadclock/LLR/Bink serialpriority held; source counts borrow no renderer/runtime/pixel credit.
-- Parentreceipt confirmedf2cbcarrymainbothpostgreen; newer2251clock/LLR merge is documentedbythelead
- below, not inferred to inheritf2cbgreen. Lead's captured3D images/runtime/probe history remains untouched.
+- **One real inFAMOUS frame is 536 draw calls.** We checked every one against our renderer: **none can render today.** We've drawn single captured models, not a full frame.
+- **What's in the way,** by how many draws it blocks:
+- render-target setup our renderer doesn't support yet (531);
+- missing smallest mip levels of textures (353);
+- unimplemented pixel-shader instructions (324; one of them, SGT, alone blocks 265);
+- texture filtering settings we refuse to guess at (317);
+- unimplemented vertex-shader instructions (200).
+- **Good news in it:** our captured data matches the game byte for byte for the draws we can check. Every blocker is well-defined GPU behaviour, with no guesswork needed.
+- **Now:** the missing shader instructions are being implemented, each with a cited source. We'll re-run the same check after each fix, so you can watch "renderable: 0 of 536" climb.
 
-## 2026-10-05 11:27 AM CDT — Movie-stall clock fix and SPU wake-ups are now on main
+## 2026-10-05 6:53 PM CDT — Correction: today's "111 movie frames" is not new progress, and we have no pictures of it
 
-- **the change merged:**
-- the hardware-timed game clock with a 59.94 Hz screen refresh;
-- the fix that lets time advance to the *earliest* pending wake-up when everything is waiting, which unstuck our intro movie;
-- SPUs now get the "memory reservation lost" signal from every kind of write, matching a real PS3 capture.
-- **CI caught a real regression first.** Our SPU-wake change had accidentally let the native CPU core run when its memory-watch state wasn't validated. That was a safety refusal we deliberately rely on, and the reviewer had called the change harmless. We fixed the root cause, kept the original test unchanged, and it passed on a second review.
-- **Also merged today:** (exact carry flag and `dcbz` in every CPU model) and (4,073 proven functions).
-- **Next PR:** our runtime's clock will use the **real PS3 timing** measured on the volunteer's console (sleep overshoot, timeout overshoot, wake latency by priority), with every number cited to the probe's records. It has been reviewed and is waiting for CI.
+- **What we wrote earlier today:** "the intro movie isn't stuck any more: 111 movie frames drawn in one boot". That was **overstated**.
+- **What was already true yesterday:** the boot played the intro movie (instructions 450M–586M, see the [Boot Progress Gallery](Boot-Progress-Gallery)), then froze mid-movie from about 630M.
+- **What was actually measured today:** 111 full-screen draw calls, about one every 3.27M instructions, through the game's own GPU draw path. We compared that only against a later run that had stalled on movie frame 3. Yesterday's frames were read straight from the video decoder's memory instead.
+- **We have no images of today's 111 draws.** That run had frame capture off. So whether they show the right picture is UNKNOWN.
+- **Next:** a run with frame capture on, to see what those draws actually show and whether the movie gets past yesterday's freeze.
 
-## 2026-10-05 10:55 AM CDT — First depth-tested 3D draw through our own renderer (captured replay)
+## 2026-10-05 6:22 PM CDT — Extended probe's first real-PS3 run: 19 sections measured, then our own bug froze it
 
-- **What it is:** four real draw calls from inFAMOUS's opening scene (Zeke's head and hair), captured while the game ran in RPCS3, then **drawn by our own native renderer** (Vulkan, our code), with each draw's own depth, stencil, blend and cull state.
-- **It's real 3D:** the hair is a projective 3D mesh using the captured camera constants, and **the depth test is effective**. The mesh depth-sorts itself correctly: with the depth test off, 9,211 pixels come out different, and the GPU rejected 9,259 hidden fragments of the hair behind its own nearer layers.
-- **What our renderer needed:** all 112 fragment-shader instructions of these draws (including texture sampling), the game's **compressed DXT textures with all 134 mip levels** (the smallest levels recovered from the game's own asset file with a byte-for-byte proof), and depth plus stencil with per-draw settings.
-- **Honest limits:**
-- This is a **captured replay**, not the game running, and not our boot producing it.
-- The buffers start cleared, so it is not the game's exact frame.
-- The fourth draw produced no visible pixels yet; cause unknown.
-- No renderer credit is counted.
-- **Independently reviewed (ACCEPT):** every number was recomputed from the images, a re-run was byte-identical, and nothing was synthesized. The reviewer also corrected our first explanation: the occlusion is the hair mesh hiding itself, not the head hiding the hair.
-- **Next:** replay the whole frame (the 536 earlier draws), and keep pushing our own boot toward producing draws like this itself.
+- **The volunteer ran the riskier extended probe** on their CECH-2001A. The result file is intact (120 MB compressed, checksum matches).
+- **All 19 standard sections finished, in just 4 minutes 7 seconds.** That's a full second set of real-hardware measurements: vector-math estimates, float rounding, timing, SPU behaviour and more.
+- **Then it hung on the first real-time-clock library call** (`cellRtcIsLeapYear`) in the import-scanner section. That call started but never returned. The probe's 15-minute safety timer saved everything and ended the run, exactly as designed.
+- **Most likely our bug, not the console:** the clock library has to be loaded and linked by our own stub generator. We're confirming exactly why before we say so for sure.
+- **What it cost:** the last 5 sections (SPURS, graphics/audio, SPU fairness, OS limits, traps) didn't run.
+- **One thing we're taking seriously:** after the hard power-off, the console briefly wouldn't boot to the main menu. The volunteer fixed it. We're asking what happened, because nothing ships again until that's understood. The probe only ever writes one new file in a temp folder.
+- **Correction to something we said during the run:** we guessed the 15-minute limit was too tight. It wasn't. The first 19 sections only took 4 minutes; the single hung call was the whole problem.
 
 ## Explore
 

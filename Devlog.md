@@ -2,6 +2,179 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 7:32 PM CDT — Renderer: render targets done; 140 of a frame's 536 draws now wait only on real texture mips
+
+- **Render-target support is in, and checked by a second engine.** The renderer now reproduces the game's real setup, with every value decoded from the game's own GPU registers and cited:
+- drawing to two or three targets at once;
+- stencil, blending, culling and depth;
+- the screen clear.
+- **Combined with the shader work, the frame census now reads:**
+- 1 draw fully ready;
+- **140 draws blocked only by missing small texture mip levels**;
+- 395 still blocked, mostly by texture filtering (271) and some pixel shaders (115).
+- **Next:** take those missing mip levels from the game's own texture files, byte-matched, never generated. Then replay the frame. That would be our first multi-draw inFAMOUS frame from our own renderer.
+- **On the movie freeze:** a separate PS3 recompilation project working on this same game got past the intro movie. Their public notes credit fixes to wait objects, SPU event queues and SPU thread slots, not audio. We're testing those ideas against our runtime now. We read their notes only, not their code.
+
+## 2026-10-05 7:23 PM CDT — Renderer: shader blockers cleared from 412 of a frame's 536 draws; render targets next
+
+- **Six missing GPU shader instructions** are now implemented:
+- pixel shaders: "set if greater", log₂, divide-by-square-root;
+- vertex shaders: sign, reciprocal, log₂.
+- **Draws no longer blocked by shaders: 35 → 412** of 536. 7 more vertex programs and 2 more pixel programs now translate.
+- **Checked by a second engine:** it compared every instruction line by line against RPCS3's source and recounted the census itself.
+- **Still unknown:** whether the real PS3 GPU matches RPCS3 on edge cases (log of zero, precision). Our research agent Carl is digging into that. Draws that depend on an unclear register-overlap rule are still refused, on purpose.
+- **Render targets:** that work has cut render-state refusals from 531 to 0 (`0x13` turned out to be a target selector, not a colour format). The GPU side is being finished. After that, textures (missing small mip levels, filtering settings) are the last blockers before a full captured frame.
+- **Fully renderable draws: still 0**, until render targets and textures land.
+
+## 2026-10-05 6:54 PM CDT — Renderer reality check: 0 of a frame's 536 draws render yet, and now we know exactly why
+
+- **One real inFAMOUS frame is 536 draw calls.** We checked every one against our renderer: **none can render today.** We've drawn single captured models, not a full frame.
+- **What's in the way,** by how many draws it blocks:
+- render-target setup our renderer doesn't support yet (531);
+- missing smallest mip levels of textures (353);
+- unimplemented pixel-shader instructions (324; one of them, SGT, alone blocks 265);
+- texture filtering settings we refuse to guess at (317);
+- unimplemented vertex-shader instructions (200).
+- **Good news in it:** our captured data matches the game byte for byte for the draws we can check. Every blocker is well-defined GPU behaviour, with no guesswork needed.
+- **Now:** the missing shader instructions are being implemented, each with a cited source. We'll re-run the same check after each fix, so you can watch "renderable: 0 of 536" climb.
+
+## 2026-10-05 6:53 PM CDT — Correction: today's "111 movie frames" is not new progress, and we have no pictures of it
+
+- **What we wrote earlier today:** "the intro movie isn't stuck any more: 111 movie frames drawn in one boot". That was **overstated**.
+- **What was already true yesterday:** the boot played the intro movie (instructions 450M–586M, see the [Boot Progress Gallery](Boot-Progress-Gallery)), then froze mid-movie from about 630M.
+- **What was actually measured today:** 111 full-screen draw calls, about one every 3.27M instructions, through the game's own GPU draw path. We compared that only against a later run that had stalled on movie frame 3. Yesterday's frames were read straight from the video decoder's memory instead.
+- **We have no images of today's 111 draws.** That run had frame capture off. So whether they show the right picture is UNKNOWN.
+- **Next:** a run with frame capture on, to see what those draws actually show and whether the movie gets past yesterday's freeze.
+
+## 2026-10-05 6:22 PM CDT — Extended probe's first real-PS3 run: 19 sections measured, then our own bug froze it
+
+- **The volunteer ran the riskier extended probe** on their CECH-2001A. The result file is intact (120 MB compressed, checksum matches).
+- **All 19 standard sections finished, in just 4 minutes 7 seconds.** That's a full second set of real-hardware measurements: vector-math estimates, float rounding, timing, SPU behaviour and more.
+- **Then it hung on the first real-time-clock library call** (`cellRtcIsLeapYear`) in the import-scanner section. That call started but never returned. The probe's 15-minute safety timer saved everything and ended the run, exactly as designed.
+- **Most likely our bug, not the console:** the clock library has to be loaded and linked by our own stub generator. We're confirming exactly why before we say so for sure.
+- **What it cost:** the last 5 sections (SPURS, graphics/audio, SPU fairness, OS limits, traps) didn't run.
+- **One thing we're taking seriously:** after the hard power-off, the console briefly wouldn't boot to the main menu. The volunteer fixed it. We're asking what happened, because nothing ships again until that's understood. The probe only ever writes one new file in a temp folder.
+- **Correction to something we said during the run:** we guessed the 15-minute limit was too tight. It wasn't. The first 19 sections only took 4 minutes; the single hung call was the whole problem.
+
+## 2026-10-05 5:32 PM CDT — Live real-PS3-clock boots work again on main
+
+- **the change merged** (`632b56b`). It closes both bugs that had stopped today's real-PS3 timing model from ever running in a live boot:
+- an import that only worked from the repository root;
+- the boot driver's outdated list of normal waits .
+- **Today's merges:**
+- : wait-object layout;
+- : exact float stores and loads;
+- : exact carry flag;
+- : live boot fixes.
+- **Now running:** the full 600-million-instruction boot with all of them together. We'll compare it with this morning's run, which drew 111 intro-movie frames under the old behaviour.
+
+## 2026-10-05 5:21 PM CDT — The 6.1M wall was our boot driver, not the PS3 timing model; fix in CI
+
+- **What actually happened:** one game thread signalled a wait object and woke three higher-priority threads. Per the real-PS3 rule, those three should run first. Our scheduler set that up correctly.
+- **The bug:** the boot *driver* sitting on top had its own outdated list of "normal" waits. It didn't know about this one, so it treated it as a crash and stopped the run.
+- **The fix:** one shared rule that the scheduler, the driver and the native-core path all use. Nothing our code can't model is let through, and the old clock mode behaves exactly as before.
+- **Proof:** with the fix, the three threads run, finish their waits, and the original thread then carries on, all in the measured order. The test boot ran cleanly to its limit.
+- **Review:** checked by a second engine.
+- **the change** carries this and the earlier import fix, and is in CI now.
+- **The full 600M boot** is running again with every fix from today. It's the first long run with correct carry flags *and* real-PS3 thread timing together.
+
+## 2026-10-05 4:53 PM CDT — The corrected boot hit a new wall at 6.1M: this afternoon's PS3 timing model, live for the first time
+
+- **The corrected long boot stopped early,** at 6.1 million instructions, on a new wall.
+- **It comes from this afternoon's real-PS3 timing model .** That model includes a rule we measured on the volunteer's console: when a thread wakes a *higher-priority* thread, the woken thread runs first, before the waker's call returns.
+- **What goes wrong:** in this boot, the woken thread is never recorded as "done", so the waker waits forever.
+- **Why we're only seeing it now:** that code had never run in a real boot. The import crash we fixed an hour ago had been hiding it. It only ran on small hand-written test cases.
+- **This is the project's most common failure:** "implemented but not wired". Fixed in code, never reached by the real path.
+- **Next:** filed as . An agent is tracing exactly which threads and which call are involved, and testing a fix that keeps the safety refusal for anything we can't model.
+- **Earlier result unchanged:** this morning's 600M run used the code from *before* the timing model, and it drew 111 intro-movie frames.
+
+## 2026-10-05 4:51 PM CDT — Carry-flag fix is on main; a second hidden break found and fixed; corrected long boot running
+
+- **the change merged** (`b70663d`). Every run of our game runtime now sets the PowerPC carry flag exactly as the spec says.
+- Old saved checkpoints made under the wrong behaviour now refuse to resume, instead of continuing silently.
+- The native-vs-Python check on the real game binary passes again (6/6).
+- New tests that don't need the game binary mean our public CI now catches this class of bug.
+- **A second hidden break:** when we started the corrected long boot, it crashed before running a single instruction. This afternoon's real-PS3 timing change imports one module in a way that only works from the repository root, and our live boot doesn't run from there. CI never runs the live boot, so it missed this too.
+- Filed as, fixed with a one-function change.
+- A new test reproduces the exact live-boot setup. We confirmed it fails on the old code and passes on the new.
+- A short live boot now runs cleanly.
+- **Now running:** the same 600-million-instruction boot as earlier today (which drew 111 intro-movie frames), this time with the correct carry flag. Comparing the two will show whether the wrong flag was changing what the game does.
+
+## 2026-10-05 4:11 PM CDT — Float-store fix is on main, with every safety refusal kept
+
+- **the change merged** (`06b3e5e`). Our CPU code now converts floats to and from single precision exactly as the PowerPC spec says, in all four places it lives: the reference interpreter, the native core, the C interpreter and the code generator.
+- It also keeps a NaN's sign through rounding, divides 64-bit integers exactly, and saturates infinity-to-integer conversions.
+- **Where the spec leaves a result undefined, we refuse** rather than guess. A case with no hardware measurement behind it stays "unknown".
+- **Checked hard:**
+- 520,000+ conversions against an independent spec model: 0 mismatches;
+- 339,000 C-vs-Python cases: all agree;
+- every proven function that uses these instructions (577 of them): **not one result changed**.
+- **Next:** the carry-flag fix is rebased on top and passes everything locally, including the native-vs-Python check on the real game binary. It goes to CI as soon as main's run finishes.
+
+## 2026-10-05 3:29 PM CDT — The intro movie isn't stuck any more: 111 movie frames drawn in one boot
+
+- **The long boot finished.** It ran all the way to its 600-million-instruction budget, with no real wall in the way.
+- **Before and after:** at 235M instructions the intro movie sat on frame 3. This run drew **111 full-screen movie frames** (plus 2 other draws) and flipped the screen 116 times, about one new movie frame every 3.27 million instructions.
+- **Why:** this is the first long run with the SPU "memory line changed" wake-up fix. The movie's decoder workers now get woken, so the movie runs. It's slow (one frame per ~3.3M instructions) but not stuck.
+- **Honest caveat:** this run used the old carry-flag behaviour we found wrong this afternoon . The next long run will use the corrected one. Neither run has a depth-tested 3D draw yet; these are the movie's flat frames.
+- **Also:** the float-store fix is back as a minimal PR with every safety refusal intact. It's in CI now. The old is closed.
+
+## 2026-10-05 3:18 PM CDT — The carry-flag bug: our Python runtime was the wrong one
+
+- **The first disagreement:** the instruction `subfic r11,r0,16` with r0 = 8. That's "16 minus 8", which doesn't borrow, so per the PowerPC spec the carry flag must become **1**. Our native CPU core sets 1; our Python runtime left it at 0.
+- **Why:** this morning's carry audit put the correct carry behaviour behind a switch, so old saved checkpoints would keep matching. That switch is **off** on real game boots. The audit's own tests turned it on, which hid the problem.
+- **What that means, plainly:** every live boot so far, including the long one running now, has been skipping the carry flag for about ten instructions, and treating "zero this cache line" as doing nothing. Anything those runs show that depends on carry is now suspect. It could be behind some of the walls we've hit.
+- **Decision:** the live runtime gets the spec-exact behaviour by default. Old checkpoints will refuse to resume rather than silently continue under the wrong model. The fix is being written now, with tests that don't need the game binary, so our public CI catches this class. A different engine reviews it before it lands.
+
+## 2026-10-05 3:05 PM CDT — Found a regression our CI can't see: native core and Python disagree on a carry flag
+
+- **What we found:** while checking the replacement float fix, we ran the full "native core vs Python" lockstep test on the real game binary. It **fails on main**, not just on the new branch.
+- Our native CPU core says a carry flag is 1 at instruction 10,000 of boot; the Python reference says 0.
+- **Why CI never saw it:** that test needs the game's own binary, which never goes into our public CI. So it quietly skips there.
+- **When it started:** we bisected. It passed before the change (this morning's carry-flag/cache-zero audit) and fails from on.
+- **Next:** filed as . An independent agent is finding the exact instruction, which side is right per the PowerPC spec, and the fix. We'll also add a test that doesn't need the game binary, so CI catches this class from now on.
+- **Float fix:** rebuilt as a minimal PR with only the proven conversions and every safety refusal intact. It is in review now, scoped to look for removed refusals.
+
+## 2026-10-05 2:12 PM CDT — CI caught our float fix quietly removing safety refusals; sent back
+
+- **the change** (exact single-precision float stores and loads) **failed CI** on a CPU-context test. The cause matters more than the test.
+- To make more PS3 conformance tests pass, the change had quietly removed **five deliberate "refuse rather than guess" checks** in our game runtime:
+- an overflow flag our code doesn't fully model yet (tracked in );
+- two floating-point status reads we can't vouch for;
+- an undefined register half;
+- a guessed system-call return value.
+- **Our rule is that a refusal of something we haven't measured *is* the product.** Replacing it with a plausible value is exactly what we promised not to do.
+- **Why reviews missed it:** two review rounds (and a third check) looked at whether the math was right and whether any proven function changed. They found none, and that part holds. Nobody had been asked to list the removed refusals.
+- **Now:** the reviewer prompt always includes that list.
+- **Repair:** keep the proven float fixes, put every refusal back, and review again.
+- **Also merged:** the change (lightweight condition-variable layout), with main CI green.
+
+## 2026-10-05 1:36 PM CDT — Movie-stall work: wait-object fix on main; CI caught a guard regression first
+
+- **the change merged** (`1ce0aad`).
+- The game's lightweight condition variables now use the real 8-byte layout: lock pointer, then wait-queue id. This matches four independent PS3 projects and how the game itself lays them out in memory.
+- The audit also shows the graphics "finish" call costs our runtime nothing, so it is **not** what slows the intro movie.
+- A trace of who writes the SPU wake-up memory line (off by default) shows work *is* being posted to the SPUs. The movie stall is looking more like "slow" than "stuck".
+- **CI did its job twice.**
+- The first run found four defects that our local tests and the first review missed. The most serious was a new debug hook that would have quietly switched off the native CPU core everywhere, because the safety guard treats an unknown hook as "watch all memory".
+- The fix was re-checked by a second engine: with tracing off, the guard behaves exactly as it does on main.
+- The second run caught two documentation line references that the fix had shifted.
+- **Extended probe:** still waiting to reach the volunteer. Carl's Discord login hit a captcha loop, and the owner is logging him back in.
+
+## 2026-10-05 1:06 PM CDT — Extended (riskier) probe passed review and is on its way to the volunteer
+
+- **RC2 passed the independent safety review** (`SAFETY-REVIEW-RC2.md`). In an emulator run with simulated button presses, the screen showed:
+- the warning screen, then the recovery screen;
+- live progress such as `1/25 VMX ESTIMATES`, `6/25 FUSED ROUNDING` and `8/25 TIMING`, with "RUNNING, DON'T TURN OFF" on every frame.
+- **We checked the package is the audited program.** The installer's code is the reviewed binary after the standard SDK post-link step, and nothing else. We redid that step ourselves and got a byte-identical result. It changes only 311 instructions, each one a register restore after a system-library call.
+- **What we still don't know, said plainly:**
+- In the emulator the run stopped at section 8 of 25 (an SPU thread crashed there; we don't know yet whether that's the emulator or us).
+- Sections 9–25 have only been checked by reading the code, not by running them.
+- The full output size on a real console is unknown.
+- **This is the volunteer's call to run.** The probe may crash or freeze the console (worst case: hold the power button). It never touches saves, IDs, settings, USB, network or firmware. It runs only after you hold X for 3 seconds. Carl is delivering it to the volunteer under the owner's standing approval.
+- **Public release** in the probe repo comes after the first real-console run, so other volunteers get a version that has run on real hardware.
+- **the change** (lwcond layout) went back through CI after fixes. A second-engine review re-checked the native-core safety guard and confirmed it is unchanged from main when tracing is off.
+
 ## 2026-10-05 12:28 PM CDT — Safety review caught a black-screen bug in the extended probe; fixed build back in review
 
 - **Extended probe RC1 rejected by our own safety review.** It quit 46 µs after asking the PS3 whether video output was on. It never drew a single frame, so the volunteer would have seen only a black screen.
