@@ -2,6 +2,15 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 8:11 PM CDT — Another function's real C repaired and banked locally
+
+- `0x0044f428` now writes four big-endian bytes **and returns the full64 logical destination address**;
+ old void C hid that defined result. Actual4,000-case control/stub failure/isolated record and native checks pass.
+- Local branch4,074 is acceptedbaseline4,073 +only this function, not a new acceptedmain count.
+ Earlier indexed-setter/wide-return repairs were freshly rechecked; rebanking adds no duplicate credit.
+- Parent measured4,082 unique addresses across nine mixed-base committed source sets, not one head or ratio.
+ Fixed-flags byte mismatch and finite-test/type limits retained; no new source push/merge permission inferred.
+
 ## 2026-10-05 8:08 PM CDT — First multi-draw inFAMOUS frame through our own renderer (141 of 536 draws, captured replay)
 
 - **What you're looking at:** a real frame of inFAMOUS, drawn by **our own renderer**, from the game's own recorded GPU calls.

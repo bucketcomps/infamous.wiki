@@ -20,7 +20,16 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 8:08 PM CDT
+Last updated: 2026-10-05 8:11 PM CDT
+
+## 2026-10-05 8:11 PM CDT — Another function's real C repaired and banked locally
+
+- `0x0044f428` now writes four big-endian bytes **and returns the full64 logical destination address**;
+ old void C hid that defined result. Actual4,000-case control/stub failure/isolated record and native checks pass.
+- Local branch4,074 is acceptedbaseline4,073 +only this function, not a new acceptedmain count.
+ Earlier indexed-setter/wide-return repairs were freshly rechecked; rebanking adds no duplicate credit.
+- Parent measured4,082 unique addresses across nine mixed-base committed source sets, not one head or ratio.
+ Fixed-flags byte mismatch and finite-test/type limits retained; no new source push/merge permission inferred.
 
 ## 2026-10-05 8:08 PM CDT — First multi-draw inFAMOUS frame through our own renderer (141 of 536 draws, captured replay)
 
@@ -73,14 +82,6 @@ Last updated: 2026-10-05 8:08 PM CDT
 - unimplemented vertex-shader instructions (200).
 - **Good news in it:** our captured data matches the game byte for byte for the draws we can check. Every blocker is well-defined GPU behaviour, with no guesswork needed.
 - **Now:** the missing shader instructions are being implemented, each with a cited source. We'll re-run the same check after each fix, so you can watch "renderable: 0 of 536" climb.
-
-## 2026-10-05 6:53 PM CDT — Correction: today's "111 movie frames" is not new progress, and we have no pictures of it
-
-- **What we wrote earlier today:** "the intro movie isn't stuck any more: 111 movie frames drawn in one boot". That was **overstated**.
-- **What was already true yesterday:** the boot played the intro movie (instructions 450M–586M, see the [Boot Progress Gallery](Boot-Progress-Gallery)), then froze mid-movie from about 630M.
-- **What was actually measured today:** 111 full-screen draw calls, about one every 3.27M instructions, through the game's own GPU draw path. We compared that only against a later run that had stalled on movie frame 3. Yesterday's frames were read straight from the video decoder's memory instead.
-- **We have no images of today's 111 draws.** That run had frame capture off. So whether they show the right picture is UNKNOWN.
-- **Next:** a run with frame capture on, to see what those draws actually show and whether the movie gets past yesterday's freeze.
 
 ## Explore
 
