@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 11:31 PM CDT
+Last updated: 2026-10-05 11:50 PM CDT
+
+## 2026-10-05 11:50 PM CDT — Source count 4,074 on main; probe RC4 blocked on a real bug found in review
+
+- **Probe RC4 is held back on purpose.** A reviewer found that its emergency "give up and exit" path used the wrong system call: syscall 1 asks for the process ID, it doesn't exit.
+ On a real PS3 the safety timeouts would have spun forever instead of quitting. Three earlier reviews and the probe's own test missed it, because the test checked the wrong number against itself.
+- The fix cross-checks the number against two public sources and adds a test that can't validate itself. RC4 goes out only after that passes re-review.
 
 ## 2026-10-05 11:31 PM CDT — Renderer: textures deduplicated (the change merged); RC4 probe in final checks
 
@@ -58,18 +64,6 @@ Last updated: 2026-10-05 11:31 PM CDT
 - Ten other questions the probe had already answered (number conversions, `mffs`, `dcbz` size, vector NaNs) are folded in, but only for inputs the hardware actually measured. Everything else still refuses.
 - An independent reviewer re-derived every count from the raw console data. It rejected the first round because the C engine was still wrong, then accepted the fix.
 - Next: boot with the corrected SPU to see whether the intro movie gets past its freeze. Untested so far; this is one console's samples, not all-input proof.
-
-## 2026-10-05 10:50 PM CDT — Correction: the frame has 3,521 draws, not 536 (419/536 was the first 536 only)
-
-- **We overstated the denominator.** "419 of 536 draws" counted only the first 536 draws of the captured frame. The full frame has **3,521 draws**, and **425 of them (12.1%) are supported** today.
- The 419/536 figure itself reproduces exactly, but it describes a prefix, not the frame.
-- Most of the unsupported draws have **no colour target**: depth-only and shadow passes our renderer does not handle yet.
- That is plain renderer work with no hardware question attached, and it is the next renderer unit.
-- **First menu frames captured (RPCS3, headless):** the title screen (10,219 draws, 1,421 supported, 13.9%) and the pause menu (13,494 draws, 1,161 supported, 8.6%).
- They need almost nothing the gameplay frame doesn't. The one menu-only fix is a vertex-constant rule blocking 231 title draws.
-- With no save, START on the title goes straight to the opening cutscene, so a Continue/New Game menu was not reached: UNKNOWN until a save exists.
-- These counts come from one worker's census, re-derived three times by the tool itself. An independent review is pending.
- The earlier pictures are unchanged; only the fraction they represent was wrong.
 
 ## Explore
 
