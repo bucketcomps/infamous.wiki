@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-06 12:25 PM CDT
+Last updated: 2026-10-06 3:42 PM CDT
+
+## 2026-10-06 3:42 PM CDT — Compiled code now handles floating-point maths
+
+- The compiled (native) version of the game's main-processor code can now run most everyday floating-point maths (add, multiply, divide, fused multiply-add, compares, rounding) itself, instead of handing every one back to the slow reference path.
+- Each operation was checked against our exact reference on more than 6.8 million test cases with zero differences. Anything outside the proven cases still goes to the reference path.
+- A second, independent AI engine reviewed it twice. Along the way the checks caught one older hidden bug (a wrong result flag on one multiply instruction), which is fixed too.
 
 ## 2026-10-06 12:25 PM CDT — Two new console probes run cleanly on real hardware
 
@@ -46,12 +52,6 @@ Last updated: 2026-10-06 12:25 PM CDT
 - Our boot moved past the Sony card into **"Sony Computer Entertainment presents"**, on exactly the flip the real movie file says the card ends. This run recorded every flip of it. (*Corrected: an earlier run today, base-02, had already passed the card, reaching movie frame 142 with sparse snapshots; this run is now the furthest at frame 145.*)
 - Every frame's brightness picture is byte-for-byte identical to the real movie: **87 of 87** this run, **260 of 260** across all runs. *(Brightness only; colour is wrong on most frames, see the correction above.)*
 - This is our own boot running the game code, not RPCS3. It is still much slower than real time; the Sucker Punch logo comes next.
-
-## 2026-10-06 10:12 AM CDT — Whole-game native code: 99% of a test stretch runs compiled
-
-- We compiled native code for every function in the game's census at once, not just the ones a test run touched first.
-- On a 5.6-million-instruction test stretch of the boot, **98.95% of instructions ran as compiled code**, about 11x faster, and the result matched the slow reference at **all 116 of 116** comparison points.
-- Longer stretches still stop at a known spot where the compiled code and the system-library layer don't hand back to each other correctly. That's being fixed now.
 
 ## Explore
 
