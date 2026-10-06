@@ -2,6 +2,19 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 9:46 PM CDT — Another real C copy repair banked locally; source PR waits for a free CI slot
+
+- New004d5268 copies an aligned16-byte block and returns the **full64 original unaligned guest address**.
+ Actual4,000-case control/stub-return failure/verified isolated record and native1,056 cases pass;
+ fixed-flags byte mismatch and finite/type limits remain, no hardware/all-input claim.
+- Local5dbf branch4,074=acceptedcurrentmain4,073+onlycopy. Current-root vector-zero was freshly checked
+ too but adds zero global functions. Same4,074 numerators are different source sets, not one4,075 head.
+- Parent measured4,084 addresses across twelve mixed committed sets: onlynewcopy beyond4,083,
+ not an acceptedhead/globalratio. Getter-duplicate correction and all older evidence below retained.
+- Serial source release is now explicit, but an actual renderer CI run is in progress: no competing source
+ push/PR yet; fresh all-CI-empty check required. Independent genuine C work continues meanwhile.
+- All lead renderer/photos/probe/runtime history is untouched; source banks borrow no pixel/gameplay credit.
+
 ## 2026-10-05 9:10 PM CDT — One genuinely new source function; duplicate-getter proposal corrected
 
 - New0038b838 C correctly zeros16 bytes at a16-byte-aligned address. Native256 passes; old C fails240

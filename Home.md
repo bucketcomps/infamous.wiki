@@ -22,6 +22,19 @@ Screenshots document progress only.
 
 Last updated: 2026-10-05 8:56 PM CDT
 
+## 2026-10-05 9:46 PM CDT — Another real C copy repair banked locally; source PR waits for a free CI slot
+
+- New004d5268 copies an aligned16-byte block and returns the **full64 original unaligned guest address**.
+ Actual4,000-case control/stub-return failure/verified isolated record and native1,056 cases pass;
+ fixed-flags byte mismatch and finite/type limits remain, no hardware/all-input claim.
+- Local5dbf branch4,074=acceptedcurrentmain4,073+onlycopy. Current-root vector-zero was freshly checked
+ too but adds zero global functions. Same4,074 numerators are different source sets, not one4,075 head.
+- Parent measured4,084 addresses across twelve mixed committed sets: onlynewcopy beyond4,083,
+ not an acceptedhead/globalratio. Getter-duplicate correction and all older evidence below retained.
+- Serial source release is now explicit, but an actual renderer CI run is in progress: no competing source
+ push/PR yet; fresh all-CI-empty check required. Independent genuine C work continues meanwhile.
+- All lead renderer/photos/probe/runtime history is untouched; source banks borrow no pixel/gameplay credit.
+
 ## 2026-10-05 9:10 PM CDT — One genuinely new source function; duplicate-getter proposal corrected
 
 - New0038b838 C correctly zeros16 bytes at a16-byte-aligned address. Native256 passes; old C fails240
@@ -68,19 +81,6 @@ Last updated: 2026-10-05 8:56 PM CDT
 - Zero Vulkan validation errors.
 - The texture recovery was independently re-checked by a second engine, which reproduced all 827 recovered mip sets byte-for-byte.
 - **Next:** texture filtering (271 draws) and the remaining pixel-shader gaps (115). Each one fills in more of this picture.
-
-## 2026-10-05 7:32 PM CDT — Renderer: render targets done; 140 of a frame's 536 draws now wait only on real texture mips
-
-- **Render-target support is in, and checked by a second engine.** The renderer now reproduces the game's real setup, with every value decoded from the game's own GPU registers and cited:
-- drawing to two or three targets at once;
-- stencil, blending, culling and depth;
-- the screen clear.
-- **Combined with the shader work, the frame census now reads:**
-- 1 draw fully ready;
-- **140 draws blocked only by missing small texture mip levels**;
-- 395 still blocked, mostly by texture filtering (271) and some pixel shaders (115).
-- **Next:** take those missing mip levels from the game's own texture files, byte-matched, never generated. Then replay the frame. That would be our first multi-draw inFAMOUS frame from our own renderer.
-- **On the movie freeze:** a separate PS3 recompilation project working on this same game got past the intro movie. Their public notes credit fixes to wait objects, SPU event queues and SPU thread slots, not audio. We're testing those ideas against our runtime now. We read their notes only, not their code.
 
 ## Explore
 
