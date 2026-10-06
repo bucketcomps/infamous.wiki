@@ -2,6 +2,14 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 7:22 AM CDT — Speed groundwork: the boot can now run proven C code directly
+
+- New, switched off by default: our own boot can hand a function to its **proven, compiled C version** instead of interpreting it, and checks the answer against the reference every time until that function is trusted.
+- A deliberately wrong C version is caught and switched off automatically, and with the feature off the boot is byte-for-byte unchanged.
+- Starting the feature now costs almost nothing (startup went from about 71 seconds to under 2), so it's ready for the boot's hottest functions as each one is proven.
+- Measured tonight too: our compiled SPU engine runs the intro movie about **3x faster** than before, with identical results. Making the boot fast enough to play is now the main focus.
+- Reviewed by a second, independent AI engine before merging (the change).
+
 ## 2026-10-06 5:44 AM CDT — Pair-store counted publication complete; acceptedmain still4,074
 
 

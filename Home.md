@@ -20,7 +20,15 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-06 4:32 AM CDT
+Last updated: 2026-10-06 7:22 AM CDT
+
+## 2026-10-06 7:22 AM CDT — Speed groundwork: the boot can now run proven C code directly
+
+- New, switched off by default: our own boot can hand a function to its **proven, compiled C version** instead of interpreting it, and checks the answer against the reference every time until that function is trusted.
+- A deliberately wrong C version is caught and switched off automatically, and with the feature off the boot is byte-for-byte unchanged.
+- Starting the feature now costs almost nothing (startup went from about 71 seconds to under 2), so it's ready for the boot's hottest functions as each one is proven.
+- Measured tonight too: our compiled SPU engine runs the intro movie about **3x faster** than before, with identical results. Making the boot fast enough to play is now the main focus.
+- Reviewed by a second, independent AI engine before merging (the change).
 
 ## 2026-10-06 5:44 AM CDT — Pair-store counted publication complete; acceptedmain still4,074
 
@@ -47,10 +55,6 @@ Last updated: 2026-10-06 4:32 AM CDT
 - The frame at flip 146 (below) is bright, almost white. It could be the Sucker Punch card fading in, or something else. The next saved frames will tell, and we're also watching for any loop back to the start.
 - **Speed is now the wall.** In the decode-heavy part of the movie our boot manages only about 6 flips per real hour, roughly 0.2 seconds of game time per hour. The movie is decoded on the SPUs and our SPU engine is slow, so a new run now uses our compiled SPU engine, which is proven bit-identical to the reference one.
 - Also merged tonight: the test fix for local checks, and the design for running proven C inside the boot (ADR 0011).
-
-## 2026-10-06 3:35 AM CDT — New sentinel-store C bank; final publication review still underway
-
-
 
 ## Explore
 
