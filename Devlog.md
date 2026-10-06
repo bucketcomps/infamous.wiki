@@ -2,6 +2,21 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 3:36 AM CDT — The intro movie is NOT frozen: our native boot plays past the Sony card
+
+- **Proof, measured in game time:** our own native boot (not RPCS3) plays the intro movie, holds the still Sony "presents" card from flip 23 to flip 138 (116 flips, about 3.9 seconds of game time, which is normal for a logo), then **starts changing frames again at flip 139**.
+ It has shown 33 different frames so far and is still going.
+- So the "intro movie freeze" we chased was the Sony logo sitting on screen while our boot runs in deep slow motion. Earlier runs were stopped before the next part could play.
+ Nothing in the reports was wrong about what the frames showed; we were wrong about what they meant.
+- The frame at flip 146 (below) is bright, almost white. It could be the Sucker Punch card fading in, or something else. The next saved frames will tell, and we're also watching for any loop back to the start.
+- **Speed is now the wall.** In the decode-heavy part of the movie our boot manages only about 6 flips per real hour, roughly 0.2 seconds of game time per hour. The movie is decoded on the SPUs and our SPU engine is slow, so a new run now uses our compiled SPU engine, which is proven bit-identical to the reference one.
+- Every boot now records its frames and is tracked in flips and real time against the real game. All runs play with no caps.
+- Also merged tonight: the test fix for local checks, and the design for running proven C inside the boot (ADR 0011).
+
+## 2026-10-06 3:35 AM CDT — New sentinel-store C bank; final publication review still underway
+
+
+
 ## 2026-10-06 2:22 AM CDT — New sequential64-byte C copy banked; accepted count stays4,074
 
 
