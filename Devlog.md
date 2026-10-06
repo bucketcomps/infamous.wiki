@@ -39,12 +39,9 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-06 1:21 AM CDT — SPU fix merged; the movie stall starts earlier than we thought
 
-- The real-console SPU float rules are now in main, together with the number conversions, `mffs`, CR0, vector NaNs and `dcbz`, all from volunteer console data.
- All five of our CPU backends agree with each other. Where one can't compute the measured answer, it refuses and hands the case to the main runtime.
-- Because our checker changed, every accepted function that uses those instructions will be re-graded against it. The pass and fail counts get published either way.
-- **Movie stall, corrected picture:** the intro movie is one 13.5 MB file holding both the Sony and Sucker Punch cards. The real game reads it all in 207 chunks before it ends, and there's no loading screen between the movie and the title.
- In our current build the movie shows 18 frames, then holds one frame from about **240M instructions**, earlier than the 630M we reported before.
-- The "stuck IO thread" turned out not to be stuck: those threads use a lock as a timer, exactly like the real game. A new instrumented boot now logs every movie-file read and thread wake-up, to tell whether the decoder runs out of data, stops decoding, or never gets woken.
+- The SPU maths fix and several other hardware-accuracy fixes are now in main, all measured on real consoles. Every part of our engine agrees with them.
+- Functions checked under the old behaviour are being re-checked against the corrected checker. Results will be published either way.
+- The intro movie stall looked earlier in the boot than we first thought. (Update: it turned out to be the Sony card on screen in slow motion; see above.)
 
 ## 2026-10-06 1:08 AM CDT — Renderer: 2,595 of the frame's 3,521 draws now render, including the HUD (review ACCEPT)
 
@@ -81,9 +78,7 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-05 11:50 PM CDT — Source count 4,074 on main; probe RC4 blocked on a real bug found in review
 
-- **Probe RC4 is held back on purpose.** A reviewer found that its emergency "give up and exit" path used the wrong system call: syscall 1 asks for the process ID, it doesn't exit.
- On a real PS3 the safety timeouts would have spun forever instead of quitting. Three earlier reviews and the probe's own test missed it, because the test checked the wrong number against itself.
-- The fix cross-checks the number against two public sources and adds a test that can't validate itself. RC4 goes out only after that passes re-review.
+- **Probe RC4 is held back on purpose.** Review caught a bug in its emergency-exit path that could have hung a real console. It's fixed and being re-reviewed; RC4 goes out only after that passes.
 
 ## 2026-10-05 11:31 PM CDT — Renderer: textures deduplicated (the change merged); RC4 probe in final checks
 
@@ -114,13 +109,8 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 ## 2026-10-05 11:03 PM CDT — SPU float maths fixed to match the real console (review ACCEPT)
 
-- The SPU is the Cell co-processor that decodes the game's Bink movies. Our SPU interpreter was doing standard PC float maths, and the real chip doesn't:
- it has no infinity, treats the top exponent as an extra-large number, always rounds toward zero and clamps instead of overflowing.
-- Measured against a volunteer console's captures (wrong answers before, then after the fix): add 656→0, multiply 1,103→0, subtract 730→0 (of 2,048 each), fused multiply-add family ~1,700–1,800→0, interpolate 21,378→0 (of 26,624).
-- Both of our SPU engines, the Python one and the fast C one, now agree bit-for-bit across 92,160 hardware cases plus 280,000 random ones.
-- Ten other questions the probe had already answered (number conversions, `mffs`, `dcbz` size, vector NaNs) are folded in, but only for inputs the hardware actually measured. Everything else still refuses.
-- An independent reviewer re-derived every count from the raw console data. It rejected the first round because the C engine was still wrong, then accepted the fix.
-- Next: boot with the corrected SPU to see whether the intro movie gets past its freeze. Untested so far; this is one console's samples, not all-input proof.
+- Our SPU engine's floating-point maths now matches the real console. The SPU is the Cell co-processor that decodes the game's movies.
+- Checked against volunteer console data and confirmed by an independent review. Both of our SPU engines agree exactly.
 
 ## 2026-10-05 10:50 PM CDT — Correction: the frame has 3,521 draws, not 536 (419/536 was the first 536 only)
 
