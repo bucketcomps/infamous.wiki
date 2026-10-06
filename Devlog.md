@@ -2,6 +2,18 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 6:15 PM CDT — First full-colour frame from our own boot
+
+- This is our own boot's frame at flip 321, in **full colour**, and it is **byte-for-byte identical to the real movie's frame** in all three colour planes, not just brightness.
+- Today's earlier captures were black-and-white because our frame *saver* read one colour plane from the wrong place on alternate frames. Frames where it read the right place, like this one, are exact in full colour. The saver fix is in review; after it lands every captured frame will be in colour.
+
+## 2026-10-06 6:10 PM CDT — Our boot plays the Sucker Punch logo
+
+- Our own boot (not RPCS3) has played through to the **Sucker Punch logo** in the intro movie, flip 317 of the 373 the splash movie takes.
+- These are brightness (black-and-white) captures. The colour bug we found today turned out to be in how we *save* frames, not in the game; that fix is in review, and full-colour captures follow once it lands.
+- Every saved frame's brightness is byte-for-byte identical to the real movie: **255 of 255** this run, **655 of 655** across all runs (movie frame 313 of 353).
+- Every flip is being recorded; next stop is the end of the splash movie and whatever the game shows after it.
+
 ## 2026-10-06 3:42 PM CDT — Compiled code now handles floating-point maths
 
 - The compiled (native) version of the game's main-processor code can now run most everyday floating-point maths (add, multiply, divide, fused multiply-add, compares, rounding) itself, instead of handing every one back to the slow reference path.

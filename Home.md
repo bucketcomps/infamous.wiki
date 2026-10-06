@@ -20,7 +20,19 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-06 3:42 PM CDT
+Last updated: 2026-10-06 6:15 PM CDT
+
+## 2026-10-06 6:15 PM CDT — First full-colour frame from our own boot
+
+- This is our own boot's frame at flip 321, in **full colour**, and it is **byte-for-byte identical to the real movie's frame** in all three colour planes, not just brightness.
+- Today's earlier captures were black-and-white because our frame *saver* read one colour plane from the wrong place on alternate frames. Frames where it read the right place, like this one, are exact in full colour. The saver fix is in review; after it lands every captured frame will be in colour.
+
+## 2026-10-06 6:10 PM CDT — Our boot plays the Sucker Punch logo
+
+- Our own boot (not RPCS3) has played through to the **Sucker Punch logo** in the intro movie, flip 317 of the 373 the splash movie takes.
+- These are brightness (black-and-white) captures. The colour bug we found today turned out to be in how we *save* frames, not in the game; that fix is in review, and full-colour captures follow once it lands.
+- Every saved frame's brightness is byte-for-byte identical to the real movie: **255 of 255** this run, **655 of 655** across all runs (movie frame 313 of 353).
+- Every flip is being recorded; next stop is the end of the splash movie and whatever the game shows after it.
 
 ## 2026-10-06 3:42 PM CDT — Compiled code now handles floating-point maths
 
@@ -41,17 +53,6 @@ Last updated: 2026-10-06 3:42 PM CDT
 - We have now checked the **colour** too. Colour matches the real movie on only **83 of 362** saved frames. On the others, one of the two colour channels is wrong: in the first part of the movie it is wrong on every other frame, and it stays wrong on many frames later on.
 - We don't know the cause yet. It may be in the game's movie output or in how we save the frames. It's filed as a bug and being traced.
 - The earlier entries today now say "brightness" where they said "identical".
-
-## 2026-10-06 11:49 AM CDT — Our boot reaches the Sucker Punch part of the intro
-
-- Every frame's brightness (black-and-white) picture is byte-for-byte identical to the real movie: **123 of 123** this run, **351 of 351** across all runs. *(Corrected: colour does not match yet, see the correction above.)* It is at movie frame 181 of 353.
-- It's still much slower than real time; speeding that up is the main work now.
-
-## 2026-10-06 10:14 AM CDT — Our boot plays on past the Sony card, every frame recorded
-
-- Our boot moved past the Sony card into **"Sony Computer Entertainment presents"**, on exactly the flip the real movie file says the card ends. This run recorded every flip of it. (*Corrected: an earlier run today, base-02, had already passed the card, reaching movie frame 142 with sparse snapshots; this run is now the furthest at frame 145.*)
-- Every frame's brightness picture is byte-for-byte identical to the real movie: **87 of 87** this run, **260 of 260** across all runs. *(Brightness only; colour is wrong on most frames, see the correction above.)*
-- This is our own boot running the game code, not RPCS3. It is still much slower than real time; the Sucker Punch logo comes next.
 
 ## Explore
 
