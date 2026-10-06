@@ -20,7 +20,16 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-06 1:08 AM CDT
+Last updated: 2026-10-06 1:21 AM CDT
+
+## 2026-10-06 1:21 AM CDT — SPU fix merged; the movie stall starts earlier than we thought
+
+- The real-console SPU float rules are now in main, together with the number conversions, `mffs`, CR0, vector NaNs and `dcbz`, all from volunteer console data.
+ All five of our CPU backends agree with each other. Where one can't compute the measured answer, it refuses and hands the case to the main runtime.
+- Because our checker changed, every accepted function that uses those instructions will be re-graded against it. The pass and fail counts get published either way.
+- **Movie stall, corrected picture:** the intro movie is one 13.5 MB file holding both the Sony and Sucker Punch cards. The real game reads it all in 207 chunks before it ends, and there's no loading screen between the movie and the title.
+ In our current build the movie shows 18 frames, then holds one frame from about **240M instructions**, earlier than the 630M we reported before.
+- The "stuck IO thread" turned out not to be stuck: those threads use a lock as a timer, exactly like the real game. A new instrumented boot now logs every movie-file read and thread wake-up, to tell whether the decoder runs out of data, stops decoding, or never gets woken.
 
 ## 2026-10-06 1:08 AM CDT — Renderer: 2,595 of the frame's 3,521 draws now render, including the HUD (review ACCEPT)
 
@@ -45,15 +54,6 @@ Last updated: 2026-10-06 1:08 AM CDT
 - Acceptedcount4,074 unchanged; final local4,075 publication head still pending. Rebank adds zero global
  functions, fifteen mixed4,087 unchanged. Different SPUhardware CI is busy: no copy push/PR claimed.
 - Earlier running status and all lead/source/media history below remain intact; goal21,054 unfinished.
-
-## 2026-10-05 11:56 PM CDT — Accepted source count4,074; another offset300 C copy bank still needs the new-root port
-
-- New004d6120 at offset300 has real16-line aligned-copy/full64 logical-address C repair, actual4,000/
- stub-return failure/verified record/native2,080 cases. Fixed byte mismatch/finite-proof limits retained.
-- Its dated418 local4,074 differs from newmain4,074's vzero set, not one4,075 head. Fresh efdf port and
- current-root controls/record are pending. Fifteen mixed sets now contain4,087 addresses, not one head/ratio.
-- No competing copy push while CI runs; local source work continues. Every earlier source correction and
- lead renderer/RC4/hardware/media entry below remains intact, without borrowed pixel/runtime credit.
 
 ## Explore
 

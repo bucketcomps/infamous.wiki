@@ -2,6 +2,15 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 1:21 AM CDT — SPU fix merged; the movie stall starts earlier than we thought
+
+- The real-console SPU float rules are now in main, together with the number conversions, `mffs`, CR0, vector NaNs and `dcbz`, all from volunteer console data.
+ All five of our CPU backends agree with each other. Where one can't compute the measured answer, it refuses and hands the case to the main runtime.
+- Because our checker changed, every accepted function that uses those instructions will be re-graded against it. The pass and fail counts get published either way.
+- **Movie stall, corrected picture:** the intro movie is one 13.5 MB file holding both the Sony and Sucker Punch cards. The real game reads it all in 207 chunks before it ends, and there's no loading screen between the movie and the title.
+ In our current build the movie shows 18 frames, then holds one frame from about **240M instructions**, earlier than the 630M we reported before.
+- The "stuck IO thread" turned out not to be stuck: those threads use a lock as a timer, exactly like the real game. A new instrumented boot now logs every movie-file read and thread wake-up, to tell whether the decoder runs out of data, stops decoding, or never gets woken.
+
 ## 2026-10-06 1:08 AM CDT — Renderer: 2,595 of the frame's 3,521 draws now render, including the HUD (review ACCEPT)
 
 - The full captured frame (3,521 draws) now renders **2,595 draws** on our own Vulkan renderer: up from 425 a few hours ago, with 0 validation errors on the 3090.
