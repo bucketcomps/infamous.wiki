@@ -22,6 +22,19 @@ Screenshots document progress only.
 
 Last updated: 2026-10-05 9:56 PM CDT
 
+## 2026-10-05 10:28 PM CDT — New vector-copy C bank; changed main and busy CI correctly prevent a source push
+
+- New004d5e78 snapshots an aligned16-byte block at source+150 and returns the full64 original unaligned
+ guest address. Actual4,000/stub-return failure/verified record and native2,080 checks pass;
+ fixed-flags byte mismatch/finite-test limits retained. Distinct from earlier004d5268 at+AA0.
+- Main changed9bfb→48ec before push; fresh-root copy and vector-zero banks now each count local4,074
+ with different added rows. Accepted count remains4,073; zero rebank adds no global function.
+- Parent measured4,085 addresses across thirteen mixed committed sets: onlynewcopy beyond4,084,
+ not one head/globalratio. Earlier getter-duplicate correction and all old evidence remain intact.
+- Root/CI guards refused before any source push or PR; CI still running. Fresh unchanged-main and
+ empty-CI checks required, while independent C work continues. No approval/result invented.
+- All lead renderer/photos/runtime/probe history below is untouched; no pixel/hardware credit borrowed.
+
 ## 2026-10-05 9:56 PM CDT — Renderer follow-up merged: 419/536 draws on main
 
 - The texture mip-tail recovery and the anisotropy, vertex-op and EX2 work are now on main, with both CI runners green and the independent review ACCEPT.
@@ -62,15 +75,6 @@ Last updated: 2026-10-05 9:56 PM CDT
 - New probe question list: **118 hardware questions** (9 top priority, including clock source, SPU wake, shader register overlap, aniso and vblank/flip).
  The next probe release (RC4) is planned from that list, so it skips failed tests instead of dying and resumes after a crash.
 - Still a captured-frame replay, not the game running natively. It earns no decomp or gameplay credit. Before/after below: chain-link fences, asphalt, a barrel and a character head fill in; the sky, city and the rest of the body are still missing.
-
-## 2026-10-05 8:11 PM CDT — Another function's real C repaired and banked locally
-
-- `0x0044f428` now writes four big-endian bytes **and returns the full64 logical destination address**;
- old void C hid that defined result. Actual4,000-case control/stub failure/isolated record and native checks pass.
-- Local branch4,074 is acceptedbaseline4,073 +only this function, not a new acceptedmain count.
- Earlier indexed-setter/wide-return repairs were freshly rechecked; rebanking adds no duplicate credit.
-- Parent measured4,082 unique addresses across nine mixed-base committed source sets, not one head or ratio.
- Fixed-flags byte mismatch and finite-test/type limits retained; no new source push/merge permission inferred.
 
 ## Explore
 

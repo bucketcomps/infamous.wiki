@@ -2,6 +2,19 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 10:28 PM CDT — New vector-copy C bank; changed main and busy CI correctly prevent a source push
+
+- New004d5e78 snapshots an aligned16-byte block at source+150 and returns the full64 original unaligned
+ guest address. Actual4,000/stub-return failure/verified record and native2,080 checks pass;
+ fixed-flags byte mismatch/finite-test limits retained. Distinct from earlier004d5268 at+AA0.
+- Main changed9bfb→48ec before push; fresh-root copy and vector-zero banks now each count local4,074
+ with different added rows. Accepted count remains4,073; zero rebank adds no global function.
+- Parent measured4,085 addresses across thirteen mixed committed sets: onlynewcopy beyond4,084,
+ not one head/globalratio. Earlier getter-duplicate correction and all old evidence remain intact.
+- Root/CI guards refused before any source push or PR; CI still running. Fresh unchanged-main and
+ empty-CI checks required, while independent C work continues. No approval/result invented.
+- All lead renderer/photos/runtime/probe history below is untouched; no pixel/hardware credit borrowed.
+
 ## 2026-10-05 9:56 PM CDT — Renderer follow-up merged: 419/536 draws on main
 
 - The texture mip-tail recovery and the anisotropy, vertex-op and EX2 work are now on main, with both CI runners green and the independent review ACCEPT.
