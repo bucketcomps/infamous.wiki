@@ -20,7 +20,16 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-06 1:21 AM CDT
+Last updated: 2026-10-06 1:32 AM CDT
+
+## 2026-10-06 1:32 AM CDT — Correction: the "intro movie freeze" is not a proven stall when measured in game time
+
+- Our boot runs the game in deep slow motion, so we've been judging it by the wrong clock (instructions) instead of the game's own clock, frame flips.
+- In the real game (RPCS3 reference) the whole intro movie, Sony card plus Sucker Punch card, lasts **373 flips** (12.5 seconds).
+ In our boot the picture holds still from flip 23 to flip 135: **112 flips, well under the length of the movie.** The Sony card is meant to sit still for a few seconds.
+- So the earlier "freeze at about 630M instructions" claims are **not demonstrated stalls**. They may just be the logo on screen in slow motion.
+ Our runs were capped before they could reach flip 373 to check. A longer run, with logging on every movie-file read, is now under way to settle it.
+- New rule for all boot reports: judge progress in flips and game seconds against the real game, and call something a stall only if it clearly outlasts the reference.
 
 ## 2026-10-06 1:21 AM CDT — SPU fix merged; the movie stall starts earlier than we thought
 
@@ -48,12 +57,6 @@ Last updated: 2026-10-06 1:21 AM CDT
 ## 2026-10-06 12:24 AM CDT — Current-root copy branch verified at4,075; acceptedmain still4,074
 
 
-
-## 2026-10-06 12:18 AM CDT — Main4,074 both post-merge units green; current-root copy bank reverified
-
-- Acceptedcount4,074 unchanged; final local4,075 publication head still pending. Rebank adds zero global
- functions, fifteen mixed4,087 unchanged. Different SPUhardware CI is busy: no copy push/PR claimed.
-- Earlier running status and all lead/source/media history below remain intact; goal21,054 unfinished.
 
 ## Explore
 
