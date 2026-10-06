@@ -20,7 +20,15 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-06 7:22 AM CDT
+Last updated: 2026-10-06 8:18 AM CDT
+
+## 2026-10-06 8:18 AM CDT — Proof: our own boot plays the intro movie frame-perfect
+
+- We compared every frame our own native boot saved (not RPCS3) against the game's real intro movie, decoded separately. **147 of 147 frames are byte-for-byte identical** to the real movie's frames, in brightness.
+- The timing is exact too: one movie frame per screen flip, with no skips and no repeats.
+- The long "Sony card" pause we chased earlier is in the movie file itself: it holds that card for 116 frames, and our boot holds it for exactly those 116 flips. There was never a freeze.
+- A second, independent AI engine re-checked this with its own comparison code and got the same answer.
+- What's still slow is speed: the boot runs the movie far slower than real time. Making it faster is the main focus now.
 
 ## 2026-10-06 7:22 AM CDT — Speed groundwork: the boot can now run proven C code directly
 
@@ -45,16 +53,6 @@ Last updated: 2026-10-06 7:22 AM CDT
 - An independent reviewer on a different AI engine re-counted the numbers itself and re-ran the render with zero errors before we accepted it (the change).
 - This is a replay of a captured frame. It earns no progress credit until our own boot produces the frame.
 - Also tonight: the project's review process got stricter (the change), and the boots keep playing uncapped, recording every frame.
-
-## 2026-10-06 3:36 AM CDT — The intro movie is NOT frozen: our native boot plays past the Sony card
-
-- **Proof, measured in game time:** our own native boot (not RPCS3) plays the intro movie, holds the still Sony "presents" card from flip 23 to flip 138 (116 flips, about 3.9 seconds of game time, which is normal for a logo), then **starts changing frames again at flip 139**.
- It has shown 33 different frames so far and is still going.
-- So the "intro movie freeze" we chased was the Sony logo sitting on screen while our boot runs in deep slow motion. Earlier runs were stopped before the next part could play.
- Nothing in the reports was wrong about what the frames showed; we were wrong about what they meant.
-- The frame at flip 146 (below) is bright, almost white. It could be the Sucker Punch card fading in, or something else. The next saved frames will tell, and we're also watching for any loop back to the start.
-- **Speed is now the wall.** In the decode-heavy part of the movie our boot manages only about 6 flips per real hour, roughly 0.2 seconds of game time per hour. The movie is decoded on the SPUs and our SPU engine is slow, so a new run now uses our compiled SPU engine, which is proven bit-identical to the reference one.
-- Also merged tonight: the test fix for local checks, and the design for running proven C inside the boot (ADR 0011).
 
 ## Explore
 

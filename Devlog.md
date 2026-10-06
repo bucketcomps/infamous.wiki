@@ -2,6 +2,14 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 8:18 AM CDT — Proof: our own boot plays the intro movie frame-perfect
+
+- We compared every frame our own native boot saved (not RPCS3) against the game's real intro movie, decoded separately. **147 of 147 frames are byte-for-byte identical** to the real movie's frames, in brightness.
+- The timing is exact too: one movie frame per screen flip, with no skips and no repeats.
+- The long "Sony card" pause we chased earlier is in the movie file itself: it holds that card for 116 frames, and our boot holds it for exactly those 116 flips. There was never a freeze.
+- A second, independent AI engine re-checked this with its own comparison code and got the same answer.
+- What's still slow is speed: the boot runs the movie far slower than real time. Making it faster is the main focus now.
+
 ## 2026-10-06 7:22 AM CDT — Speed groundwork: the boot can now run proven C code directly
 
 - New, switched off by default: our own boot can hand a function to its **proven, compiled C version** instead of interpreting it, and checks the answer against the reference every time until that function is trusted.
