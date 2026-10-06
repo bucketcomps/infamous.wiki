@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-06 12:13 PM CDT
+Last updated: 2026-10-06 12:25 PM CDT
+
+## 2026-10-06 12:25 PM CDT — Two new console probes run cleanly on real hardware
+
+- A volunteer ran two of our new, small hardware probes on a real PS3. Both launched, finished and exited cleanly, which is the safety bar every new probe must pass.
+- One of them came back with new answers that make our SPU emulation more exact. A second, independent AI engine re-checked every number from the raw results and agreed. The fixes are being built now.
+- The other one ran safely but hit a bug on our side before it could ask its questions. That's fixed and going back through review.
+- The volunteer gets a private write-up of their own results.
 
 ## 2026-10-06 12:13 PM CDT — Correction: the movie's brightness is exact, its colour is not yet
 
@@ -45,12 +52,6 @@ Last updated: 2026-10-06 12:13 PM CDT
 - We compiled native code for every function in the game's census at once, not just the ones a test run touched first.
 - On a 5.6-million-instruction test stretch of the boot, **98.95% of instructions ran as compiled code**, about 11x faster, and the result matched the slow reference at **all 116 of 116** comparison points.
 - Longer stretches still stop at a known spot where the compiled code and the system-library layer don't hand back to each other correctly. That's being fixed now.
-
-## 2026-10-06 10:04 AM CDT — Our boot plays past the Sony card (brightness frame-perfect)
-
-- Our quickest boot run has moved past the long Sony card and into the next part of the intro movie, exactly on the flip the real movie says it should.
-- Every frame's brightness picture it has saved so far is byte-for-byte identical to the real movie: **79 of 79** for this run, **243 of 243** across all runs. *(Brightness only; see the correction above.)*
-- This run uses the compiled SPU engine, and moves about 2–3x more screen flips per hour than the earlier runs (44–67 vs 22–29 measured). It is at flip 141 of the 373 the splash movie takes; still far slower than real time.
 
 ## Explore
 

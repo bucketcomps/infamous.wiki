@@ -2,6 +2,13 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 12:25 PM CDT — Two new console probes run cleanly on real hardware
+
+- A volunteer ran two of our new, small hardware probes on a real PS3. Both launched, finished and exited cleanly, which is the safety bar every new probe must pass.
+- One of them came back with new answers that make our SPU emulation more exact. A second, independent AI engine re-checked every number from the raw results and agreed. The fixes are being built now.
+- The other one ran safely but hit a bug on our side before it could ask its questions. That's fixed and going back through review.
+- The volunteer gets a private write-up of their own results.
+
 ## 2026-10-06 12:13 PM CDT — Correction: the movie's brightness is exact, its colour is not yet
 
 - Today's "frame-perfect" results compared only the **brightness** (black-and-white) part of each movie frame. That part is still exact on every saved frame.
