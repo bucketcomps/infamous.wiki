@@ -2,6 +2,11 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 11:49 AM CDT — Our boot reaches the Sucker Punch part of the intro
+
+- Every frame is still byte-for-byte identical to the real movie: **123 of 123** this run, **351 of 351** across all runs. It is at movie frame 181 of 353.
+- It's still much slower than real time; speeding that up is the main work now.
+
 ## 2026-10-06 10:14 AM CDT — Our boot plays on past the Sony card, every frame recorded
 
 - Our boot moved past the Sony card into **"Sony Computer Entertainment presents"**, on exactly the flip the real movie file says the card ends. This run recorded every flip of it. (*Corrected: an earlier run today, base-02, had already passed the card, reaching movie frame 142 with sparse snapshots; this run is now the furthest at frame 145.*)

@@ -20,7 +20,12 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-06 10:14 AM CDT
+Last updated: 2026-10-06 11:49 AM CDT
+
+## 2026-10-06 11:49 AM CDT — Our boot reaches the Sucker Punch part of the intro
+
+- Every frame is still byte-for-byte identical to the real movie: **123 of 123** this run, **351 of 351** across all runs. It is at movie frame 181 of 353.
+- It's still much slower than real time; speeding that up is the main work now.
 
 ## 2026-10-06 10:14 AM CDT — Our boot plays on past the Sony card, every frame recorded
 
@@ -45,13 +50,6 @@ Last updated: 2026-10-06 10:14 AM CDT
 - The renderer now handles **2,896 of the frame's 3,521 draws** (it was 2,883), including more texture formats and depth output from shaders.
 - The remaining 625 are refused on purpose: those cases need a real-console measurement before we treat them as known. Our renderer won't guess.
 - An independent review caught one case where we had relied on an outside reading instead of a measurement; we put that refusal back before merging.
-
-## 2026-10-06 9:39 AM CDT — Mapped the SPU work that makes the movie slow
-
-- We measured exactly what the PS3's SPU co-processors do while the intro movie plays, instruction by instruction, without changing the result (the measured run stays byte-identical to an unmeasured one).
-- One program on one SPU does about 98% of all the SPU work. A few dozen small pieces of it cover 90% of the time.
-- That gives the planned SPU-to-native compiler a short, clear first target, which is what will speed up the movie.
-- A second, independent AI engine re-derived the numbers from the raw data and agreed.
 
 ## Explore
 
