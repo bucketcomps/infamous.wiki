@@ -20,7 +20,15 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-06 3:36 AM CDT
+Last updated: 2026-10-06 4:32 AM CDT
+
+## 2026-10-06 4:32 AM CDT — Captured frame: 2,883 of 3,521 draws now render (up from 2,595)
+
+- Our renderer replays one frame captured from the real game (from RPCS3, not from our own boot yet). It now draws **2,883 of the frame's 3,521 draw calls**, up from 2,595. The other 638 still refuse, and we count them openly rather than guess.
+- New this round: more surface layouts, another texture format, more shader instructions and more kinds of geometry.
+- An independent reviewer on a different AI engine re-counted the numbers itself and re-ran the render with zero errors before we accepted it (the change).
+- This is a replay of a captured frame. It earns no progress credit until our own boot produces the frame.
+- Also tonight: the project's review process got stricter (the change), and the boots keep playing uncapped, recording every frame.
 
 ## 2026-10-06 3:36 AM CDT — The intro movie is NOT frozen: our native boot plays past the Sony card
 
@@ -47,15 +55,6 @@ Last updated: 2026-10-06 3:36 AM CDT
 - From flip 26 to flip 126 it shows the Sony "presents" card with the © 2009 line. In the real game that card is supposed to sit still for a few seconds, and 100 flips is about 3 seconds of game time.
  So this looks like the card on screen in slow motion, not a crash. The longer run now under way will show whether the Sucker Punch card follows.
 - Luma (brightness) only: the colour plane is captured at a timing-dependent moment and isn't reliable yet.
-
-## 2026-10-06 1:32 AM CDT — Correction: the "intro movie freeze" is not a proven stall when measured in game time
-
-- Our boot runs the game in deep slow motion, so we've been judging it by the wrong clock (instructions) instead of the game's own clock, frame flips.
-- In the real game (RPCS3 reference) the whole intro movie, Sony card plus Sucker Punch card, lasts **373 flips** (12.5 seconds).
- In our boot the picture holds still from flip 23 to flip 135: **112 flips, well under the length of the movie.** The Sony card is meant to sit still for a few seconds.
-- So the earlier "freeze at about 630M instructions" claims are **not demonstrated stalls**. They may just be the logo on screen in slow motion.
- Our runs were capped before they could reach flip 373 to check. A longer run, with logging on every movie-file read, is now under way to settle it.
-- New rule for all boot reports: judge progress in flips and game seconds against the real game, and call something a stall only if it clearly outlasts the reference.
 
 ## Explore
 

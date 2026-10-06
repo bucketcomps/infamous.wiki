@@ -2,6 +2,14 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 4:32 AM CDT — Captured frame: 2,883 of 3,521 draws now render (up from 2,595)
+
+- Our renderer replays one frame captured from the real game (from RPCS3, not from our own boot yet). It now draws **2,883 of the frame's 3,521 draw calls**, up from 2,595. The other 638 still refuse, and we count them openly rather than guess.
+- New this round: more surface layouts, another texture format, more shader instructions and more kinds of geometry.
+- An independent reviewer on a different AI engine re-counted the numbers itself and re-ran the render with zero errors before we accepted it (the change).
+- This is a replay of a captured frame. It earns no progress credit until our own boot produces the frame.
+- Also tonight: the project's review process got stricter (the change), and the boots keep playing uncapped, recording every frame.
+
 ## 2026-10-06 3:36 AM CDT — The intro movie is NOT frozen: our native boot plays past the Sony card
 
 - **Proof, measured in game time:** our own native boot (not RPCS3) plays the intro movie, holds the still Sony "presents" card from flip 23 to flip 138 (116 flips, about 3.9 seconds of game time, which is normal for a logo), then **starts changing frames again at flip 139**.
