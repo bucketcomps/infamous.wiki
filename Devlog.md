@@ -2,6 +2,12 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 10:04 AM CDT — Our boot plays past the Sony card, still frame-perfect
+
+- Our quickest boot run has moved past the long Sony card and into the next part of the intro movie, exactly on the flip the real movie says it should.
+- Every frame it has saved so far is byte-for-byte identical to the real movie: **79 of 79** for this run, **243 of 243** across all runs.
+- This run uses the compiled SPU engine, and moves about 2–3x more screen flips per hour than the earlier runs (44–67 vs 22–29 measured). It is at flip 141 of the 373 the splash movie takes; still far slower than real time.
+
 ## 2026-10-06 9:40 AM CDT — Renderer round 6 merged: 2,896 of 3,521 draws in the captured frame are now handled
 
 - The renderer now handles **2,896 of the frame's 3,521 draws** (it was 2,883), including more texture formats and depth output from shaders.

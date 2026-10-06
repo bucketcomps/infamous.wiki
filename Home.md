@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-06 9:40 AM CDT
+Last updated: 2026-10-06 10:04 AM CDT
+
+## 2026-10-06 10:04 AM CDT — Our boot plays past the Sony card, still frame-perfect
+
+- Our quickest boot run has moved past the long Sony card and into the next part of the intro movie, exactly on the flip the real movie says it should.
+- Every frame it has saved so far is byte-for-byte identical to the real movie: **79 of 79** for this run, **243 of 243** across all runs.
+- This run uses the compiled SPU engine, and moves about 2–3x more screen flips per hour than the earlier runs (44–67 vs 22–29 measured). It is at flip 141 of the 373 the splash movie takes; still far slower than real time.
 
 ## 2026-10-06 9:40 AM CDT — Renderer round 6 merged: 2,896 of 3,521 draws in the captured frame are now handled
 
@@ -50,10 +56,6 @@ Last updated: 2026-10-06 9:40 AM CDT
 - Starting the feature now costs almost nothing (startup went from about 71 seconds to under 2), so it's ready for the boot's hottest functions as each one is proven.
 - Measured tonight too: our compiled SPU engine runs the intro movie about **3x faster** than before, with identical results. Making the boot fast enough to play is now the main focus.
 - Reviewed by a second, independent AI engine before merging (the change).
-
-## 2026-10-06 5:44 AM CDT — Pair-store counted publication complete; acceptedmain still4,074
-
-
 
 ## Explore
 
