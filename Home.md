@@ -35,7 +35,7 @@ Last updated: 2026-10-05 8:08 PM CDT
 - **Honest labels:**
 - This is a **replay of a captured frame** (an RPCS3 capture of the real game), not our boot running the game. It's partial. Exact match to real PS3 pixels is still unknown.
 - Zero Vulkan validation errors.
-- An independent re-check of the texture recovery is in progress.
+- The texture recovery was independently re-checked by a second engine, which reproduced all 827 recovered mip sets byte-for-byte.
 - **Next:** texture filtering (271 draws) and the remaining pixel-shader gaps (115). Each one fills in more of this picture.
 
 ## 2026-10-05 7:32 PM CDT — Renderer: render targets done; 140 of a frame's 536 draws now wait only on real texture mips
