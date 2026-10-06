@@ -22,6 +22,10 @@ Screenshots document progress only.
 
 Last updated: 2026-10-06 4:32 AM CDT
 
+## 2026-10-06 5:44 AM CDT — Pair-store counted publication complete; acceptedmain still4,074
+
+
+
 ## 2026-10-06 5:02 AM CDT — New pair-store C verified; counted publication still pending
 
 
@@ -45,10 +49,6 @@ Last updated: 2026-10-06 4:32 AM CDT
 - Also merged tonight: the test fix for local checks, and the design for running proven C inside the boot (ADR 0011).
 
 ## 2026-10-06 3:35 AM CDT — New sentinel-store C bank; final publication review still underway
-
-
-
-## 2026-10-06 2:22 AM CDT — New sequential64-byte C copy banked; accepted count stays4,074
 
 
 

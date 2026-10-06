@@ -2,6 +2,10 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 5:44 AM CDT — Pair-store counted publication complete; acceptedmain still4,074
+
+
+
 ## 2026-10-06 5:02 AM CDT — New pair-store C verified; counted publication still pending
 
 
