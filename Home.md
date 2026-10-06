@@ -20,7 +20,19 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-06 10:04 AM CDT
+Last updated: 2026-10-06 10:14 AM CDT
+
+## 2026-10-06 10:14 AM CDT — Our boot plays on past the Sony card, every frame recorded
+
+- Our boot moved past the Sony card into **"Sony Computer Entertainment presents"**, on exactly the flip the real movie file says the card ends. This run recorded every flip of it. (*Corrected: an earlier run today, base-02, had already passed the card, reaching movie frame 142 with sparse snapshots; this run is now the furthest at frame 145.*)
+- Every frame it saved is byte-for-byte identical to the real movie: **87 of 87** this run, **260 of 260** across all runs.
+- This is our own boot running the game code, not RPCS3. It is still much slower than real time; the Sucker Punch logo comes next.
+
+## 2026-10-06 10:12 AM CDT — Whole-game native code: 99% of a test stretch runs compiled
+
+- We compiled native code for every function in the game's census at once, not just the ones a test run touched first.
+- On a 5.6-million-instruction test stretch of the boot, **98.95% of instructions ran as compiled code**, about 11x faster, and the result matched the slow reference at **all 116 of 116** comparison points.
+- Longer stretches still stop at a known spot where the compiled code and the system-library layer don't hand back to each other correctly. That's being fixed now.
 
 ## 2026-10-06 10:04 AM CDT — Our boot plays past the Sony card, still frame-perfect
 
@@ -40,22 +52,6 @@ Last updated: 2026-10-06 10:04 AM CDT
 - One program on one SPU does about 98% of all the SPU work. A few dozen small pieces of it cover 90% of the time.
 - That gives the planned SPU-to-native compiler a short, clear first target, which is what will speed up the movie.
 - A second, independent AI engine re-derived the numbers from the raw data and agreed.
-
-## 2026-10-06 8:18 AM CDT — Proof: our own boot plays the intro movie frame-perfect
-
-- We compared every frame our own native boot saved (not RPCS3) against the game's real intro movie, decoded separately. **147 of 147 frames are byte-for-byte identical** to the real movie's frames, in brightness.
-- The timing is exact too: one movie frame per screen flip, with no skips and no repeats.
-- The long "Sony card" pause we chased earlier is in the movie file itself: it holds that card for 116 frames, and our boot holds it for exactly those 116 flips. There was never a freeze.
-- A second, independent AI engine re-checked this with its own comparison code and got the same answer.
-- What's still slow is speed: the boot runs the movie far slower than real time. Making it faster is the main focus now.
-
-## 2026-10-06 7:22 AM CDT — Speed groundwork: the boot can now run proven C code directly
-
-- New, switched off by default: our own boot can hand a function to its **proven, compiled C version** instead of interpreting it, and checks the answer against the reference every time until that function is trusted.
-- A deliberately wrong C version is caught and switched off automatically, and with the feature off the boot is byte-for-byte unchanged.
-- Starting the feature now costs almost nothing (startup went from about 71 seconds to under 2), so it's ready for the boot's hottest functions as each one is proven.
-- Measured tonight too: our compiled SPU engine runs the intro movie about **3x faster** than before, with identical results. Making the boot fast enough to play is now the main focus.
-- Reviewed by a second, independent AI engine before merging (the change).
 
 ## Explore
 

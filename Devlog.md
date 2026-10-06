@@ -2,6 +2,18 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 10:14 AM CDT — Our boot plays on past the Sony card, every frame recorded
+
+- Our boot moved past the Sony card into **"Sony Computer Entertainment presents"**, on exactly the flip the real movie file says the card ends. This run recorded every flip of it. (*Corrected: an earlier run today, base-02, had already passed the card, reaching movie frame 142 with sparse snapshots; this run is now the furthest at frame 145.*)
+- Every frame it saved is byte-for-byte identical to the real movie: **87 of 87** this run, **260 of 260** across all runs.
+- This is our own boot running the game code, not RPCS3. It is still much slower than real time; the Sucker Punch logo comes next.
+
+## 2026-10-06 10:12 AM CDT — Whole-game native code: 99% of a test stretch runs compiled
+
+- We compiled native code for every function in the game's census at once, not just the ones a test run touched first.
+- On a 5.6-million-instruction test stretch of the boot, **98.95% of instructions ran as compiled code**, about 11x faster, and the result matched the slow reference at **all 116 of 116** comparison points.
+- Longer stretches still stop at a known spot where the compiled code and the system-library layer don't hand back to each other correctly. That's being fixed now.
+
 ## 2026-10-06 10:04 AM CDT — Our boot plays past the Sony card, still frame-perfect
 
 - Our quickest boot run has moved past the long Sony card and into the next part of the intro movie, exactly on the flip the real movie says it should.
