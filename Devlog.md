@@ -2,6 +2,12 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 12:18 AM CDT — Main4,074 both post-merge units green; current-root copy bank reverified
+
+- Acceptedcount4,074 unchanged; final local4,075 publication head still pending. Rebank adds zero global
+ functions, fifteen mixed4,087 unchanged. Different SPUhardware CI is busy: no copy push/PR claimed.
+- Earlier running status and all lead/source/media history below remain intact; goal21,054 unfinished.
+
 ## 2026-10-05 11:56 PM CDT — Accepted source count4,074; another offset300 C copy bank still needs the new-root port
 
 - New004d6120 at offset300 has real16-line aligned-copy/full64 logical-address C repair, actual4,000/

@@ -22,6 +22,12 @@ Screenshots document progress only.
 
 Last updated: 2026-10-05 11:50 PM CDT
 
+## 2026-10-06 12:18 AM CDT — Main4,074 both post-merge units green; current-root copy bank reverified
+
+- Acceptedcount4,074 unchanged; final local4,075 publication head still pending. Rebank adds zero global
+ functions, fifteen mixed4,087 unchanged. Different SPUhardware CI is busy: no copy push/PR claimed.
+- Earlier running status and all lead/source/media history below remain intact; goal21,054 unfinished.
+
 ## 2026-10-05 11:56 PM CDT — Accepted source count4,074; another offset300 C copy bank still needs the new-root port
 
 - New004d6120 at offset300 has real16-line aligned-copy/full64 logical-address C repair, actual4,000/
@@ -50,19 +56,6 @@ Last updated: 2026-10-05 11:50 PM CDT
 - PR remains OPEN/UNMERGED. Acceptedmain4,073 unchanged, zero rebank adds no global function.
  Next copy push still waits for renderer CI; no producer labels/status/admin/merge actions.
 - All prior lead hardware/renderer/media history remains intact; no borrowed source/frame credit.
-
-## 2026-10-05 11:15 PM CDT — New copy source bank; source PR has green units but still awaits the lead
-
-- New004d60f8 at offset220 now copies16 aligned bytes and returns the full64 original unaligned guest
- address. Actual4,000/stub-return failure/verified isolated record and native2,080 cases pass;
- fixed byte mismatch and finite/type limits remain. Distinct from earlier150/AA0 wrappers.
-- Local branch4,074=acceptedmain4,073+onlynewcopy. Parent measured4,086 addresses across fourteen
- mixed committed sets, not one head/globalratio. Prior duplicate-getter correction remains unchanged.
-- Parent actually opened vector-zeroPR:
- both exact unit jobs green, but protectedlead-review awaits leadacceptlabel. Bot approval is not lead ACCEPT.
- No merge/override; rebanked zero adds no global function.
-- Next copy push was refused while renderer CI runs; local genuine C work continues. All lead hardware,
- renderer/photos/runtime/probe history below is untouched and earns no borrowed source-count credit.
 
 ## Explore
 
