@@ -2,6 +2,19 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 9:40 AM CDT — Renderer round 6 merged: 2,896 of 3,521 draws in the captured frame are now handled
+
+- The renderer now handles **2,896 of the frame's 3,521 draws** (it was 2,883), including more texture formats and depth output from shaders.
+- The remaining 625 are refused on purpose: those cases need a real-console measurement before we treat them as known. Our renderer won't guess.
+- An independent review caught one case where we had relied on an outside reading instead of a measurement; we put that refusal back before merging.
+
+## 2026-10-06 9:39 AM CDT — Mapped the SPU work that makes the movie slow
+
+- We measured exactly what the PS3's SPU co-processors do while the intro movie plays, instruction by instruction, without changing the result (the measured run stays byte-identical to an unmeasured one).
+- One program on one SPU does about 98% of all the SPU work. A few dozen small pieces of it cover 90% of the time.
+- That gives the planned SPU-to-native compiler a short, clear first target, which is what will speed up the movie.
+- A second, independent AI engine re-derived the numbers from the raw data and agreed.
+
 ## 2026-10-06 8:18 AM CDT — Proof: our own boot plays the intro movie frame-perfect
 
 - We compared every frame our own native boot saved (not RPCS3) against the game's real intro movie, decoded separately. **147 of 147 frames are byte-for-byte identical** to the real movie's frames, in brightness.

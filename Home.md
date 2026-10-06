@@ -20,7 +20,20 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-06 8:18 AM CDT
+Last updated: 2026-10-06 9:40 AM CDT
+
+## 2026-10-06 9:40 AM CDT — Renderer round 6 merged: 2,896 of 3,521 draws in the captured frame are now handled
+
+- The renderer now handles **2,896 of the frame's 3,521 draws** (it was 2,883), including more texture formats and depth output from shaders.
+- The remaining 625 are refused on purpose: those cases need a real-console measurement before we treat them as known. Our renderer won't guess.
+- An independent review caught one case where we had relied on an outside reading instead of a measurement; we put that refusal back before merging.
+
+## 2026-10-06 9:39 AM CDT — Mapped the SPU work that makes the movie slow
+
+- We measured exactly what the PS3's SPU co-processors do while the intro movie plays, instruction by instruction, without changing the result (the measured run stays byte-identical to an unmeasured one).
+- One program on one SPU does about 98% of all the SPU work. A few dozen small pieces of it cover 90% of the time.
+- That gives the planned SPU-to-native compiler a short, clear first target, which is what will speed up the movie.
+- A second, independent AI engine re-derived the numbers from the raw data and agreed.
 
 ## 2026-10-06 8:18 AM CDT — Proof: our own boot plays the intro movie frame-perfect
 
@@ -41,18 +54,6 @@ Last updated: 2026-10-06 8:18 AM CDT
 ## 2026-10-06 5:44 AM CDT — Pair-store counted publication complete; acceptedmain still4,074
 
 
-
-## 2026-10-06 5:02 AM CDT — New pair-store C verified; counted publication still pending
-
-
-
-## 2026-10-06 4:32 AM CDT — Captured frame: 2,883 of 3,521 draws now render (up from 2,595)
-
-- Our renderer replays one frame captured from the real game (from RPCS3, not from our own boot yet). It now draws **2,883 of the frame's 3,521 draw calls**, up from 2,595. The other 638 still refuse, and we count them openly rather than guess.
-- New this round: more surface layouts, another texture format, more shader instructions and more kinds of geometry.
-- An independent reviewer on a different AI engine re-counted the numbers itself and re-ran the render with zero errors before we accepted it (the change).
-- This is a replay of a captured frame. It earns no progress credit until our own boot produces the frame.
-- Also tonight: the project's review process got stricter (the change), and the boots keep playing uncapped, recording every frame.
 
 ## Explore
 
