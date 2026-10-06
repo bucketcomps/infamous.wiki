@@ -2,6 +2,12 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 9:56 PM CDT — Renderer follow-up merged: 419/536 draws on main
+
+- The texture mip-tail recovery and the anisotropy, vertex-op and EX2 work are now on main, with both CI runners green and the independent review ACCEPT.
+- Filed: the committed renderer must deduplicate textures before it can render the full 419-draw frame without a scratch build.
+- Filed: one old test fails only on this workstation, which blocks local pre-push checks. It does not affect GitHub CI.
+
 ## 2026-10-05 9:46 PM CDT — Another real C copy repair banked locally; source PR waits for a free CI slot
 
 - New004d5268 copies an aligned16-byte block and returns the **full64 original unaligned guest address**.

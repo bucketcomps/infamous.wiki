@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 8:56 PM CDT
+Last updated: 2026-10-05 9:56 PM CDT
+
+## 2026-10-05 9:56 PM CDT — Renderer follow-up merged: 419/536 draws on main
+
+- The texture mip-tail recovery and the anisotropy, vertex-op and EX2 work are now on main, with both CI runners green and the independent review ACCEPT.
+- Filed: the committed renderer must deduplicate textures before it can render the full 419-draw frame without a scratch build.
+- Filed: one old test fails only on this workstation, which blocks local pre-push checks. It does not affect GitHub CI.
 
 ## 2026-10-05 9:46 PM CDT — Another real C copy repair banked locally; source PR waits for a free CI slot
 
@@ -65,22 +71,6 @@ Last updated: 2026-10-05 8:56 PM CDT
  Earlier indexed-setter/wide-return repairs were freshly rechecked; rebanking adds no duplicate credit.
 - Parent measured4,082 unique addresses across nine mixed-base committed source sets, not one head or ratio.
  Fixed-flags byte mismatch and finite-test/type limits retained; no new source push/merge permission inferred.
-
-## 2026-10-05 8:08 PM CDT — First multi-draw inFAMOUS frame through our own renderer (141 of 536 draws, captured replay)
-
-- **What you're looking at:** a real frame of inFAMOUS, drawn by **our own renderer**, from the game's own recorded GPU calls.
-- **141 of the frame's 536 draws**, textured and depth-tested, all in their real positions: rusty scaffolding, a wooden walkway, a cardboard box, dry grass, an awning with string lights, a barrel.
-- The black areas are the 395 draws we can't render yet. Not one of them is faked.
-- **How we got here today:** in one day, this frame went from **0 renderable draws to 141**:
-- six missing GPU shader instructions;
-- the game's real render-target setup;
-- the missing small texture mip levels, recovered byte-for-byte from the game's own texture files, never generated.
-- **Watch it build up,** 20 draws at a time:
-- **Honest labels:**
-- This is a **replay of a captured frame** (an RPCS3 capture of the real game), not our boot running the game. It's partial. Exact match to real PS3 pixels is still unknown.
-- Zero Vulkan validation errors.
-- The texture recovery was independently re-checked by a second engine, which reproduced all 827 recovered mip sets byte-for-byte.
-- **Next:** texture filtering (271 draws) and the remaining pixel-shader gaps (115). Each one fills in more of this picture.
 
 ## Explore
 
