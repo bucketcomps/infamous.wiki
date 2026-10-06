@@ -2,15 +2,22 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 12:13 PM CDT — Correction: the movie's brightness is exact, its colour is not yet
+
+- Today's "frame-perfect" results compared only the **brightness** (black-and-white) part of each movie frame. That part is still exact on every saved frame.
+- We have now checked the **colour** too. Colour matches the real movie on only **83 of 362** saved frames. On the others, one of the two colour channels is wrong: in the first part of the movie it is wrong on every other frame, and it stays wrong on many frames later on.
+- We don't know the cause yet. It may be in the game's movie output or in how we save the frames. It's filed as a bug and being traced.
+- The earlier entries today now say "brightness" where they said "identical".
+
 ## 2026-10-06 11:49 AM CDT — Our boot reaches the Sucker Punch part of the intro
 
-- Every frame is still byte-for-byte identical to the real movie: **123 of 123** this run, **351 of 351** across all runs. It is at movie frame 181 of 353.
+- Every frame's brightness (black-and-white) picture is byte-for-byte identical to the real movie: **123 of 123** this run, **351 of 351** across all runs. *(Corrected: colour does not match yet, see the correction above.)* It is at movie frame 181 of 353.
 - It's still much slower than real time; speeding that up is the main work now.
 
 ## 2026-10-06 10:14 AM CDT — Our boot plays on past the Sony card, every frame recorded
 
 - Our boot moved past the Sony card into **"Sony Computer Entertainment presents"**, on exactly the flip the real movie file says the card ends. This run recorded every flip of it. (*Corrected: an earlier run today, base-02, had already passed the card, reaching movie frame 142 with sparse snapshots; this run is now the furthest at frame 145.*)
-- Every frame it saved is byte-for-byte identical to the real movie: **87 of 87** this run, **260 of 260** across all runs.
+- Every frame's brightness picture is byte-for-byte identical to the real movie: **87 of 87** this run, **260 of 260** across all runs. *(Brightness only; colour is wrong on most frames, see the correction above.)*
 - This is our own boot running the game code, not RPCS3. It is still much slower than real time; the Sucker Punch logo comes next.
 
 ## 2026-10-06 10:12 AM CDT — Whole-game native code: 99% of a test stretch runs compiled
@@ -19,10 +26,10 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 - On a 5.6-million-instruction test stretch of the boot, **98.95% of instructions ran as compiled code**, about 11x faster, and the result matched the slow reference at **all 116 of 116** comparison points.
 - Longer stretches still stop at a known spot where the compiled code and the system-library layer don't hand back to each other correctly. That's being fixed now.
 
-## 2026-10-06 10:04 AM CDT — Our boot plays past the Sony card, still frame-perfect
+## 2026-10-06 10:04 AM CDT — Our boot plays past the Sony card (brightness frame-perfect)
 
 - Our quickest boot run has moved past the long Sony card and into the next part of the intro movie, exactly on the flip the real movie says it should.
-- Every frame it has saved so far is byte-for-byte identical to the real movie: **79 of 79** for this run, **243 of 243** across all runs.
+- Every frame's brightness picture it has saved so far is byte-for-byte identical to the real movie: **79 of 79** for this run, **243 of 243** across all runs. *(Brightness only; see the correction above.)*
 - This run uses the compiled SPU engine, and moves about 2–3x more screen flips per hour than the earlier runs (44–67 vs 22–29 measured). It is at flip 141 of the 373 the splash movie takes; still far slower than real time.
 
 ## 2026-10-06 9:40 AM CDT — Renderer round 6 merged: 2,896 of 3,521 draws in the captured frame are now handled
@@ -38,7 +45,7 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 - That gives the planned SPU-to-native compiler a short, clear first target, which is what will speed up the movie.
 - A second, independent AI engine re-derived the numbers from the raw data and agreed.
 
-## 2026-10-06 8:18 AM CDT — Proof: our own boot plays the intro movie frame-perfect
+## 2026-10-06 8:18 AM CDT — Proof: our own boot plays the intro movie frame-perfect in brightness
 
 - We compared every frame our own native boot saved (not RPCS3) against the game's real intro movie, decoded separately. **147 of 147 frames are byte-for-byte identical** to the real movie's frames, in brightness.
 - The timing is exact too: one movie frame per screen flip, with no skips and no repeats.
