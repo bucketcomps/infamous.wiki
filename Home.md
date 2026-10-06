@@ -20,7 +20,17 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 11:50 PM CDT
+Last updated: 2026-10-06 1:08 AM CDT
+
+## 2026-10-06 1:08 AM CDT — Renderer: 2,595 of the frame's 3,521 draws now render, including the HUD (review ACCEPT)
+
+- The full captured frame (3,521 draws) now renders **2,595 draws** on our own Vulkan renderer: up from 425 a few hours ago, with 0 validation errors on the 3090.
+- **New on screen: the HUD.** The health/energy ring, the electric power meter and the minimap render on their own layer, through the game's real shaders. They aren't composited onto the scene yet.
+- Also new: 2,001 shadow-map draws now render (depth only), but nothing uses them yet, so the main scene image looks the same as before.
+- What made it work: depth-only passes, surfaces of any size, alpha testing, and clears that cover only part of a buffer. Areas we don't know the contents of stay marked unknown, never assumed empty.
+- An independent review re-counted the frame (2,595 / 926 / 0), checked that no draw reads an unknown area, and rendered it.
+- Still missing: 926 draws, mostly shader features. They include the sky, lighting and post-processing.
+ Still a captured replay from RPCS3, not our boot running the game, so it earns no credit. Clear-scissor behaviour and anisotropy are labelled unknown or approximated until the hardware probe measures them.
 
 ## 2026-10-06 12:36 AM CDT — Offset300 source PR opened; CI and independent lead review pending
 
@@ -44,12 +54,6 @@ Last updated: 2026-10-05 11:50 PM CDT
  current-root controls/record are pending. Fifteen mixed sets now contain4,087 addresses, not one head/ratio.
 - No competing copy push while CI runs; local source work continues. Every earlier source correction and
  lead renderer/RC4/hardware/media entry below remains intact, without borrowed pixel/runtime credit.
-
-## 2026-10-05 11:50 PM CDT — Source count 4,074 on main; probe RC4 blocked on a real bug found in review
-
-- **Probe RC4 is held back on purpose.** A reviewer found that its emergency "give up and exit" path used the wrong system call: syscall 1 asks for the process ID, it doesn't exit.
- On a real PS3 the safety timeouts would have spun forever instead of quitting. Three earlier reviews and the probe's own test missed it, because the test checked the wrong number against itself.
-- The fix cross-checks the number against two public sources and adds a test that can't validate itself. RC4 goes out only after that passes re-review.
 
 ## Explore
 
