@@ -20,7 +20,18 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 8:11 PM CDT
+Last updated: 2026-10-05 8:56 PM CDT
+
+## 2026-10-05 8:56 PM CDT — Renderer v5 merged; 419 of the frame's 536 draws now renderable (review ACCEPT)
+
+- The renderer work is merged into main: shader ops, real RSX render-target state and the full-frame census, with CI green on both runners.
+- Next PR, reviewed and waiting to push: missing small texture mips come from the game's own packages, but only when every captured level is byte-identical.
+ Anisotropic filtering, more vertex-shader ops and EX2 take the census from **141 to 419 of 536 draws**.
+- An independent DeepSeek review re-counted the census (419 / 117 / 0), checked that no safety refusal was removed, and passed all six checks.
+- Anisotropy is labelled **approximated** until the hardware probe measures it. The 117 draws still refused hit register aliasing or unwritten lanes, and those stay refused rather than guessed.
+- New probe question list: **118 hardware questions** (9 top priority, including clock source, SPU wake, shader register overlap, aniso and vblank/flip).
+ The next probe release (RC4) is planned from that list, so it skips failed tests instead of dying and resumes after a crash.
+- Still a captured-frame replay, not the game running natively. It earns no decomp or gameplay credit; the before/after picture at 419 draws is rendering now.
 
 ## 2026-10-05 8:11 PM CDT — Another function's real C repaired and banked locally
 
@@ -70,18 +81,6 @@ Last updated: 2026-10-05 8:11 PM CDT
 - **Still unknown:** whether the real PS3 GPU matches RPCS3 on edge cases (log of zero, precision). Our research agent Carl is digging into that. Draws that depend on an unclear register-overlap rule are still refused, on purpose.
 - **Render targets:** that work has cut render-state refusals from 531 to 0 (`0x13` turned out to be a target selector, not a colour format). The GPU side is being finished. After that, textures (missing small mip levels, filtering settings) are the last blockers before a full captured frame.
 - **Fully renderable draws: still 0**, until render targets and textures land.
-
-## 2026-10-05 6:54 PM CDT — Renderer reality check: 0 of a frame's 536 draws render yet, and now we know exactly why
-
-- **One real inFAMOUS frame is 536 draw calls.** We checked every one against our renderer: **none can render today.** We've drawn single captured models, not a full frame.
-- **What's in the way,** by how many draws it blocks:
-- render-target setup our renderer doesn't support yet (531);
-- missing smallest mip levels of textures (353);
-- unimplemented pixel-shader instructions (324; one of them, SGT, alone blocks 265);
-- texture filtering settings we refuse to guess at (317);
-- unimplemented vertex-shader instructions (200).
-- **Good news in it:** our captured data matches the game byte for byte for the draws we can check. Every blocker is well-defined GPU behaviour, with no guesswork needed.
-- **Now:** the missing shader instructions are being implemented, each with a cited source. We'll re-run the same check after each fix, so you can watch "renderable: 0 of 536" climb.
 
 ## Explore
 

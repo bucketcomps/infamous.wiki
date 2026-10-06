@@ -2,6 +2,17 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 8:56 PM CDT — Renderer v5 merged; 419 of the frame's 536 draws now renderable (review ACCEPT)
+
+- The renderer work is merged into main: shader ops, real RSX render-target state and the full-frame census, with CI green on both runners.
+- Next PR, reviewed and waiting to push: missing small texture mips come from the game's own packages, but only when every captured level is byte-identical.
+ Anisotropic filtering, more vertex-shader ops and EX2 take the census from **141 to 419 of 536 draws**.
+- An independent DeepSeek review re-counted the census (419 / 117 / 0), checked that no safety refusal was removed, and passed all six checks.
+- Anisotropy is labelled **approximated** until the hardware probe measures it. The 117 draws still refused hit register aliasing or unwritten lanes, and those stay refused rather than guessed.
+- New probe question list: **118 hardware questions** (9 top priority, including clock source, SPU wake, shader register overlap, aniso and vblank/flip).
+ The next probe release (RC4) is planned from that list, so it skips failed tests instead of dying and resumes after a crash.
+- Still a captured-frame replay, not the game running natively. It earns no decomp or gameplay credit; the before/after picture at 419 draws is rendering now.
+
 ## 2026-10-05 8:11 PM CDT — Another function's real C repaired and banked locally
 
 - `0x0044f428` now writes four big-endian bytes **and returns the full64 logical destination address**;
