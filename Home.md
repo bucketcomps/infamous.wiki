@@ -22,6 +22,15 @@ Screenshots document progress only.
 
 Last updated: 2026-10-05 11:50 PM CDT
 
+## 2026-10-05 11:56 PM CDT — Accepted source count4,074; another offset300 C copy bank still needs the new-root port
+
+- New004d6120 at offset300 has real16-line aligned-copy/full64 logical-address C repair, actual4,000/
+ stub-return failure/verified record/native2,080 cases. Fixed byte mismatch/finite-proof limits retained.
+- Its dated418 local4,074 differs from newmain4,074's vzero set, not one4,075 head. Fresh efdf port and
+ current-root controls/record are pending. Fifteen mixed sets now contain4,087 addresses, not one head/ratio.
+- No competing copy push while CI runs; local source work continues. Every earlier source correction and
+ lead renderer/RC4/hardware/media entry below remains intact, without borrowed pixel/runtime credit.
+
 ## 2026-10-05 11:50 PM CDT — Source count 4,074 on main; probe RC4 blocked on a real bug found in review
 
 - **Probe RC4 is held back on purpose.** A reviewer found that its emergency "give up and exit" path used the wrong system call: syscall 1 asks for the process ID, it doesn't exit.
@@ -54,16 +63,6 @@ Last updated: 2026-10-05 11:50 PM CDT
  No merge/override; rebanked zero adds no global function.
 - Next copy push was refused while renderer CI runs; local genuine C work continues. All lead hardware,
  renderer/photos/runtime/probe history below is untouched and earns no borrowed source-count credit.
-
-## 2026-10-05 11:03 PM CDT — SPU float maths fixed to match the real console (review ACCEPT)
-
-- The SPU is the Cell co-processor that decodes the game's Bink movies. Our SPU interpreter was doing standard PC float maths, and the real chip doesn't:
- it has no infinity, treats the top exponent as an extra-large number, always rounds toward zero and clamps instead of overflowing.
-- Measured against a volunteer console's captures (wrong answers before, then after the fix): add 656→0, multiply 1,103→0, subtract 730→0 (of 2,048 each), fused multiply-add family ~1,700–1,800→0, interpolate 21,378→0 (of 26,624).
-- Both of our SPU engines, the Python one and the fast C one, now agree bit-for-bit across 92,160 hardware cases plus 280,000 random ones.
-- Ten other questions the probe had already answered (number conversions, `mffs`, `dcbz` size, vector NaNs) are folded in, but only for inputs the hardware actually measured. Everything else still refuses.
-- An independent reviewer re-derived every count from the raw console data. It rejected the first round because the C engine was still wrong, then accepted the fix.
-- Next: boot with the corrected SPU to see whether the intro movie gets past its freeze. Untested so far; this is one console's samples, not all-input proof.
 
 ## Explore
 

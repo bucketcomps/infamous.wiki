@@ -2,6 +2,15 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 11:56 PM CDT — Accepted source count4,074; another offset300 C copy bank still needs the new-root port
+
+- New004d6120 at offset300 has real16-line aligned-copy/full64 logical-address C repair, actual4,000/
+ stub-return failure/verified record/native2,080 cases. Fixed byte mismatch/finite-proof limits retained.
+- Its dated418 local4,074 differs from newmain4,074's vzero set, not one4,075 head. Fresh efdf port and
+ current-root controls/record are pending. Fifteen mixed sets now contain4,087 addresses, not one head/ratio.
+- No competing copy push while CI runs; local source work continues. Every earlier source correction and
+ lead renderer/RC4/hardware/media entry below remains intact, without borrowed pixel/runtime credit.
+
 ## 2026-10-05 11:50 PM CDT — Source count 4,074 on main; probe RC4 blocked on a real bug found in review
 
 - **Probe RC4 is held back on purpose.** A reviewer found that its emergency "give up and exit" path used the wrong system call: syscall 1 asks for the process ID, it doesn't exit.
