@@ -20,7 +20,23 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 7:32 PM CDT
+Last updated: 2026-10-05 8:08 PM CDT
+
+## 2026-10-05 8:08 PM CDT — First multi-draw inFAMOUS frame through our own renderer (141 of 536 draws, captured replay)
+
+- **What you're looking at:** a real frame of inFAMOUS, drawn by **our own renderer**, from the game's own recorded GPU calls.
+- **141 of the frame's 536 draws**, textured and depth-tested, all in their real positions: rusty scaffolding, a wooden walkway, a cardboard box, dry grass, an awning with string lights, a barrel.
+- The black areas are the 395 draws we can't render yet. Not one of them is faked.
+- **How we got here today:** in one day, this frame went from **0 renderable draws to 141**:
+- six missing GPU shader instructions;
+- the game's real render-target setup;
+- the missing small texture mip levels, recovered byte-for-byte from the game's own texture files, never generated.
+- **Watch it build up,** 20 draws at a time:
+- **Honest labels:**
+- This is a **replay of a captured frame** (an RPCS3 capture of the real game), not our boot running the game. It's partial. Exact match to real PS3 pixels is still unknown.
+- Zero Vulkan validation errors.
+- An independent re-check of the texture recovery is in progress.
+- **Next:** texture filtering (271 draws) and the remaining pixel-shader gaps (115). Each one fills in more of this picture.
 
 ## 2026-10-05 7:32 PM CDT — Renderer: render targets done; 140 of a frame's 536 draws now wait only on real texture mips
 
@@ -65,16 +81,6 @@ Last updated: 2026-10-05 7:32 PM CDT
 - **What was actually measured today:** 111 full-screen draw calls, about one every 3.27M instructions, through the game's own GPU draw path. We compared that only against a later run that had stalled on movie frame 3. Yesterday's frames were read straight from the video decoder's memory instead.
 - **We have no images of today's 111 draws.** That run had frame capture off. So whether they show the right picture is UNKNOWN.
 - **Next:** a run with frame capture on, to see what those draws actually show and whether the movie gets past yesterday's freeze.
-
-## 2026-10-05 6:22 PM CDT — Extended probe's first real-PS3 run: 19 sections measured, then our own bug froze it
-
-- **The volunteer ran the riskier extended probe** on their CECH-2001A. The result file is intact (120 MB compressed, checksum matches).
-- **All 19 standard sections finished, in just 4 minutes 7 seconds.** That's a full second set of real-hardware measurements: vector-math estimates, float rounding, timing, SPU behaviour and more.
-- **Then it hung on the first real-time-clock library call** (`cellRtcIsLeapYear`) in the import-scanner section. That call started but never returned. The probe's 15-minute safety timer saved everything and ended the run, exactly as designed.
-- **Most likely our bug, not the console:** the clock library has to be loaded and linked by our own stub generator. We're confirming exactly why before we say so for sure.
-- **What it cost:** the last 5 sections (SPURS, graphics/audio, SPU fairness, OS limits, traps) didn't run.
-- **One thing we're taking seriously:** after the hard power-off, the console briefly wouldn't boot to the main menu. The volunteer fixed it. We're asking what happened, because nothing ships again until that's understood. The probe only ever writes one new file in a temp folder.
-- **Correction to something we said during the run:** we guessed the 15-minute limit was too tight. It wasn't. The first 19 sections only took 4 minutes; the single hung call was the whole problem.
 
 ## Explore
 

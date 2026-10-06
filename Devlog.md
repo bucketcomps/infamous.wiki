@@ -2,6 +2,22 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 8:08 PM CDT — First multi-draw inFAMOUS frame through our own renderer (141 of 536 draws, captured replay)
+
+- **What you're looking at:** a real frame of inFAMOUS, drawn by **our own renderer**, from the game's own recorded GPU calls.
+- **141 of the frame's 536 draws**, textured and depth-tested, all in their real positions: rusty scaffolding, a wooden walkway, a cardboard box, dry grass, an awning with string lights, a barrel.
+- The black areas are the 395 draws we can't render yet. Not one of them is faked.
+- **How we got here today:** in one day, this frame went from **0 renderable draws to 141**:
+- six missing GPU shader instructions;
+- the game's real render-target setup;
+- the missing small texture mip levels, recovered byte-for-byte from the game's own texture files, never generated.
+- **Watch it build up,** 20 draws at a time:
+- **Honest labels:**
+- This is a **replay of a captured frame** (an RPCS3 capture of the real game), not our boot running the game. It's partial. Exact match to real PS3 pixels is still unknown.
+- Zero Vulkan validation errors.
+- An independent re-check of the texture recovery is in progress.
+- **Next:** texture filtering (271 draws) and the remaining pixel-shader gaps (115). Each one fills in more of this picture.
+
 ## 2026-10-05 7:32 PM CDT — Renderer: render targets done; 140 of a frame's 536 draws now wait only on real texture mips
 
 - **Render-target support is in, and checked by a second engine.** The renderer now reproduces the game's real setup, with every value decoded from the game's own GPU registers and cited:

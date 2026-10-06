@@ -4,10 +4,17 @@ What the native boot has put on screen, oldest first. Every picture here is the 
 
 | date | what | how far into the boot | faithful? | full entry |
 |---|---|---|---|---|
+| 2026-10-05 | First multi-draw frame through our renderer: 141 of 536 captured draws (scaffolding, walkway, props) | captured replay, RPCS3 RRC frame | **Closer.** Real game geometry, textures and depth from the game's own draw calls; 395 draws still skipped, not faked. Captured replay, not boot-generated | [Devlog](Devlog) |
 | 2026-10-01 | Sony card and Sucker Punch logo, through our own renderer | icount 90M–130M | **No.** Diagnostic shortcuts: an FFmpeg stand-in for the game's video decoder, a SPURS bypass, an estimated `vrefp`, culling forced off | [Devlog](Devlog#2026-10-01-1005-pm-cdt---first-picture-the-game-draws-its-own-intro-through-our-renderer-diagnostic) |
 | 2026-10-04 | The full intro movie, "Sony Computer Entertainment presents" to the © 2009 line | icount 450M–586M (route 2) | **Closer.** The game's own decoder (no stand-in loaded), the real SPURS kernel, hardware-measured float maths. Still diagnostic: frames are viewed straight from the captured video planes, not through the game's own draw path | [Devlog](Devlog#2026-10-04-1051-am-cdt--the-boot-plays-the-intro-movie-save-points-are-in-the-official-code), [Devlog](Devlog#2026-10-04-252-pm-cdt--the-limit-fix-works-the-boot-runs-further-and-the-intro-movie-is-still-playing-at-586-million) |
 | 2026-10-05 | **First depth-tested 3D draw through our own renderer:** a captured opening-scene character head and hair mesh (Zeke) | not from our boot: a captured replay of the game's own draw commands from RPCS3 | **Diagnostic.** Our Vulkan renderer runs the game's real shaders, compressed DXT textures (134 mip levels) and per-draw depth/stencil state. Start buffers are cleared, not the game's exact frame. The depth test is effective: the hair mesh depth-sorts itself, with 9,259 fragments rejected | Devlog |
 | 2026-10-04 | One Sony-card frame, **held**: identical from ~630M through 764M. *Corrected 6:49 PM: this is mid-movie; the Sucker Punch half of `splash_america.bik` is never reached* | icount 630M–764M (route 2) | Same as the row above. This marks the next wall, not progress | [Devlog](Devlog#2026-10-04-633-pm-cdt--next-wall-the-boot-freezes-on-one-frame-of-the-intro-corrected-at-649-pm-the-freeze-is-mid-movie-see-above) |
+
+## 2026-10-05: first multi-draw frame (captured replay, 141 of 536 draws)
+
+![First multi-draw frame](images/native/first-partial-frame-141-of-536-20261006.png)
+
+![Build-up every 20 draws](images/native/first-partial-frame-buildup-20261006.png)
 
 ## 2026-10-04: the intro movie, route 2
 
