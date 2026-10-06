@@ -2,6 +2,19 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 11:15 PM CDT — New copy source bank; source PR has green units but still awaits the lead
+
+- New004d60f8 at offset220 now copies16 aligned bytes and returns the full64 original unaligned guest
+ address. Actual4,000/stub-return failure/verified isolated record and native2,080 cases pass;
+ fixed byte mismatch and finite/type limits remain. Distinct from earlier150/AA0 wrappers.
+- Local branch4,074=acceptedmain4,073+onlynewcopy. Parent measured4,086 addresses across fourteen
+ mixed committed sets, not one head/globalratio. Prior duplicate-getter correction remains unchanged.
+- Parent actually opened vector-zeroPR:
+ both exact unit jobs green, but protectedlead-review awaits leadacceptlabel. Bot approval is not lead ACCEPT.
+ No merge/override; rebanked zero adds no global function.
+- Next copy push was refused while renderer CI runs; local genuine C work continues. All lead hardware,
+ renderer/photos/runtime/probe history below is untouched and earns no borrowed source-count credit.
+
 ## 2026-10-05 11:03 PM CDT — SPU float maths fixed to match the real console (review ACCEPT)
 
 - The SPU is the Cell co-processor that decodes the game's Bink movies. Our SPU interpreter was doing standard PC float maths, and the real chip doesn't:

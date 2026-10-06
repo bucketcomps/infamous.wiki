@@ -22,6 +22,19 @@ Screenshots document progress only.
 
 Last updated: 2026-10-05 11:03 PM CDT
 
+## 2026-10-05 11:15 PM CDT — New copy source bank; source PR has green units but still awaits the lead
+
+- New004d60f8 at offset220 now copies16 aligned bytes and returns the full64 original unaligned guest
+ address. Actual4,000/stub-return failure/verified isolated record and native2,080 cases pass;
+ fixed byte mismatch and finite/type limits remain. Distinct from earlier150/AA0 wrappers.
+- Local branch4,074=acceptedmain4,073+onlynewcopy. Parent measured4,086 addresses across fourteen
+ mixed committed sets, not one head/globalratio. Prior duplicate-getter correction remains unchanged.
+- Parent actually opened vector-zeroPR:
+ both exact unit jobs green, but protectedlead-review awaits leadacceptlabel. Bot approval is not lead ACCEPT.
+ No merge/override; rebanked zero adds no global function.
+- Next copy push was refused while renderer CI runs; local genuine C work continues. All lead hardware,
+ renderer/photos/runtime/probe history below is untouched and earns no borrowed source-count credit.
+
 ## 2026-10-05 11:03 PM CDT — SPU float maths fixed to match the real console (review ACCEPT)
 
 - The SPU is the Cell co-processor that decodes the game's Bink movies. Our SPU interpreter was doing standard PC float maths, and the real chip doesn't:
@@ -62,19 +75,6 @@ Last updated: 2026-10-05 11:03 PM CDT
 - The texture mip-tail recovery and the anisotropy, vertex-op and EX2 work are now on main, with both CI runners green and the independent review ACCEPT.
 - Filed: the committed renderer must deduplicate textures before it can render the full 419-draw frame without a scratch build.
 - Filed: one old test fails only on this workstation, which blocks local pre-push checks. It does not affect GitHub CI.
-
-## 2026-10-05 9:46 PM CDT — Another real C copy repair banked locally; source PR waits for a free CI slot
-
-- New004d5268 copies an aligned16-byte block and returns the **full64 original unaligned guest address**.
- Actual4,000-case control/stub-return failure/verified isolated record and native1,056 cases pass;
- fixed-flags byte mismatch and finite/type limits remain, no hardware/all-input claim.
-- Local5dbf branch4,074=acceptedcurrentmain4,073+onlycopy. Current-root vector-zero was freshly checked
- too but adds zero global functions. Same4,074 numerators are different source sets, not one4,075 head.
-- Parent measured4,084 addresses across twelve mixed committed sets: onlynewcopy beyond4,083,
- not an acceptedhead/globalratio. Getter-duplicate correction and all older evidence below retained.
-- Serial source release is now explicit, but an actual renderer CI run is in progress: no competing source
- push/PR yet; fresh all-CI-empty check required. Independent genuine C work continues meanwhile.
-- All lead renderer/photos/probe/runtime history is untouched; source banks borrow no pixel/gameplay credit.
 
 ## Explore
 
