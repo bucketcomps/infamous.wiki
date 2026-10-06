@@ -20,7 +20,21 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-05 11:03 PM CDT
+Last updated: 2026-10-05 11:31 PM CDT
+
+## 2026-10-05 11:31 PM CDT — Renderer: textures deduplicated (the change merged); RC4 probe in final checks
+
+- The renderer now loads each distinct texture once instead of once per use. The captured frame needs 289 unique textures (147 MB), not 1,796 uses (1.16 GB).
+ Its memory limit is unchanged, and the frame now renders on the committed renderer instead of a scratch build.
+- **Proof the output didn't change:** all 1,705 per-draw images (colour, depth and stencil) are byte-identical to the earlier render. An independent review re-compared every one.
+- The same PR corrects the status page to the full frame: 425 of 3,521 draws.
+- **Probe RC4:** built and safety-reviewed (round 1 ACCEPT). The final build is in an RPCS3 smoke test, with independent reviews of the last changes underway. It goes to volunteers only after those pass.
+
+## 2026-10-05 11:20 PM CDT — Lead now accepts vector-zero PR's exact head; it is not merged yet
+
+- PR remains OPEN/UNMERGED. Acceptedmain4,073 unchanged, zero rebank adds no global function.
+ Next copy push still waits for renderer CI; no producer labels/status/admin/merge actions.
+- All prior lead hardware/renderer/media history remains intact; no borrowed source/frame credit.
 
 ## 2026-10-05 11:15 PM CDT — New copy source bank; source PR has green units but still awaits the lead
 
@@ -56,25 +70,6 @@ Last updated: 2026-10-05 11:03 PM CDT
 - With no save, START on the title goes straight to the opening cutscene, so a Continue/New Game menu was not reached: UNKNOWN until a save exists.
 - These counts come from one worker's census, re-derived three times by the tool itself. An independent review is pending.
  The earlier pictures are unchanged; only the fraction they represent was wrong.
-
-## 2026-10-05 10:28 PM CDT — New vector-copy C bank; changed main and busy CI correctly prevent a source push
-
-- New004d5e78 snapshots an aligned16-byte block at source+150 and returns the full64 original unaligned
- guest address. Actual4,000/stub-return failure/verified record and native2,080 checks pass;
- fixed-flags byte mismatch/finite-test limits retained. Distinct from earlier004d5268 at+AA0.
-- Main changed9bfb→48ec before push; fresh-root copy and vector-zero banks now each count local4,074
- with different added rows. Accepted count remains4,073; zero rebank adds no global function.
-- Parent measured4,085 addresses across thirteen mixed committed sets: onlynewcopy beyond4,084,
- not one head/globalratio. Earlier getter-duplicate correction and all old evidence remain intact.
-- Root/CI guards refused before any source push or PR; CI still running. Fresh unchanged-main and
- empty-CI checks required, while independent C work continues. No approval/result invented.
-- All lead renderer/photos/runtime/probe history below is untouched; no pixel/hardware credit borrowed.
-
-## 2026-10-05 9:56 PM CDT — Renderer follow-up merged: 419/536 draws on main
-
-- The texture mip-tail recovery and the anisotropy, vertex-op and EX2 work are now on main, with both CI runners green and the independent review ACCEPT.
-- Filed: the committed renderer must deduplicate textures before it can render the full 419-draw frame without a scratch build.
-- Filed: one old test fails only on this workstation, which blocks local pre-push checks. It does not affect GitHub CI.
 
 ## Explore
 

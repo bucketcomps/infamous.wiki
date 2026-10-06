@@ -2,6 +2,20 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-05 11:31 PM CDT — Renderer: textures deduplicated (the change merged); RC4 probe in final checks
+
+- The renderer now loads each distinct texture once instead of once per use. The captured frame needs 289 unique textures (147 MB), not 1,796 uses (1.16 GB).
+ Its memory limit is unchanged, and the frame now renders on the committed renderer instead of a scratch build.
+- **Proof the output didn't change:** all 1,705 per-draw images (colour, depth and stencil) are byte-identical to the earlier render. An independent review re-compared every one.
+- The same PR corrects the status page to the full frame: 425 of 3,521 draws.
+- **Probe RC4:** built and safety-reviewed (round 1 ACCEPT). The final build is in an RPCS3 smoke test, with independent reviews of the last changes underway. It goes to volunteers only after those pass.
+
+## 2026-10-05 11:20 PM CDT — Lead now accepts vector-zero PR's exact head; it is not merged yet
+
+- PR remains OPEN/UNMERGED. Acceptedmain4,073 unchanged, zero rebank adds no global function.
+ Next copy push still waits for renderer CI; no producer labels/status/admin/merge actions.
+- All prior lead hardware/renderer/media history remains intact; no borrowed source/frame credit.
+
 ## 2026-10-05 11:15 PM CDT — New copy source bank; source PR has green units but still awaits the lead
 
 - New004d60f8 at offset220 now copies16 aligned bytes and returns the full64 original unaligned guest
