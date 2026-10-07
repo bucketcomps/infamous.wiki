@@ -20,7 +20,15 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-06 6:15 PM CDT
+Last updated: 2026-10-06 8:46 PM CDT
+
+## 2026-10-06 8:46 PM CDT — Compiled code keeps running inside the system libraries' calls
+
+- The fast compiled path now stays on when the game calls into the real system libraries and comes back. Before, it switched itself off at the first deep call.
+- Over a 4-million-instruction stretch of the boot, about 86% now runs compiled. It matches the slow reference step for step (12 of 12 checkpoints), and runs about 3x faster.
+- Checked independently by a second engine, then by the full test suite (the change, merged).
+- Not claimed yet: equality beyond those 4 million instructions. That longer check is next.
+- Also in the last hour: the boot now plays the whole intro movie and stops at the next missing system call right after it. The fix for that call has passed review and is queued for testing.
 
 ## 2026-10-06 8:21 PM CDT — Mixed nine-byte C reset qualified; acceptedmain remains4,074
 
@@ -41,12 +49,6 @@ Last updated: 2026-10-06 6:15 PM CDT
 - These are brightness (black-and-white) captures. The colour bug we found today turned out to be in how we *save* frames, not in the game; that fix is in review, and full-colour captures follow once it lands.
 - Every saved frame's brightness is byte-for-byte identical to the real movie: **255 of 255** this run, **655 of 655** across all runs (movie frame 313 of 353).
 - Every flip is being recorded; next stop is the end of the splash movie and whatever the game shows after it.
-
-## 2026-10-06 3:42 PM CDT — Compiled code now handles floating-point maths
-
-- The compiled (native) version of the game's main-processor code can now run most everyday floating-point maths (add, multiply, divide, fused multiply-add, compares, rounding) itself, instead of handing every one back to the slow reference path.
-- Each operation was checked against our exact reference on more than 6.8 million test cases with zero differences. Anything outside the proven cases still goes to the reference path.
-- A second, independent AI engine reviewed it twice. Along the way the checks caught one older hidden bug (a wrong result flag on one multiply instruction), which is fixed too.
 
 ## Explore
 
