@@ -4,6 +4,9 @@ What the native boot has put on screen, oldest first. Every picture here is the 
 
 | date | what | how far into the boot | faithful? | full entry |
 |---|---|---|---|---|
+| 2026-10-07 | **Ray-traced 'modded' rooftop (artistic)**: the game's own captured geometry, city and harbour with an upscaled texture pack, re-lit offline. ![Ray-traced rooftop](images/renderer/hyper-20261007/rooftop-raytraced-1920.jpg) | one captured frame, offline ray tracing | Not real-time and not evidence: lighting and materials are ours, geometry and textures are the frame's | [Home](Home) |
+| 2026-10-07 | Ray-traced close-up of Cole's bag (artistic). ![Bag close-up](images/renderer/hyper-20261007/bag-closeup-raytraced-1920.jpg) | same | same | [Home](Home) |
+| 2026-10-07 | Push-in from the rooftop view to Cole's bag; the camera really moves, every frame re-rendered. ![Push-in](images/renderer/hyper-20261007/pushin-640.gif) | same | same | [Home](Home) |
 | 2026-10-07 | **The full frame at true 4K (3840x2160) with our 4x texture pack**, drawn by our renderer from the game's own draw calls. ![Full frame, true 4K, our 4x texture pack](images/renderer/4k-20261007/4k-3840x2160-4x-texture-pack-composite.png) | captured replay (not our boot yet) | Geometry, texture and HUD pass: 3,405 of 3,521 draws. The sky, fog and lighting aren't drawn yet | [Home](Home) |
 | 2026-10-07 | The same frame at true 4K with the game's original textures. ![Full frame, true 4K, original textures](images/renderer/4k-20261007/4k-3840x2160-original-textures-composite.png) | captured replay | Same limits as above | [Home](Home) |
 | 2026-10-07 | The frame built one draw call at a time, in the game's own order. ![Draw-by-draw build-up](images/renderer/4k-20261007/buildup-draw-by-draw-800.gif) | captured replay | Every draw is ours; the input is captured draw calls | [Home](Home) |

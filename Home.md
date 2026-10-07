@@ -20,7 +20,17 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-07 3:00 AM CDT
+Last updated: 2026-10-07 9:55 AM CDT
+
+## 2026-10-07 9:55 AM CDT — The boot breaks through the flip-358 wall; three more pieces merged
+
+- **Our own boot got past the wall it had been stuck on.** At the end of the intro, the game saves its icons and stamps their dates. That used to stop us cold. Now it goes through cleanly, and the game moves on to its first-time install step (copying data from the disc to the hard drive). That's the next thing we're teaching our boot to do.
+- **Three pieces merged today:** a fix to how game threads wait on each other, the new native play mode, and a fully checked file-path function (the first function from tonight's "hottest code" list to land).
+- **The hottest code in the intro is being rebuilt as proven C.** The sine/cosine routine (about a fifth of the intro's CPU time) now passes every test, including the tricky ones like infinity. The memory-copy routine (about a quarter) passes thousands of checks too, and so does a near-identical variant. Each goes through an independent review before it counts.
+- **Our checker got stricter.** It now notices effects it used to miss, so a broken copy of a function can't sneak through.
+- **A volunteer's console ran our graphics probe to the end and saved everything safely.** It also showed us exactly where the probe gets stuck (its very first picture), and that console gave identical answers to its earlier runs across millions of measurements. Next come lots of small, one-question probes instead of one big one.
+- **Plain truth on speed:** today's speed work isn't in a running boot yet. Native play found a problem in its own self-check and refused to run (as designed). That's fixed and in review.
+- **What these pictures are:** the game's own rooftop scene (the geometry, the city, the harbour) taken from one captured frame and re-lit with offline ray tracing, using an upscaled texture pack. Think of it as "what a fully modded screenshot could look like". It's artwork, **not** our game running, and not counted as evidence. Our real renderer draws this frame at 4K; this extra lighting isn't real-time. (full push-in video (media omitted from public export))
 
 ## 2026-10-07 2:59 AM CDT — Checking our own work: one function sent back, one report corrected
 
@@ -47,10 +57,6 @@ Last updated: 2026-10-07 3:00 AM CDT
 - On the left, the intro movie as our own boot produces it (native code, not an emulator). On the right, the original movie file, frame-synced.
 - **283 of 283 captured frames are bit-identical in brightness**: zero differing pixels on the full 1280x720 picture. A second check, done separately from the tool that made the video, measured the same 283/283.
 - Colour, honestly: this capture was made before tonight's colour fix, so the video shows brightness only. A full-colour run with every fix is recording now. Full video (MP4) (media omitted from public export)
-
-## 2026-10-06 11:39 PM CDT — Four-word C reset qualified; acceptedmain remains4,074
-
-
 
 ## Explore
 
