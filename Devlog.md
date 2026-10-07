@@ -2,6 +2,10 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 8:21 PM CDT — Mixed nine-byte C reset qualified; acceptedmain remains4,074
+
+
+
 ## 2026-10-06 6:42 PM CDT — Three-word reset C qualified; acceptedcount remains4,074
 
 

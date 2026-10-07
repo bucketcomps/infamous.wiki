@@ -22,6 +22,10 @@ Screenshots document progress only.
 
 Last updated: 2026-10-06 6:15 PM CDT
 
+## 2026-10-06 8:21 PM CDT — Mixed nine-byte C reset qualified; acceptedmain remains4,074
+
+
+
 ## 2026-10-06 6:42 PM CDT — Three-word reset C qualified; acceptedcount remains4,074
 
 
@@ -43,13 +47,6 @@ Last updated: 2026-10-06 6:15 PM CDT
 - The compiled (native) version of the game's main-processor code can now run most everyday floating-point maths (add, multiply, divide, fused multiply-add, compares, rounding) itself, instead of handing every one back to the slow reference path.
 - Each operation was checked against our exact reference on more than 6.8 million test cases with zero differences. Anything outside the proven cases still goes to the reference path.
 - A second, independent AI engine reviewed it twice. Along the way the checks caught one older hidden bug (a wrong result flag on one multiply instruction), which is fixed too.
-
-## 2026-10-06 12:25 PM CDT — Two new console probes run cleanly on real hardware
-
-- A volunteer ran two of our new, small hardware probes on a real PS3. Both launched, finished and exited cleanly, which is the safety bar every new probe must pass.
-- One of them came back with new answers that make our SPU emulation more exact. A second, independent AI engine re-checked every number from the raw results and agreed. The fixes are being built now.
-- The other one ran safely but hit a bug on our side before it could ask its questions. That's fixed and going back through review.
-- The volunteer gets a private write-up of their own results.
 
 ## Explore
 
