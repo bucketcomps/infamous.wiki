@@ -20,7 +20,15 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-07 1:13 PM CDT
+Last updated: 2026-10-07 6:35 PM CDT
+
+## 2026-10-07 6:35 PM CDT — Our native version reaches the main menu, and the title runs at full speed
+
+- **Our natively running version of the game now plays its main menu music.** After the intro and the first-time install, it reaches the title screen. When it receives START and X presses, it opens the inFAMOUS main theme, the music that plays on the main menu.
+- **It runs at real-time speed up to the title screen**, about 32 frames a second, after we moved the PS3's helper-processor task system from slow emulation onto native code.
+- **The title screen's 3D city is very heavy** (around 10,000 drawing commands per frame). Our own frame-saving tool was what made it crawl there; with it switched off, the game keeps going.
+- **We can see the game's frames:** the intro logos and title, drawn by our own renderer with an upscaled texture pack, and now about 35× faster to view than this morning. Live viewing at full speed is next.
+- **Proof work:** the hottest maths function in the intro (sine/cosine) now proves out from the committed code alone, after an independent review caught a missing file. It's in final review.
 
 ## 2026-10-07 1:13 PM CDT — A faster route to playable, and honest speed numbers
 
@@ -54,12 +62,6 @@ Last updated: 2026-10-07 1:13 PM CDT
 - The input is draw calls captured from the game, not our own boot yet.
 - The frame built one draw call at a time, in the game's own order:
 - Full frames: [4K, original textures](images/renderer/4k-20261007/4k-3840x2160-original-textures-composite.png) · [4K, our 4x texture pack (AI-upscaled colour maps)](images/renderer/4k-20261007/4k-3840x2160-4x-texture-pack-composite.png) · [native 1280x720](images/renderer/4k-20261007/native-1280x720-composite.png) · [original vs 4x pack crops](images/renderer/4k-20261007/4k-original-vs-4x-textures-crops.png) · the frame built one draw call at a time (MP4) (media omitted from public export) · [X-ray: wireframe / depth / per-draw colours](images/renderer/4k-20261007/xray-2x2-normal-wireframe-depth-falsecolour.png)
-
-## 2026-10-07 1:24 AM CDT — The SPU maths now matches a real PS3, checked against a volunteer's console
-
-- The PS3's SPU co-processors handle some edge cases in floating-point maths differently from the textbook rules. Our engines now do exactly what a real console does, measured on a volunteer's PS3 slim.
-- A second engine re-checked every measured case independently: **0 mismatches in 133,120 double-precision results**, plus every single-precision and conversion case.
-- A boot with the new rules matches the previous boot exactly, so nothing else changed (the change, merged).
 
 ## Explore
 
