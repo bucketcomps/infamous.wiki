@@ -20,7 +20,12 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-07 2:30 AM CDT
+Last updated: 2026-10-07 3:00 AM CDT
+
+## 2026-10-07 2:59 AM CDT — Checking our own work: one function sent back, one report corrected
+
+- A math function we thought was finished (sine/cosine, about a fifth of the CPU time during the intro movie) went to a second, independent AI reviewer. The reviewer **rejected** it. It matches the game on 2,000 of 2,000 normal inputs, but we haven't proven what happens when the input is infinity. It doesn't count until that case is proven too.
+- Our audit of the console test data was re-checked from scratch by a different engine. The headline count reproduced exactly: 19.7 million unique measurements. The reviewer corrected three overconfident sentences, including one where we had said another emulator got something wrong. It doesn't. The report now carries those corrections.
 
 ## 2026-10-07 2:30 AM CDT — inFAMOUS drawn at true 4K by our own renderer
 
@@ -46,12 +51,6 @@ Last updated: 2026-10-07 2:30 AM CDT
 ## 2026-10-06 11:39 PM CDT — Four-word C reset qualified; acceptedmain remains4,074
 
 
-
-## 2026-10-06 10:33 PM CDT — Fix for the first wall after the intro movie merged
-
-- Right after the intro movie, the game saves a small file and sets its timestamp. Our system layer didn't support that call yet, so the boot stopped there.
-- That call is now supported and merged . Two independent reviews were done by a second engine, and every test that touches it passes.
-- A full boot running the new code is on its way to that point now. We'll post what the game does next once it gets there.
 
 ## Explore
 
