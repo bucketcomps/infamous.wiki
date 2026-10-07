@@ -20,7 +20,16 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-07 9:55 AM CDT
+Last updated: 2026-10-07 1:13 PM CDT
+
+## 2026-10-07 1:13 PM CDT — A faster route to playable, and honest speed numbers
+
+- **New plan for getting to gameplay:** we're building on our own natively running version of the game, which already plays far past the intro. It runs at full speed. Our proven functions will be swapped into it one at a time, each checked live against the original as it runs. Our slower, exact boot stays as the referee that proves each piece.
+- **Plain truth on speed:** we measured our new native play mode and it is **not faster yet**. Most of the time goes to the machinery around the code, not the code itself. That's why we changed course above.
+- **That native version is close to the next big step.** It used to stop right after the intro. Now it gets further into the game's background work, and we've traced the remaining stop to one specific part of how the game hands out work to its helper processors.
+- **Our exact boot is past the wall it was stuck on** and is working through the game's first-time install. Two fixes it needed (reading folders on the disc, and a self-check in native play) passed independent review and are on their way in.
+- **Better tools:** we're building our own improved analysis tooling for PS3 code, so each function starts from a cleaner first draft. What we prove feeds back in to make the next draft better.
+- **Console tests:** a tiny new screen test (under a minute) is ready, to find out why the last graphics probe froze on a real PS3. Small one-question tests from now on, instead of big ones.
 
 ## 2026-10-07 9:55 AM CDT — The boot breaks through the flip-358 wall; three more pieces merged
 
@@ -51,12 +60,6 @@ Last updated: 2026-10-07 9:55 AM CDT
 - The PS3's SPU co-processors handle some edge cases in floating-point maths differently from the textbook rules. Our engines now do exactly what a real console does, measured on a volunteer's PS3 slim.
 - A second engine re-checked every measured case independently: **0 mismatches in 133,120 double-precision results**, plus every single-precision and conversion case.
 - A boot with the new rules matches the previous boot exactly, so nothing else changed (the change, merged).
-
-## 2026-10-07 12:23 AM CDT — Side by side: our boot vs the original movie, pixel for pixel
-
-- On the left, the intro movie as our own boot produces it (native code, not an emulator). On the right, the original movie file, frame-synced.
-- **283 of 283 captured frames are bit-identical in brightness**: zero differing pixels on the full 1280x720 picture. A second check, done separately from the tool that made the video, measured the same 283/283.
-- Colour, honestly: this capture was made before tonight's colour fix, so the video shows brightness only. A full-colour run with every fix is recording now. Full video (MP4) (media omitted from public export)
 
 ## Explore
 
