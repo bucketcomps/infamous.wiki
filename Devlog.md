@@ -2,6 +2,10 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 9:26 PM CDT — New three-word C reset qualified; acceptedcount still4,074
+
+
+
 ## 2026-10-06 8:46 PM CDT — Compiled code keeps running inside the system libraries' calls
 
 - The fast compiled path now stays on when the game calls into the real system libraries and comes back. Before, it switched itself off at the first deep call.
