@@ -2,6 +2,12 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-07 1:24 AM CDT — The SPU maths now matches a real PS3, checked against a volunteer's console
+
+- The PS3's SPU co-processors handle some edge cases in floating-point maths differently from the textbook rules. Our engines now do exactly what a real console does, measured on a volunteer's PS3 slim.
+- A second engine re-checked every measured case independently: **0 mismatches in 133,120 double-precision results**, plus every single-precision and conversion case.
+- A boot with the new rules matches the previous boot exactly, so nothing else changed (the change, merged).
+
 ## 2026-10-07 12:23 AM CDT — Side by side: our boot vs the original movie, pixel for pixel
 
 - On the left, the intro movie as our own boot produces it (native code, not an emulator). On the right, the original movie file, frame-synced.

@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-07 12:23 AM CDT
+Last updated: 2026-10-07 1:24 AM CDT
+
+## 2026-10-07 1:24 AM CDT — The SPU maths now matches a real PS3, checked against a volunteer's console
+
+- The PS3's SPU co-processors handle some edge cases in floating-point maths differently from the textbook rules. Our engines now do exactly what a real console does, measured on a volunteer's PS3 slim.
+- A second engine re-checked every measured case independently: **0 mismatches in 133,120 double-precision results**, plus every single-precision and conversion case.
+- A boot with the new rules matches the previous boot exactly, so nothing else changed (the change, merged).
 
 ## 2026-10-07 12:23 AM CDT — Side by side: our boot vs the original movie, pixel for pixel
 
@@ -39,10 +45,6 @@ Last updated: 2026-10-07 12:23 AM CDT
 - A full boot running the new code is on its way to that point now. We'll post what the game does next once it gets there.
 
 ## 2026-10-06 10:22 PM CDT — Sparse twelve-byte C reset qualified; acceptedmain stays4,074
-
-
-
-## 2026-10-06 9:26 PM CDT — New three-word C reset qualified; acceptedcount still4,074
 
 
 
