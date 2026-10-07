@@ -2,6 +2,14 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-07 2:30 AM CDT — inFAMOUS drawn at true 4K by our own renderer
+
+- One frame of inFAMOUS, drawn by our own from-scratch renderer from the game's real draw calls, at the console's 1280x720 and again at **true 3840x2160**. It's not an upscale filter: every draw is drawn again at 4K, so fence wires, the lettering on Cole's bag, and the HUD text come out sharp.
+- **3,405 of the frame's 3,521 draw calls** are drawn. 509 of those use shader rules from the published spec that are still waiting on real-PS3 confirmation; the hardware probe for that is already built.
+- **Honest limit:** this is the geometry, texture and HUD pass. The game's sky, fog, lighting and post-processing aren't drawn yet, which is why the sky is black. Here it is next to what players see: ![reference comparison](images/renderer/4k-20261007/reference-vs-native-vs-4k-full.png)
+- The input is draw calls captured from the game, not our own boot yet.
+- Full frames: [4K, original textures](images/renderer/4k-20261007/4k-3840x2160-original-textures-composite.png) · [4K, our 4x texture pack (AI-upscaled colour maps)](images/renderer/4k-20261007/4k-3840x2160-4x-texture-pack-composite.png) · [native 1280x720](images/renderer/4k-20261007/native-1280x720-composite.png) · [original vs 4x pack crops](images/renderer/4k-20261007/4k-original-vs-4x-textures-crops.png) · the frame built one draw call at a time (MP4) (media omitted from public export) · [X-ray: wireframe / depth / per-draw colours](images/renderer/4k-20261007/xray-2x2-normal-wireframe-depth-falsecolour.png)
+
 ## 2026-10-07 1:24 AM CDT — The SPU maths now matches a real PS3, checked against a volunteer's console
 
 - The PS3's SPU co-processors handle some edge cases in floating-point maths differently from the textbook rules. Our engines now do exactly what a real console does, measured on a volunteer's PS3 slim.
