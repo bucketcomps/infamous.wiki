@@ -2,6 +2,16 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-06 10:33 PM CDT — Fix for the first wall after the intro movie merged
+
+- Right after the intro movie, the game saves a small file and sets its timestamp. Our system layer didn't support that call yet, so the boot stopped there.
+- That call is now supported and merged . Two independent reviews were done by a second engine, and every test that touches it passes.
+- A full boot running the new code is on its way to that point now. We'll post what the game does next once it gets there.
+
+## 2026-10-06 10:22 PM CDT — Sparse twelve-byte C reset qualified; acceptedmain stays4,074
+
+
+
 ## 2026-10-06 9:26 PM CDT — New three-word C reset qualified; acceptedcount still4,074
 
 

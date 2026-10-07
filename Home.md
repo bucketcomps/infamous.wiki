@@ -20,7 +20,17 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-06 8:46 PM CDT
+Last updated: 2026-10-06 10:33 PM CDT
+
+## 2026-10-06 10:33 PM CDT — Fix for the first wall after the intro movie merged
+
+- Right after the intro movie, the game saves a small file and sets its timestamp. Our system layer didn't support that call yet, so the boot stopped there.
+- That call is now supported and merged . Two independent reviews were done by a second engine, and every test that touches it passes.
+- A full boot running the new code is on its way to that point now. We'll post what the game does next once it gets there.
+
+## 2026-10-06 10:22 PM CDT — Sparse twelve-byte C reset qualified; acceptedmain stays4,074
+
+
 
 ## 2026-10-06 9:26 PM CDT — New three-word C reset qualified; acceptedcount still4,074
 
@@ -37,15 +47,6 @@ Last updated: 2026-10-06 8:46 PM CDT
 ## 2026-10-06 8:21 PM CDT — Mixed nine-byte C reset qualified; acceptedmain remains4,074
 
 
-
-## 2026-10-06 6:42 PM CDT — Three-word reset C qualified; acceptedcount remains4,074
-
-
-
-## 2026-10-06 6:15 PM CDT — First full-colour frame from our own boot
-
-- This is our own boot's frame at flip 321, in **full colour**, and it is **byte-for-byte identical to the real movie's frame** in all three colour planes, not just brightness.
-- Today's earlier captures were black-and-white because our frame *saver* read one colour plane from the wrong place on alternate frames. Frames where it read the right place, like this one, are exact in full colour. The saver fix is in review; after it lands every captured frame will be in colour.
 
 ## Explore
 
