@@ -22,6 +22,10 @@ Screenshots document progress only.
 
 Last updated: 2026-10-06 10:33 PM CDT
 
+## 2026-10-06 11:39 PM CDT — Four-word C reset qualified; acceptedmain remains4,074
+
+
+
 ## 2026-10-06 10:33 PM CDT — Fix for the first wall after the intro movie merged
 
 - Right after the intro movie, the game saves a small file and sets its timestamp. Our system layer didn't support that call yet, so the boot stopped there.
@@ -43,10 +47,6 @@ Last updated: 2026-10-06 10:33 PM CDT
 - Checked independently by a second engine, then by the full test suite (the change, merged).
 - Not claimed yet: equality beyond those 4 million instructions. That longer check is next.
 - Also in the last hour: the boot now plays the whole intro movie and stops at the next missing system call right after it. The fix for that call has passed review and is queued for testing.
-
-## 2026-10-06 8:21 PM CDT — Mixed nine-byte C reset qualified; acceptedmain remains4,074
-
-
 
 ## Explore
 
