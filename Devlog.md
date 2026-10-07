@@ -2,6 +2,12 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-07 12:23 AM CDT — Side by side: our boot vs the original movie, pixel for pixel
+
+- On the left, the intro movie as our own boot produces it (native code, not an emulator). On the right, the original movie file, frame-synced.
+- **283 of 283 captured frames are bit-identical in brightness**: zero differing pixels on the full 1280x720 picture. A second check, done separately from the tool that made the video, measured the same 283/283.
+- Colour, honestly: this capture was made before tonight's colour fix, so the video shows brightness only. A full-colour run with every fix is recording now. Full video (MP4) (media omitted from public export)
+
 ## 2026-10-06 11:39 PM CDT — Four-word C reset qualified; acceptedmain remains4,074
 
 

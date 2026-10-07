@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-06 10:33 PM CDT
+Last updated: 2026-10-07 12:23 AM CDT
+
+## 2026-10-07 12:23 AM CDT — Side by side: our boot vs the original movie, pixel for pixel
+
+- On the left, the intro movie as our own boot produces it (native code, not an emulator). On the right, the original movie file, frame-synced.
+- **283 of 283 captured frames are bit-identical in brightness**: zero differing pixels on the full 1280x720 picture. A second check, done separately from the tool that made the video, measured the same 283/283.
+- Colour, honestly: this capture was made before tonight's colour fix, so the video shows brightness only. A full-colour run with every fix is recording now. Full video (MP4) (media omitted from public export)
 
 ## 2026-10-06 11:39 PM CDT — Four-word C reset qualified; acceptedmain remains4,074
 
@@ -39,14 +45,6 @@ Last updated: 2026-10-06 10:33 PM CDT
 ## 2026-10-06 9:26 PM CDT — New three-word C reset qualified; acceptedcount still4,074
 
 
-
-## 2026-10-06 8:46 PM CDT — Compiled code keeps running inside the system libraries' calls
-
-- The fast compiled path now stays on when the game calls into the real system libraries and comes back. Before, it switched itself off at the first deep call.
-- Over a 4-million-instruction stretch of the boot, about 86% now runs compiled. It matches the slow reference step for step (12 of 12 checkpoints), and runs about 3x faster.
-- Checked independently by a second engine, then by the full test suite (the change, merged).
-- Not claimed yet: equality beyond those 4 million instructions. That longer check is next.
-- Also in the last hour: the boot now plays the whole intro movie and stops at the next missing system call right after it. The fix for that call has passed review and is queued for testing.
 
 ## Explore
 
