@@ -2,6 +2,12 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-08 1:05 AM CDT — Lighting works: the opening of inFAMOUS, lit, from our native build
+
+- **Our renderer now lights the scene.** The game's own lights reach the final picture: fires, glowing lava cracks, smoke, the burning bus, and Cole in the blast crater with the tutorial prompt on screen.
+- **The opening chopper shot renders too**, with the helicopter's searchlight over burning Empire City, using our 4x texture pack.
+- **Honest limits:** the final colour step uses one clearly labelled best guess about how the PS3 handles a corner case, so these images are marked unverified. A dark patch in front of Cole is a known gap (a handful of drawing commands are still refused). A short video is rendering now.
+
 ## 2026-10-07 10:40 PM CDT — Our native build reached gameplay: Cole in the crater
 
 - **Our native version of the game now gets past the main menu into the opening of the game itself.** It reached the first tutorial prompt, "Use the right stick to look up at the chopper."
