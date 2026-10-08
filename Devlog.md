@@ -2,6 +2,14 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-08 9:01 AM CDT — The crater gets its ground and light back; renders are now repeatable
+
+- **The crater scene looks much more like the real game:** the ground, the ambient light and the far rubble now draw in our renderer. Before, the scene was dark with a black slab under Cole. The fix is a labelled best guess about how the game's cube-shaped light maps are laid out, not yet proven on hardware.
+- **One new bug we can see:** the same change paints a solid brown panel over the top-right quarter of the screen. The real game has no such panel. We're tracking it down draw by draw.
+- **Two more texture types are supported** (one used for shadows), so 14 of the 18 draws we used to skip now render. The other 4 are missing data we never captured, and we leave them out rather than guess.
+- **Renders are now repeatable:** drawing the same frame six times gives identical pictures every time within each test group.
+- **Speed work:** the faster version of the game's helper-chip code gave identical results to the original on all 870 complete checks in 25 minutes of real play. Next we switch it on only where it was checked, and measure the frame rate.
+
 ## 2026-10-08 4:50 AM CDT — First video from our native build: inFAMOUS's opening
 
 - **A short video of the game's opening, made entirely by our own tools:** our native build of the game ran the opening, and our renderer drew every frame, lit, with our 4x texture pack. It cuts from the helicopter over burning Empire City to Cole in the blast crater.

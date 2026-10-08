@@ -20,7 +20,15 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-08 4:50 AM CDT
+Last updated: 2026-10-08 9:01 AM CDT
+
+## 2026-10-08 9:01 AM CDT — The crater gets its ground and light back; renders are now repeatable
+
+- **The crater scene looks much more like the real game:** the ground, the ambient light and the far rubble now draw in our renderer. Before, the scene was dark with a black slab under Cole. The fix is a labelled best guess about how the game's cube-shaped light maps are laid out, not yet proven on hardware.
+- **One new bug we can see:** the same change paints a solid brown panel over the top-right quarter of the screen. The real game has no such panel. We're tracking it down draw by draw.
+- **Two more texture types are supported** (one used for shadows), so 14 of the 18 draws we used to skip now render. The other 4 are missing data we never captured, and we leave them out rather than guess.
+- **Renders are now repeatable:** drawing the same frame six times gives identical pictures every time within each test group.
+- **Speed work:** the faster version of the game's helper-chip code gave identical results to the original on all 870 complete checks in 25 minutes of real play. Next we switch it on only where it was checked, and measure the frame rate.
 
 ## 2026-10-08 4:50 AM CDT — First video from our native build: inFAMOUS's opening
 
@@ -45,14 +53,6 @@ Last updated: 2026-10-08 4:50 AM CDT
 - **Our natively running version of the game drew Empire City in 3D**, and our own renderer put it on screen: the Archer Square plaza behind the title screen, with its buildings, trees and signs.
 - **Honest limits:** about one in nine of that frame's drawing commands are drawn so far. Lighting, shadows and the sky aren't done yet, which is why the sky is black. Those are the next renderer pieces.
 - The game itself runs at full speed up to this point, and our tools can now capture and draw these heavy 3D frames.
-
-## 2026-10-07 6:35 PM CDT — Our native version reaches the main menu, and the title runs at full speed
-
-- **Our natively running version of the game now plays its main menu music.** After the intro and the first-time install, it reaches the title screen. When it receives START and X presses, it opens the inFAMOUS main theme, the music that plays on the main menu.
-- **It runs at real-time speed up to the title screen**, about 32 frames a second, after we moved the PS3's helper-processor task system from slow emulation onto native code.
-- **The title screen's 3D city is very heavy** (around 10,000 drawing commands per frame). Our own frame-saving tool was what made it crawl there; with it switched off, the game keeps going.
-- **We can see the game's frames:** the intro logos and title, drawn by our own renderer with an upscaled texture pack, and now about 35× faster to view than this morning. Live viewing at full speed is next.
-- **Proof work:** the hottest maths function in the intro (sine/cosine) now proves out from the committed code alone, after an independent review caught a missing file. It's in final review.
 
 ## Explore
 
