@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-07 6:35 PM CDT
+Last updated: 2026-10-07 9:02 PM CDT
+
+## 2026-10-07 9:02 PM CDT — First 3D scene from our own native build: Empire City
+
+- **Our natively running version of the game drew Empire City in 3D**, and our own renderer put it on screen: the Archer Square plaza behind the title screen, with its buildings, trees and signs.
+- **Honest limits:** about one in nine of that frame's drawing commands are drawn so far. Lighting, shadows and the sky aren't done yet, which is why the sky is black. Those are the next renderer pieces.
+- The game itself runs at full speed up to this point, and our tools can now capture and draw these heavy 3D frames.
 
 ## 2026-10-07 6:35 PM CDT — Our native version reaches the main menu, and the title runs at full speed
 
@@ -53,15 +59,6 @@ Last updated: 2026-10-07 6:35 PM CDT
 
 - A math function we thought was finished (sine/cosine, about a fifth of the CPU time during the intro movie) went to a second, independent AI reviewer. The reviewer **rejected** it. It matches the game on 2,000 of 2,000 normal inputs, but we haven't proven what happens when the input is infinity. It doesn't count until that case is proven too.
 - Our audit of the console test data was re-checked from scratch by a different engine. The headline count reproduced exactly: 19.7 million unique measurements. The reviewer corrected three overconfident sentences, including one where we had said another emulator got something wrong. It doesn't. The report now carries those corrections.
-
-## 2026-10-07 2:30 AM CDT — inFAMOUS drawn at true 4K by our own renderer
-
-- One frame of inFAMOUS, drawn by our own from-scratch renderer from the game's real draw calls, at the console's 1280x720 and again at **true 3840x2160**. It's not an upscale filter: every draw is drawn again at 4K, so fence wires, the lettering on Cole's bag, and the HUD text come out sharp.
-- **3,405 of the frame's 3,521 draw calls** are drawn. 509 of those use shader rules from the published spec that are still waiting on real-PS3 confirmation; the hardware probe for that is already built.
-- **Honest limit:** this is the geometry, texture and HUD pass. The game's sky, fog, lighting and post-processing aren't drawn yet, which is why the sky is black. Here it is next to what players see: ![reference comparison](images/renderer/4k-20261007/reference-vs-native-vs-4k-full.png)
-- The input is draw calls captured from the game, not our own boot yet.
-- The frame built one draw call at a time, in the game's own order:
-- Full frames: [4K, original textures](images/renderer/4k-20261007/4k-3840x2160-original-textures-composite.png) · [4K, our 4x texture pack (AI-upscaled colour maps)](images/renderer/4k-20261007/4k-3840x2160-4x-texture-pack-composite.png) · [native 1280x720](images/renderer/4k-20261007/native-1280x720-composite.png) · [original vs 4x pack crops](images/renderer/4k-20261007/4k-original-vs-4x-textures-crops.png) · the frame built one draw call at a time (MP4) (media omitted from public export) · [X-ray: wireframe / depth / per-draw colours](images/renderer/4k-20261007/xray-2x2-normal-wireframe-depth-falsecolour.png)
 
 ## Explore
 

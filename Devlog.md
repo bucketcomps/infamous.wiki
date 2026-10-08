@@ -2,6 +2,12 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-07 9:02 PM CDT — First 3D scene from our own native build: Empire City
+
+- **Our natively running version of the game drew Empire City in 3D**, and our own renderer put it on screen: the Archer Square plaza behind the title screen, with its buildings, trees and signs.
+- **Honest limits:** about one in nine of that frame's drawing commands are drawn so far. Lighting, shadows and the sky aren't done yet, which is why the sky is black. Those are the next renderer pieces.
+- The game itself runs at full speed up to this point, and our tools can now capture and draw these heavy 3D frames.
+
 ## 2026-10-07 6:35 PM CDT — Our native version reaches the main menu, and the title runs at full speed
 
 - **Our natively running version of the game now plays its main menu music.** After the intro and the first-time install, it reaches the title screen. When it receives START and X presses, it opens the inFAMOUS main theme, the music that plays on the main menu.
