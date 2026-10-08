@@ -4,6 +4,7 @@ What the native boot has put on screen, oldest first. Every picture here is the 
 
 | date | what | how far into the boot | faithful? | full entry |
 |---|---|---|---|---|
+| 2026-10-08 | **First video from our native build**: the game's opening (chopper shot, then Cole in the crater), lit, 4x textures, drawn by our renderer. ![opening](images/port/native-opening-4x.gif) | our native build's own frames | 2.6 s of game time, rendered offline; one held frame; unverified final colour step | [Home](Home) |
 | 2026-10-08 | **Lighting works**: opening scene lit by the game's own lights, plus the chopper shot with 4x textures, from our native build. ![lit](images/port/lit-screen-native-flip5700.png) | our native build's own frames | one labelled best guess in the final colour step; dark patch in front of Cole | [Home](Home) |
 | 2026-10-07 | **Native build reached gameplay**: Cole in the blast crater, opening tutorial, drawn by our renderer (scene before lighting). ![Cole](images/port/cole-crater-native-flip5700.png) | our native build's own frame | lighting step not working yet; screen shows only the tutorial text | [Home](Home) |
 | 2026-10-07 | **First 3D scene from our own native build**: Archer Square (title-screen city) drawn by our renderer with depth testing. ![Archer Square](images/port/archer-square-native-flip3900.png) | our native build's own frame | ~1 in 9 draws rendered; no lighting, shadows or sky yet | [Home](Home) |

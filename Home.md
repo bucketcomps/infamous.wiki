@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-08 1:05 AM CDT
+Last updated: 2026-10-08 4:50 AM CDT
+
+## 2026-10-08 4:50 AM CDT — First video from our native build: inFAMOUS's opening
+
+- **A short video of the game's opening, made entirely by our own tools:** our native build of the game ran the opening, and our renderer drew every frame, lit, with our 4x texture pack. It cuts from the helicopter over burning Empire City to Cole in the blast crater.
+- **Honest limits:** it's about 2.6 seconds of game time (shown slowed down), drawn offline at several minutes per frame, not live. The images are marked unverified because the final colour step uses one labelled best guess. One frame is held where our capture skipped it.
+- **Next:** making the game run at full speed so recordings can be real time.
 
 ## 2026-10-08 1:05 AM CDT — Lighting works: the opening of inFAMOUS, lit, from our native build
 
@@ -47,15 +53,6 @@ Last updated: 2026-10-08 1:05 AM CDT
 - **The title screen's 3D city is very heavy** (around 10,000 drawing commands per frame). Our own frame-saving tool was what made it crawl there; with it switched off, the game keeps going.
 - **We can see the game's frames:** the intro logos and title, drawn by our own renderer with an upscaled texture pack, and now about 35× faster to view than this morning. Live viewing at full speed is next.
 - **Proof work:** the hottest maths function in the intro (sine/cosine) now proves out from the committed code alone, after an independent review caught a missing file. It's in final review.
-
-## 2026-10-07 1:13 PM CDT — A faster route to playable, and honest speed numbers
-
-- **New plan for getting to gameplay:** we're building on our own natively running version of the game, which already plays far past the intro. It runs at full speed. Our proven functions will be swapped into it one at a time, each checked live against the original as it runs. Our slower, exact boot stays as the referee that proves each piece.
-- **Plain truth on speed:** we measured our new native play mode and it is **not faster yet**. Most of the time goes to the machinery around the code, not the code itself. That's why we changed course above.
-- **That native version is close to the next big step.** It used to stop right after the intro. Now it gets further into the game's background work, and we've traced the remaining stop to one specific part of how the game hands out work to its helper processors.
-- **Our exact boot is past the wall it was stuck on** and is working through the game's first-time install. Two fixes it needed (reading folders on the disc, and a self-check in native play) passed independent review and are on their way in.
-- **Better tools:** we're building our own improved analysis tooling for PS3 code, so each function starts from a cleaner first draft. What we prove feeds back in to make the next draft better.
-- **Console tests:** a tiny new screen test (under a minute) is ready, to find out why the last graphics probe froze on a real PS3. Small one-question tests from now on, instead of big ones.
 
 ## Explore
 
