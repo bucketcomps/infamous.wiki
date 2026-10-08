@@ -2,6 +2,12 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-07 10:40 PM CDT — Our native build reached gameplay: Cole in the crater
+
+- **Our native version of the game now gets past the main menu into the opening of the game itself.** It reached the first tutorial prompt, "Use the right stick to look up at the chopper."
+- **Our renderer drew that scene**: Cole standing in the blast crater, with the bus, the lava cracks and the collapsed bridge. 97% of the frame's drawing commands are drawn.
+- **Honest limits:** this image is the game's scene before lighting. The game draws its world into a hidden buffer first, then lights it and puts it on screen. Our lighting step isn't working yet, so on the real screen you'd only see the tutorial text for now. That's the next thing we're fixing.
+
 ## 2026-10-07 9:02 PM CDT — First 3D scene from our own native build: Empire City
 
 - **Our natively running version of the game drew Empire City in 3D**, and our own renderer put it on screen: the Archer Square plaza behind the title screen, with its buildings, trees and signs.

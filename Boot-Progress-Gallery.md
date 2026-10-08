@@ -4,6 +4,7 @@ What the native boot has put on screen, oldest first. Every picture here is the 
 
 | date | what | how far into the boot | faithful? | full entry |
 |---|---|---|---|---|
+| 2026-10-07 | **Native build reached gameplay**: Cole in the blast crater, opening tutorial, drawn by our renderer (scene before lighting). ![Cole](images/port/cole-crater-native-flip5700.png) | our native build's own frame | lighting step not working yet; screen shows only the tutorial text | [Home](Home) |
 | 2026-10-07 | **First 3D scene from our own native build**: Archer Square (title-screen city) drawn by our renderer with depth testing. ![Archer Square](images/port/archer-square-native-flip3900.png) | our native build's own frame | ~1 in 9 draws rendered; no lighting, shadows or sky yet | [Home](Home) |
 | 2026-10-07 | **Ray-traced 'modded' rooftop (artistic)**: the game's own captured geometry, city and harbour with an upscaled texture pack, re-lit offline. ![Ray-traced rooftop](images/renderer/hyper-20261007/rooftop-raytraced-1920.jpg) | one captured frame, offline ray tracing | Not real-time and not evidence: lighting and materials are ours, geometry and textures are the frame's | [Home](Home) |
 | 2026-10-07 | Ray-traced close-up of Cole's bag (artistic). ![Bag close-up](images/renderer/hyper-20261007/bag-closeup-raytraced-1920.jpg) | same | same | [Home](Home) |

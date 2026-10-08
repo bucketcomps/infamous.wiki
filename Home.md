@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-07 9:02 PM CDT
+Last updated: 2026-10-07 10:40 PM CDT
+
+## 2026-10-07 10:40 PM CDT — Our native build reached gameplay: Cole in the crater
+
+- **Our native version of the game now gets past the main menu into the opening of the game itself.** It reached the first tutorial prompt, "Use the right stick to look up at the chopper."
+- **Our renderer drew that scene**: Cole standing in the blast crater, with the bus, the lava cracks and the collapsed bridge. 97% of the frame's drawing commands are drawn.
+- **Honest limits:** this image is the game's scene before lighting. The game draws its world into a hidden buffer first, then lights it and puts it on screen. Our lighting step isn't working yet, so on the real screen you'd only see the tutorial text for now. That's the next thing we're fixing.
 
 ## 2026-10-07 9:02 PM CDT — First 3D scene from our own native build: Empire City
 
@@ -54,11 +60,6 @@ Last updated: 2026-10-07 9:02 PM CDT
 - **A volunteer's console ran our graphics probe to the end and saved everything safely.** It also showed us exactly where the probe gets stuck (its very first picture), and that console gave identical answers to its earlier runs across millions of measurements. Next come lots of small, one-question probes instead of one big one.
 - **Plain truth on speed:** today's speed work isn't in a running boot yet. Native play found a problem in its own self-check and refused to run (as designed). That's fixed and in review.
 - **What these pictures are:** the game's own rooftop scene (the geometry, the city, the harbour) taken from one captured frame and re-lit with offline ray tracing, using an upscaled texture pack. Think of it as "what a fully modded screenshot could look like". It's artwork, **not** our game running, and not counted as evidence. Our real renderer draws this frame at 4K; this extra lighting isn't real-time. (full push-in video (media omitted from public export))
-
-## 2026-10-07 2:59 AM CDT — Checking our own work: one function sent back, one report corrected
-
-- A math function we thought was finished (sine/cosine, about a fifth of the CPU time during the intro movie) went to a second, independent AI reviewer. The reviewer **rejected** it. It matches the game on 2,000 of 2,000 normal inputs, but we haven't proven what happens when the input is infinity. It doesn't count until that case is proven too.
-- Our audit of the console test data was re-checked from scratch by a different engine. The headline count reproduced exactly: 19.7 million unique measurements. The reviewer corrected three overconfident sentences, including one where we had said another emulator got something wrong. It doesn't. The report now carries those corrections.
 
 ## Explore
 
