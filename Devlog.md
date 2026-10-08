@@ -2,6 +2,12 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-08 11:20 AM CDT — The crater, fully lit, and the brown-panel bug is gone
+
+- **Full crater scene:** the near ground, the middle distance and the far ruined buildings are all lit now, close to how the real game looks.
+- **The brown panel was not the scene:** it came from a renderer bug that made repeat renders of the same frame come out slightly different. The fix we made this morning for that bug was missing from this test copy. With it in, two renders of the frame are now byte-for-byte identical, and the panel is gone.
+- **Still a best guess:** the way we lay out the game's cube-shaped light maps is labelled as inferred until we can check it on a real PS3.
+
 ## 2026-10-08 9:01 AM CDT — The crater gets its ground and light back; renders are now repeatable
 
 - **The crater scene looks much more like the real game:** the ground, the ambient light and the far rubble now draw in our renderer. Before, the scene was dark with a black slab under Cole. The fix is a labelled best guess about how the game's cube-shaped light maps are laid out, not yet proven on hardware.

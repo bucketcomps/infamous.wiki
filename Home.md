@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-08 9:01 AM CDT
+Last updated: 2026-10-08 11:20 AM CDT
+
+## 2026-10-08 11:20 AM CDT — The crater, fully lit, and the brown-panel bug is gone
+
+- **Full crater scene:** the near ground, the middle distance and the far ruined buildings are all lit now, close to how the real game looks.
+- **The brown panel was not the scene:** it came from a renderer bug that made repeat renders of the same frame come out slightly different. The fix we made this morning for that bug was missing from this test copy. With it in, two renders of the frame are now byte-for-byte identical, and the panel is gone.
+- **Still a best guess:** the way we lay out the game's cube-shaped light maps is labelled as inferred until we can check it on a real PS3.
 
 ## 2026-10-08 9:01 AM CDT — The crater gets its ground and light back; renders are now repeatable
 
@@ -47,12 +53,6 @@ Last updated: 2026-10-08 9:01 AM CDT
 - **Our native version of the game now gets past the main menu into the opening of the game itself.** It reached the first tutorial prompt, "Use the right stick to look up at the chopper."
 - **Our renderer drew that scene**: Cole standing in the blast crater, with the bus, the lava cracks and the collapsed bridge. 97% of the frame's drawing commands are drawn.
 - **Honest limits:** this image is the game's scene before lighting. The game draws its world into a hidden buffer first, then lights it and puts it on screen. Our lighting step isn't working yet, so on the real screen you'd only see the tutorial text for now. That's the next thing we're fixing.
-
-## 2026-10-07 9:02 PM CDT — First 3D scene from our own native build: Empire City
-
-- **Our natively running version of the game drew Empire City in 3D**, and our own renderer put it on screen: the Archer Square plaza behind the title screen, with its buildings, trees and signs.
-- **Honest limits:** about one in nine of that frame's drawing commands are drawn so far. Lighting, shadows and the sky aren't done yet, which is why the sky is black. Those are the next renderer pieces.
-- The game itself runs at full speed up to this point, and our tools can now capture and draw these heavy 3D frames.
 
 ## Explore
 
