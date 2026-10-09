@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-09 2:49 PM CDT
+Last updated: 2026-10-09 6:37 PM CDT
+
+## 2026-10-09 6:37 PM CDT — Another function ready for review, and a clearer map of what blocks the rest
+
+- One more piece of the game's code now passes our full proving check and has been independently re-checked. It goes to our banking reviewer next, who runs the check again before it counts.
+- We tried 79 more small pieces of code that already had approved descriptions of their inputs. Most of them stop at the same known gap: the checker does not yet set up the memory those functions read through pointers. Knowing that tells us where the next big gain is.
+- Our checker can now handle two special vector math instructions using numbers measured on a real PS3, instead of refusing them. Two independent reviewers found and fixed a hidden mistake in the first version before it was saved.
+- The count of proven functions has not changed yet. Nothing is counted until the banking reviewer confirms it.
 
 ## 2026-10-09 2:49 PM CDT — Our improved test emulator plays inFAMOUS into the first tutorial
 
@@ -47,13 +54,6 @@ Last updated: 2026-10-09 2:49 PM CDT
 - 21 of the 50 functions we added last night were actually used during that run. The other 29 were never called, so they have no real-game evidence yet and stay in the safe check-only mode until they do.
 - This batch is made of very simple functions, so it mostly proves the plumbing that swaps our code in and out works correctly. Bigger functions come next, through the same check.
 - An independent reviewer re-ran the build's own tests and checked every function's inputs and outputs before this was accepted.
-
-## 2026-10-09 7:07 AM CDT — Our emulator fixes hold up on tests they were never tuned on
-
-- All of Saber's second batch is now analysed. Simple rules explain every one of the nearly 2,900 measurements, and the tests he ran more than once gave identical answers every time.
-- The real check: our private test emulator was fixed using only Saber's first batch. On this new batch it gets about 92% of answers exactly right, against about 49% for the standard emulator. So the fixes describe how the hardware really works, not just the first set of answers.
-- The remaining misses point at four specific graphics behaviours: small compressed cube-map levels, shadow-map filtering, a start-up register value, and filtered texture precision. They are next on the list.
-- On the decompilation itself: 50 more of our proven functions are now wired into the native test build in a safe side-by-side check mode. Three more functions passed thousands of automatic tests and are being independently reviewed.
 
 ## Explore
 
