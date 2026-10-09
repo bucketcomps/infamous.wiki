@@ -2,6 +2,12 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-09 10:03 AM CDT — Our test emulator now gets every answer right on the tests it had been missing
+
+- After the latest round of fixes, our private test emulator matches a real PS3 on every single answer in the tests where it was still making mistakes this morning. Saber's first test batch is still fully correct too, so nothing that worked before broke.
+- Two of Saber's newer tests still disagree with the real hardware. We checked the previous version of the emulator, and it gets those two wrong in exactly the same way, so they are old gaps rather than something the new fixes caused. They are next.
+- Every fix was checked by a second, independent AI reviewer and re-run on our own graphics card before it counted.
+
 ## 2026-10-09 9:08 AM CDT — Our decompiled code ran side by side with the game for two hours without a single wrong answer
 
 - The native test build ran the game with 23 of our proven functions checked side by side against the original code. Over about two hours that came to more than 21 million comparisons, and not one gave a different answer.
