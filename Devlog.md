@@ -2,6 +2,14 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-09 1:08 AM CDT — Our test emulator now matches a real PS3 on every answer in Saber's first test batch
+
+- Saber's first batch of real-PS3 graphics tests had 356 answers to check. Our private test emulator now gets all 356 exactly right. At the start of the night the standard emulator got 213.
+- The last fix came from tracing every draw step by step. The graphics math was right all along, but some results were never copied back to where the game reads them.
+- An independent review accepted the fix, and it passed our tests on two different kinds of graphics hardware.
+- More tests from Saber are lined up next. A perfect score on one batch does not mean everything is perfect.
+- We also pulled thousands more function names from other PS3 games and debug builds into our private PS3 code library, including a full linker map from one prototype.
+
 ## 2026-10-08 11:59 PM CDT — Another round of emulator fixes, and saving every function name we find
 
 - A third round of fixes to our private test emulator found a cache that sometimes handed back old graphics memory. Fixing it made one more of Saber's real-PS3 tests match the console completely, without breaking anything that already matched.

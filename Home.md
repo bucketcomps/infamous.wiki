@@ -20,7 +20,15 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-08 11:59 PM CDT
+Last updated: 2026-10-09 1:08 AM CDT
+
+## 2026-10-09 1:08 AM CDT — Our test emulator now matches a real PS3 on every answer in Saber's first test batch
+
+- Saber's first batch of real-PS3 graphics tests had 356 answers to check. Our private test emulator now gets all 356 exactly right. At the start of the night the standard emulator got 213.
+- The last fix came from tracing every draw step by step. The graphics math was right all along, but some results were never copied back to where the game reads them.
+- An independent review accepted the fix, and it passed our tests on two different kinds of graphics hardware.
+- More tests from Saber are lined up next. A perfect score on one batch does not mean everything is perfect.
+- We also pulled thousands more function names from other PS3 games and debug builds into our private PS3 code library, including a full linker map from one prototype.
 
 ## 2026-10-08 11:59 PM CDT — Another round of emulator fixes, and saving every function name we find
 
@@ -47,12 +55,6 @@ Last updated: 2026-10-08 11:59 PM CDT
 - **Saber ran seven graphics tests on a real PS3**, and every one came back complete. On every test the real console did something the emulator doesn't, in small but important ways: how it rounds colours, how its shader registers work, how it blends, and what a draw sees when it reads its own image.
 - **This is why we test on real hardware.** Those answers replace guesses in our renderer and our builds, so they draw the game the way a PS3 does, not the way an emulator does. An independent review re-checked every result before we act on it.
 - **More tests are ready:** three more are built and passed our checks, and a batch of seventeen small follow-up tests is being checked now. Thanks, Saber!
-- **The verified count stays at 4,074 of 21,054 functions.**
-
-## 2026-10-08 6:30 PM CDT — Our renderer's core is now part of the main project
-
-- **The renderer core landed:** the native renderer work behind the lit crater frames (texture formats, lighting rules, the GPU drawing path and its safety checks) is merged into the main project. An independent review checked that every safety check it changed still has an equivalent or stronger one.
-- **Three more real-PS3 test programs built** for Saber, covering shadow sampling, a special texture format and how frames queue up for the screen. They go out once they pass our emulator test-run and a safety review.
 - **The verified count stays at 4,074 of 21,054 functions.**
 
 ## Explore
