@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-08 6:30 PM CDT
+Last updated: 2026-10-08 8:08 PM CDT
+
+## 2026-10-08 8:08 PM CDT — Saber's real-PS3 graphics tests are in, and they're already paying off
+
+- **Saber ran seven graphics tests on a real PS3**, and every one came back complete. On every test the real console did something the emulator doesn't, in small but important ways: how it rounds colours, how its shader registers work, how it blends, and what a draw sees when it reads its own image.
+- **This is why we test on real hardware.** Those answers replace guesses in our renderer and our builds, so they draw the game the way a PS3 does, not the way an emulator does. An independent review re-checked every result before we act on it.
+- **More tests are ready:** three more are built and passed our checks, and a batch of seventeen small follow-up tests is being checked now. Thanks, Saber!
+- **The verified count stays at 4,074 of 21,054 functions.**
 
 ## 2026-10-08 6:30 PM CDT — Our renderer's core is now part of the main project
 
@@ -50,12 +57,6 @@ Last updated: 2026-10-08 6:30 PM CDT
 - **Two more texture types are supported** (one used for shadows), so 14 of the 18 draws we used to skip now render. The other 4 are missing data we never captured, and we leave them out rather than guess.
 - **Renders are now repeatable:** drawing the same frame six times gives identical pictures every time within each test group.
 - **Speed work:** the faster version of the game's helper-chip code gave identical results to the original on all 870 complete checks in 25 minutes of real play. Next we switch it on only where it was checked, and measure the frame rate.
-
-## 2026-10-08 4:50 AM CDT — First video from our native build: inFAMOUS's opening
-
-- **A short video of the game's opening, made entirely by our own tools:** our native build of the game ran the opening, and our renderer drew every frame, lit, with our 4x texture pack. It cuts from the helicopter over burning Empire City to Cole in the blast crater.
-- **Honest limits:** it's about 2.6 seconds of game time (shown slowed down), drawn offline at several minutes per frame, not live. The images are marked unverified because the final colour step uses one labelled best guess. One frame is held where our capture skipped it.
-- **Next:** making the game run at full speed so recordings can be real time.
 
 ## Explore
 
