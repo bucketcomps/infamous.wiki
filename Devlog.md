@@ -2,6 +2,12 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-09 11:37 AM CDT — Our test emulator now matches a real PS3 on every test Saber has run
+
+- One more round of fixes closed the last two disagreements. Every answer in all three of Saber's real-PS3 test batches now matches the hardware exactly, more than 3,000 measurements in all.
+- Nothing that matched before broke along the way. The new fixes were checked by an independent reviewer, who worked the rule out again straight from Saber's raw numbers, and they passed our own graphics card tests.
+- What's next: measure whether the extra accuracy costs speed in real games, and send Saber a fresh set of small tests for the cases nobody has measured yet.
+
 ## 2026-10-09 10:03 AM CDT — Our test emulator now gets every answer right on the tests it had been missing
 
 - After the latest round of fixes, our private test emulator matches a real PS3 on every single answer in the tests where it was still making mistakes this morning. Saber's first test batch is still fully correct too, so nothing that worked before broke.

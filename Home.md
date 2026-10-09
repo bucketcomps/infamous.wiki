@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-09 10:03 AM CDT
+Last updated: 2026-10-09 11:37 AM CDT
+
+## 2026-10-09 11:37 AM CDT — Our test emulator now matches a real PS3 on every test Saber has run
+
+- One more round of fixes closed the last two disagreements. Every answer in all three of Saber's real-PS3 test batches now matches the hardware exactly, more than 3,000 measurements in all.
+- Nothing that matched before broke along the way. The new fixes were checked by an independent reviewer, who worked the rule out again straight from Saber's raw numbers, and they passed our own graphics card tests.
+- What's next: measure whether the extra accuracy costs speed in real games, and send Saber a fresh set of small tests for the cases nobody has measured yet.
 
 ## 2026-10-09 10:03 AM CDT — Our test emulator now gets every answer right on the tests it had been missing
 
@@ -48,14 +54,6 @@ Last updated: 2026-10-09 10:03 AM CDT
 - One test crashed his console and is withdrawn. It asked the graphics chip for a texture setting the chip doesn't allow. The emulator we test with quietly accepts that setting, so the problem only showed up on real hardware. We've found the cause, and future tests will check for illegal settings before they reach the chip.
 - Thank you to Saber for running these and for reporting the crash right away.
 - Next: scoring our private test emulator against these new results. These are measurements it was never tuned on.
-
-## 2026-10-09 4:35 AM CDT — Other PS3 games are starting to name parts of inFAMOUS
-
-- We dug through debug and prototype builds of several other PS3 games and demos. Some still carried their full lists of function names, and a few even carried their developers' own maps of the program.
-- All of those names now sit in our private PS3 code library: several hundred thousand functions from many games, each labelled with where it came from and what kind of code it is.
-- Because many PS3 games share the same Sony and middleware code, we can recognise identical pieces of inFAMOUS this way. The first 25 inFAMOUS functions found like this passed an independent check. They include standard C library routines, Sony controller and file code, an MP3 decoder and video-playback code. They are being added to the project's name list now.
-- Along the way we fixed our own unpacking tool, which had been silently dropping exactly the name data we were looking for. An independent review caught it.
-- Every set of labels went through several rounds of independent review before it was accepted.
 
 ## Explore
 
