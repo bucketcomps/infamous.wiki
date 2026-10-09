@@ -20,7 +20,15 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-09 1:08 AM CDT
+Last updated: 2026-10-09 4:35 AM CDT
+
+## 2026-10-09 4:35 AM CDT — Other PS3 games are starting to name parts of inFAMOUS
+
+- We dug through debug and prototype builds of several other PS3 games and demos. Some still carried their full lists of function names, and a few even carried their developers' own maps of the program.
+- All of those names now sit in our private PS3 code library: several hundred thousand functions from many games, each labelled with where it came from and what kind of code it is.
+- Because many PS3 games share the same Sony and middleware code, we can recognise identical pieces of inFAMOUS this way. The first 25 inFAMOUS functions found like this passed an independent check. They include standard C library routines, Sony controller and file code, an MP3 decoder and video-playback code. They are being added to the project's name list now.
+- Along the way we fixed our own unpacking tool, which had been silently dropping exactly the name data we were looking for. An independent review caught it.
+- Every set of labels went through several rounds of independent review before it was accepted.
 
 ## 2026-10-09 1:08 AM CDT — Our test emulator now matches a real PS3 on every answer in Saber's first test batch
 
@@ -48,13 +56,6 @@ Last updated: 2026-10-09 1:08 AM CDT
 - **Our testing build ran the game with two of our decompiled functions doing the real work**, in place of the machine-translated versions, and it played through to the menu normally. This is the start of the plan: as the decomp proves more of the game, our own code replaces more of the translated code, one batch at a time, until the game runs entirely from our source.
 - **Every swap is checked first.** Before a function is switched on, it runs side by side with the original over thousands of real calls and has to agree on everything the rest of the game can see. An independent review then signs it off.
 - **It's already catching problems in the translated code**: one of our functions follows the PS3's maths rules more faithfully than the machine-translated version did.
-- **The verified count stays at 4,074 of 21,054 functions.**
-
-## 2026-10-08 8:08 PM CDT — Saber's real-PS3 graphics tests are in, and they're already paying off
-
-- **Saber ran seven graphics tests on a real PS3**, and every one came back complete. On every test the real console did something the emulator doesn't, in small but important ways: how it rounds colours, how its shader registers work, how it blends, and what a draw sees when it reads its own image.
-- **This is why we test on real hardware.** Those answers replace guesses in our renderer and our builds, so they draw the game the way a PS3 does, not the way an emulator does. An independent review re-checked every result before we act on it.
-- **More tests are ready:** three more are built and passed our checks, and a batch of seventeen small follow-up tests is being checked now. Thanks, Saber!
 - **The verified count stays at 4,074 of 21,054 functions.**
 
 ## Explore
