@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-09 4:35 AM CDT
+Last updated: 2026-10-09 6:12 AM CDT
+
+## 2026-10-09 6:12 AM CDT — Saber's second batch of real-PS3 tests is in
+
+- Saber ran our second batch of small graphics tests on his real PS3: 15 result files, nearly 15,000 measurements, all intact. Two tests were run twice and gave identical answers both times, so the console's behaviour is consistent.
+- One test crashed his console and is withdrawn. It asked the graphics chip for a texture setting the chip doesn't allow. The emulator we test with quietly accepts that setting, so the problem only showed up on real hardware. We've found the cause, and future tests will check for illegal settings before they reach the chip.
+- Thank you to Saber for running these and for reporting the crash right away.
+- Next: scoring our private test emulator against these new results. These are measurements it was never tuned on.
 
 ## 2026-10-09 4:35 AM CDT — Other PS3 games are starting to name parts of inFAMOUS
 
@@ -50,13 +57,6 @@ Last updated: 2026-10-09 4:35 AM CDT
 - The tests also showed where a fix was written but never actually used. That gap is next on the list, along with one small rounding rule for colours.
 - An older batch of processor accuracy fixes had been sitting on a side branch. It is now in the build too, so nothing we've already learned gets lost.
 - One more large game function (a standard checksum routine) has been rewritten in C and independently checked. It now goes to the banking review.
-
-## 2026-10-08 10:04 PM CDT — The first pieces of our own decompiled code now run inside the game
-
-- **Our testing build ran the game with two of our decompiled functions doing the real work**, in place of the machine-translated versions, and it played through to the menu normally. This is the start of the plan: as the decomp proves more of the game, our own code replaces more of the translated code, one batch at a time, until the game runs entirely from our source.
-- **Every swap is checked first.** Before a function is switched on, it runs side by side with the original over thousands of real calls and has to agree on everything the rest of the game can see. An independent review then signs it off.
-- **It's already catching problems in the translated code**: one of our functions follows the PS3's maths rules more faithfully than the machine-translated version did.
-- **The verified count stays at 4,074 of 21,054 functions.**
 
 ## Explore
 

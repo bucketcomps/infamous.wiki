@@ -2,6 +2,13 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-09 6:12 AM CDT — Saber's second batch of real-PS3 tests is in
+
+- Saber ran our second batch of small graphics tests on his real PS3: 15 result files, nearly 15,000 measurements, all intact. Two tests were run twice and gave identical answers both times, so the console's behaviour is consistent.
+- One test crashed his console and is withdrawn. It asked the graphics chip for a texture setting the chip doesn't allow. The emulator we test with quietly accepts that setting, so the problem only showed up on real hardware. We've found the cause, and future tests will check for illegal settings before they reach the chip.
+- Thank you to Saber for running these and for reporting the crash right away.
+- Next: scoring our private test emulator against these new results. These are measurements it was never tuned on.
+
 ## 2026-10-09 4:35 AM CDT — Other PS3 games are starting to name parts of inFAMOUS
 
 - We dug through debug and prototype builds of several other PS3 games and demos. Some still carried their full lists of function names, and a few even carried their developers' own maps of the program.
