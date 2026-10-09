@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-09 6:12 AM CDT
+Last updated: 2026-10-09 7:07 AM CDT
+
+## 2026-10-09 7:07 AM CDT — Our emulator fixes hold up on tests they were never tuned on
+
+- All of Saber's second batch is now analysed. Simple rules explain every one of the nearly 2,900 measurements, and the tests he ran more than once gave identical answers every time.
+- The real check: our private test emulator was fixed using only Saber's first batch. On this new batch it gets about 92% of answers exactly right, against about 49% for the standard emulator. So the fixes describe how the hardware really works, not just the first set of answers.
+- The remaining misses point at four specific graphics behaviours: small compressed cube-map levels, shadow-map filtering, a start-up register value, and filtered texture precision. They are next on the list.
+- On the decompilation itself: 50 more of our proven functions are now wired into the native test build in a safe side-by-side check mode. Three more functions passed thousands of automatic tests and are being independently reviewed.
 
 ## 2026-10-09 6:12 AM CDT — Saber's second batch of real-PS3 tests is in
 
@@ -50,13 +57,6 @@ Last updated: 2026-10-09 6:12 AM CDT
 - A third round of fixes to our private test emulator found a cache that sometimes handed back old graphics memory. Fixing it made one more of Saber's real-PS3 tests match the console completely, without breaking anything that already matched.
 - Two tests still show the old value. The next round adds a step-by-step trace to find out exactly why.
 - We looked inside two more PS3 games for function names. Neither had a normal symbol table, but one kept thousands of names in its engine's own lookup list. Every name we find, from any game, now goes into our private PS3 code library, even when it doesn't apply to inFAMOUS.
-
-## 2026-10-08 11:09 PM CDT — Our test emulator now behaves much more like a real PS3
-
-- We re-ran Saber's real-PS3 graphics tests on our private, fixed emulator build. It now gets far more answers exactly right than the stock emulator, and four of the seven tests match the real console completely.
-- The tests also showed where a fix was written but never actually used. That gap is next on the list, along with one small rounding rule for colours.
-- An older batch of processor accuracy fixes had been sitting on a side branch. It is now in the build too, so nothing we've already learned gets lost.
-- One more large game function (a standard checksum routine) has been rewritten in C and independently checked. It now goes to the banking review.
 
 ## Explore
 
