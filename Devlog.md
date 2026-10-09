@@ -2,6 +2,13 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-09 9:08 AM CDT — Our decompiled code ran side by side with the game for two hours without a single wrong answer
+
+- The native test build ran the game with 23 of our proven functions checked side by side against the original code. Over about two hours that came to more than 21 million comparisons, and not one gave a different answer.
+- 21 of the 50 functions we added last night were actually used during that run. The other 29 were never called, so they have no real-game evidence yet and stay in the safe check-only mode until they do.
+- This batch is made of very simple functions, so it mostly proves the plumbing that swaps our code in and out works correctly. Bigger functions come next, through the same check.
+- An independent reviewer re-ran the build's own tests and checked every function's inputs and outputs before this was accepted.
+
 ## 2026-10-09 7:07 AM CDT — Our emulator fixes hold up on tests they were never tuned on
 
 - All of Saber's second batch is now analysed. Simple rules explain every one of the nearly 2,900 measurements, and the tests he ran more than once gave identical answers every time.

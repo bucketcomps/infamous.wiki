@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-09 7:07 AM CDT
+Last updated: 2026-10-09 9:08 AM CDT
+
+## 2026-10-09 9:08 AM CDT — Our decompiled code ran side by side with the game for two hours without a single wrong answer
+
+- The native test build ran the game with 23 of our proven functions checked side by side against the original code. Over about two hours that came to more than 21 million comparisons, and not one gave a different answer.
+- 21 of the 50 functions we added last night were actually used during that run. The other 29 were never called, so they have no real-game evidence yet and stay in the safe check-only mode until they do.
+- This batch is made of very simple functions, so it mostly proves the plumbing that swaps our code in and out works correctly. Bigger functions come next, through the same check.
+- An independent reviewer re-ran the build's own tests and checked every function's inputs and outputs before this was accepted.
 
 ## 2026-10-09 7:07 AM CDT — Our emulator fixes hold up on tests they were never tuned on
 
@@ -51,12 +58,6 @@ Last updated: 2026-10-09 7:07 AM CDT
 - An independent review accepted the fix, and it passed our tests on two different kinds of graphics hardware.
 - More tests from Saber are lined up next. A perfect score on one batch does not mean everything is perfect.
 - We also pulled thousands more function names from other PS3 games and debug builds into our private PS3 code library, including a full linker map from one prototype.
-
-## 2026-10-08 11:59 PM CDT — Another round of emulator fixes, and saving every function name we find
-
-- A third round of fixes to our private test emulator found a cache that sometimes handed back old graphics memory. Fixing it made one more of Saber's real-PS3 tests match the console completely, without breaking anything that already matched.
-- Two tests still show the old value. The next round adds a step-by-step trace to find out exactly why.
-- We looked inside two more PS3 games for function names. Neither had a normal symbol table, but one kept thousands of names in its engine's own lookup list. Every name we find, from any game, now goes into our private PS3 code library, even when it doesn't apply to inFAMOUS.
 
 ## Explore
 
