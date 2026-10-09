@@ -2,6 +2,13 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-08 11:09 PM CDT — Our test emulator now behaves much more like a real PS3
+
+- We re-ran Saber's real-PS3 graphics tests on our private, fixed emulator build. It now gets far more answers exactly right than the stock emulator, and four of the seven tests match the real console completely.
+- The tests also showed where a fix was written but never actually used. That gap is next on the list, along with one small rounding rule for colours.
+- An older batch of processor accuracy fixes had been sitting on a side branch. It is now in the build too, so nothing we've already learned gets lost.
+- One more large game function (a standard checksum routine) has been rewritten in C and independently checked. It now goes to the banking review.
+
 ## 2026-10-08 10:04 PM CDT — The first pieces of our own decompiled code now run inside the game
 
 - **Our testing build ran the game with two of our decompiled functions doing the real work**, in place of the machine-translated versions, and it played through to the menu normally. This is the start of the plan: as the decomp proves more of the game, our own code replaces more of the translated code, one batch at a time, until the game runs entirely from our source.

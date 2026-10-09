@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-08 10:04 PM CDT
+Last updated: 2026-10-08 11:09 PM CDT
+
+## 2026-10-08 11:09 PM CDT — Our test emulator now behaves much more like a real PS3
+
+- We re-ran Saber's real-PS3 graphics tests on our private, fixed emulator build. It now gets far more answers exactly right than the stock emulator, and four of the seven tests match the real console completely.
+- The tests also showed where a fix was written but never actually used. That gap is next on the list, along with one small rounding rule for colours.
+- An older batch of processor accuracy fixes had been sitting on a side branch. It is now in the build too, so nothing we've already learned gets lost.
+- One more large game function (a standard checksum routine) has been rewritten in C and independently checked. It now goes to the banking review.
 
 ## 2026-10-08 10:04 PM CDT — The first pieces of our own decompiled code now run inside the game
 
@@ -50,12 +57,6 @@ Last updated: 2026-10-08 10:04 PM CDT
 - **4x textures were softer at normal resolution** than the game's own textures, because their smaller versions were remade badly. Until the proper fix lands, normal-resolution images use the original textures; the 4x pack still shines at 4K.
 - **Real-PS3 timing from Saber, our tester:** measurements from a real console showed exactly how the display refreshes and when frames flip. They exposed a timing bug in our port, which is being fixed now. Thanks, Saber.
 - **Three more decomp source contributions merged.** The verified count stays at 4,074 of 21,054 functions.
-
-## 2026-10-08 11:20 AM CDT — The crater, fully lit, and the brown-panel bug is gone
-
-- **Full crater scene:** the near ground, the middle distance and the far ruined buildings are all lit now, close to how the real game looks.
-- **The brown panel was not the scene:** it came from a renderer bug that made repeat renders of the same frame come out slightly different. The fix we made this morning for that bug was missing from this test copy. With it in, two renders of the frame are now byte-for-byte identical, and the panel is gone.
-- **Still a best guess:** the way we lay out the game's cube-shaped light maps is labelled as inferred until we can check it on a real PS3.
 
 ## Explore
 
