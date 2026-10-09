@@ -2,6 +2,13 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-08 10:04 PM CDT — The first pieces of our own decompiled code now run inside the game
+
+- **Our testing build ran the game with two of our decompiled functions doing the real work**, in place of the machine-translated versions, and it played through to the menu normally. This is the start of the plan: as the decomp proves more of the game, our own code replaces more of the translated code, one batch at a time, until the game runs entirely from our source.
+- **Every swap is checked first.** Before a function is switched on, it runs side by side with the original over thousands of real calls and has to agree on everything the rest of the game can see. An independent review then signs it off.
+- **It's already catching problems in the translated code**: one of our functions follows the PS3's maths rules more faithfully than the machine-translated version did.
+- **The verified count stays at 4,074 of 21,054 functions.**
+
 ## 2026-10-08 8:08 PM CDT — Saber's real-PS3 graphics tests are in, and they're already paying off
 
 - **Saber ran seven graphics tests on a real PS3**, and every one came back complete. On every test the real console did something the emulator doesn't, in small but important ways: how it rounds colours, how its shader registers work, how it blends, and what a draw sees when it reads its own image.

@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-08 8:08 PM CDT
+Last updated: 2026-10-08 10:04 PM CDT
+
+## 2026-10-08 10:04 PM CDT — The first pieces of our own decompiled code now run inside the game
+
+- **Our testing build ran the game with two of our decompiled functions doing the real work**, in place of the machine-translated versions, and it played through to the menu normally. This is the start of the plan: as the decomp proves more of the game, our own code replaces more of the translated code, one batch at a time, until the game runs entirely from our source.
+- **Every swap is checked first.** Before a function is switched on, it runs side by side with the original over thousands of real calls and has to agree on everything the rest of the game can see. An independent review then signs it off.
+- **It's already catching problems in the translated code**: one of our functions follows the PS3's maths rules more faithfully than the machine-translated version did.
+- **The verified count stays at 4,074 of 21,054 functions.**
 
 ## 2026-10-08 8:08 PM CDT — Saber's real-PS3 graphics tests are in, and they're already paying off
 
@@ -49,14 +56,6 @@ Last updated: 2026-10-08 8:08 PM CDT
 - **Full crater scene:** the near ground, the middle distance and the far ruined buildings are all lit now, close to how the real game looks.
 - **The brown panel was not the scene:** it came from a renderer bug that made repeat renders of the same frame come out slightly different. The fix we made this morning for that bug was missing from this test copy. With it in, two renders of the frame are now byte-for-byte identical, and the panel is gone.
 - **Still a best guess:** the way we lay out the game's cube-shaped light maps is labelled as inferred until we can check it on a real PS3.
-
-## 2026-10-08 9:01 AM CDT — The crater gets its ground and light back; renders are now repeatable
-
-- **The crater scene looks much more like the real game:** the ground, the ambient light and the far rubble now draw in our renderer. Before, the scene was dark with a black slab under Cole. The fix is a labelled best guess about how the game's cube-shaped light maps are laid out, not yet proven on hardware.
-- **One new bug we can see:** the same change paints a solid brown panel over the top-right quarter of the screen. The real game has no such panel. We're tracking it down draw by draw.
-- **Two more texture types are supported** (one used for shadows), so 14 of the 18 draws we used to skip now render. The other 4 are missing data we never captured, and we leave them out rather than guess.
-- **Renders are now repeatable:** drawing the same frame six times gives identical pictures every time within each test group.
-- **Speed work:** the faster version of the game's helper-chip code gave identical results to the original on all 870 complete checks in 25 minutes of real play. Next we switch it on only where it was checked, and measure the frame rate.
 
 ## Explore
 
