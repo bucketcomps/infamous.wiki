@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-09 11:37 AM CDT
+Last updated: 2026-10-09 2:49 PM CDT
+
+## 2026-10-09 2:49 PM CDT — Our improved test emulator plays inFAMOUS into the first tutorial
+
+- With all of Saber's hardware fixes in, our private test emulator now runs inFAMOUS from power-on, through the title screen and the opening, into the first tutorial. A scripted virtual controller does the button presses.
+- The tutorial reacts to the controller the way it should: the "look up" prompt moves on to "look left" after the stick input. The scenes match our earlier reference recording.
+- Along the way we found why scripted button presses were being ignored on system pop-ups, and fixed it in our private emulator.
+- This is our test emulator, which we use as a map and a checking tool. The goal is still the game running from our own decompiled code.
 
 ## 2026-10-09 11:37 AM CDT — Our test emulator now matches a real PS3 on every test Saber has run
 
@@ -47,13 +54,6 @@ Last updated: 2026-10-09 11:37 AM CDT
 - The real check: our private test emulator was fixed using only Saber's first batch. On this new batch it gets about 92% of answers exactly right, against about 49% for the standard emulator. So the fixes describe how the hardware really works, not just the first set of answers.
 - The remaining misses point at four specific graphics behaviours: small compressed cube-map levels, shadow-map filtering, a start-up register value, and filtered texture precision. They are next on the list.
 - On the decompilation itself: 50 more of our proven functions are now wired into the native test build in a safe side-by-side check mode. Three more functions passed thousands of automatic tests and are being independently reviewed.
-
-## 2026-10-09 6:12 AM CDT — Saber's second batch of real-PS3 tests is in
-
-- Saber ran our second batch of small graphics tests on his real PS3: 15 result files, nearly 15,000 measurements, all intact. Two tests were run twice and gave identical answers both times, so the console's behaviour is consistent.
-- One test crashed his console and is withdrawn. It asked the graphics chip for a texture setting the chip doesn't allow. The emulator we test with quietly accepts that setting, so the problem only showed up on real hardware. We've found the cause, and future tests will check for illegal settings before they reach the chip.
-- Thank you to Saber for running these and for reporting the crash right away.
-- Next: scoring our private test emulator against these new results. These are measurements it was never tuned on.
 
 ## Explore
 

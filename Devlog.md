@@ -2,6 +2,13 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-09 2:49 PM CDT — Our improved test emulator plays inFAMOUS into the first tutorial
+
+- With all of Saber's hardware fixes in, our private test emulator now runs inFAMOUS from power-on, through the title screen and the opening, into the first tutorial. A scripted virtual controller does the button presses.
+- The tutorial reacts to the controller the way it should: the "look up" prompt moves on to "look left" after the stick input. The scenes match our earlier reference recording.
+- Along the way we found why scripted button presses were being ignored on system pop-ups, and fixed it in our private emulator.
+- This is our test emulator, which we use as a map and a checking tool. The goal is still the game running from our own decompiled code.
+
 ## 2026-10-09 11:37 AM CDT — Our test emulator now matches a real PS3 on every test Saber has run
 
 - One more round of fixes closed the last two disagreements. Every answer in all three of Saber's real-PS3 test batches now matches the hardware exactly, more than 3,000 measurements in all.
