@@ -2,6 +2,12 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-08 11:59 PM CDT — Another round of emulator fixes, and saving every function name we find
+
+- A third round of fixes to our private test emulator found a cache that sometimes handed back old graphics memory. Fixing it made one more of Saber's real-PS3 tests match the console completely, without breaking anything that already matched.
+- Two tests still show the old value. The next round adds a step-by-step trace to find out exactly why.
+- We looked inside two more PS3 games for function names. Neither had a normal symbol table, but one kept thousands of names in its engine's own lookup list. Every name we find, from any game, now goes into our private PS3 code library, even when it doesn't apply to inFAMOUS.
+
 ## 2026-10-08 11:09 PM CDT — Our test emulator now behaves much more like a real PS3
 
 - We re-ran Saber's real-PS3 graphics tests on our private, fixed emulator build. It now gets far more answers exactly right than the stock emulator, and four of the seven tests match the real console completely.
