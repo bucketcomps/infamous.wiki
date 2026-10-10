@@ -18,7 +18,6 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 
 - PS3 tests now run back to back without anyone needing to sit at the console, and the results feed straight into the project.
 - A couple of tests behaved differently on a real PS3 than in an emulator. Finding exactly that is what the tests are for, and we are following both up.
-- Behind the scenes we cleared space on our test server so the automated checks can run again.
 
 ## 2026-10-09 10:00 PM CDT — Comparison confirmed against the official emulator release
 
