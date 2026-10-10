@@ -2,6 +2,12 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-10 1:28 PM CDT — After pressing Start, our build isn't stuck, it's slow
+
+- The slowdown is the console's helper processors (SPUs) running one heavy job very slowly in our build. Finding and speeding up that job is now the main task.
+- Today's real-PS3 test data (about 114,000 unique CPU checks) now matches our code with zero wrong answers. Cases the hardware hasn't shown us are refused, not guessed.
+- Unconfirmed: the memory comparison is a coarse measure. A second, independent check is in progress.
+
 ## 2026-10-10 12:25 PM CDT — Our CPU emulation now matches the real PS3, measured
 
 - Our four ways of running the game's code now give the same answers as a real PS3 on every case we measured on the owner's console today. That covers rounding modes, NaN handling, vector "flush denormals to zero" behavior, and stores of tiny numbers.

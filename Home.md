@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-10 12:25 PM CDT
+Last updated: 2026-10-10 1:28 PM CDT
+
+## 2026-10-10 1:28 PM CDT — After pressing Start, our build isn't stuck, it's slow
+
+- The slowdown is the console's helper processors (SPUs) running one heavy job very slowly in our build. Finding and speeding up that job is now the main task.
+- Today's real-PS3 test data (about 114,000 unique CPU checks) now matches our code with zero wrong answers. Cases the hardware hasn't shown us are refused, not guessed.
+- Unconfirmed: the memory comparison is a coarse measure. A second, independent check is in progress.
 
 ## 2026-10-10 12:25 PM CDT — Our CPU emulation now matches the real PS3, measured
 
@@ -49,12 +55,6 @@ Last updated: 2026-10-10 12:25 PM CDT
 - A batch of brand-new graphics tests ran on real hardware for the first time, including one nobody had measured anywhere.
 - The real console's frame timing was measured directly, and it differs from what emulators do. Our build will follow the hardware.
 - Tests now run back to back on the console without anyone pressing buttons.
-
-## 2026-10-10 2:48 AM CDT — More of the game now compiles just like the original
-
-- A batch of small functions was rewritten so they compile the same way the original game did, and a second agent re-checked each one before it counted.
-- PS3 tests showed how the real console's clock behaves, and it differs from what emulators assume. Our native build will follow the real console.
-- Our PS3 test tool got a fresh new look.
 
 ## Explore
 
