@@ -20,7 +20,15 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-10 9:07 AM CDT
+Last updated: 2026-10-10 12:25 PM CDT
+
+## 2026-10-10 12:25 PM CDT — Our CPU emulation now matches the real PS3, measured
+
+- Our four ways of running the game's code now give the same answers as a real PS3 on every case we measured on the owner's console today. That covers rounding modes, NaN handling, vector "flush denormals to zero" behavior, and stores of tiny numbers.
+- Anything the real hardware hasn't shown us is still refused rather than guessed.
+- The console produced about 440,000 more answers today. They're being checked against our code now.
+- A second change is waiting to merge: our renderer can now draw 3,285 of the game's 3,521 shader programs, up from 2,056, using answers measured on the real PS3.
+- The test console is offline until tonight (it got stuck during a remote launch attempt; it needs a power cycle in person).
 
 ## 2026-10-10 9:07 AM CDT — More of the game proven, and the test tool updates itself
 
@@ -47,12 +55,6 @@ Last updated: 2026-10-10 9:07 AM CDT
 - A batch of small functions was rewritten so they compile the same way the original game did, and a second agent re-checked each one before it counted.
 - PS3 tests showed how the real console's clock behaves, and it differs from what emulators assume. Our native build will follow the real console.
 - Our PS3 test tool got a fresh new look.
-
-## 2026-10-10 2:38 AM CDT — More functions proven, and our checker now agrees with real PS3 tests
-
-- Five more functions passed our full proof check and were re-checked independently before they counted.
-- PS3 tests turned up a few places where the tool we use to check our work disagreed with the real console. It now agrees with every one of them.
-- A new tool lets us ask the console questions live, which makes testing much faster.
 
 ## Explore
 

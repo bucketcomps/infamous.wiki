@@ -2,6 +2,14 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-10 12:25 PM CDT — Our CPU emulation now matches the real PS3, measured
+
+- Our four ways of running the game's code now give the same answers as a real PS3 on every case we measured on the owner's console today. That covers rounding modes, NaN handling, vector "flush denormals to zero" behavior, and stores of tiny numbers.
+- Anything the real hardware hasn't shown us is still refused rather than guessed.
+- The console produced about 440,000 more answers today. They're being checked against our code now.
+- A second change is waiting to merge: our renderer can now draw 3,285 of the game's 3,521 shader programs, up from 2,056, using answers measured on the real PS3.
+- The test console is offline until tonight (it got stuck during a remote launch attempt; it needs a power cycle in person).
+
 ## 2026-10-10 9:07 AM CDT — More of the game proven, and the test tool updates itself
 
 - Another batch of the game's code was confirmed to compile exactly like the original, checked independently before it counted.
