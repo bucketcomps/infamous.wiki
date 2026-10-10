@@ -22,17 +22,17 @@ Screenshots document progress only.
 
 Last updated: 2026-10-10 2:48 AM CDT
 
-## 2026-10-10 2:48 AM CDT — 25 functions now match the original game byte for byte
+## 2026-10-10 2:48 AM CDT — More of the game rebuilt and checked
 
-- 25 more functions were rewritten so they compile to exactly the same bytes as the original game. Each was re-checked by a second agent from the source before it counted, bringing the byte-exact total to 161.
-- Measuring the real console's clock showed that emulators answer time requests many times faster than a real PlayStation 3 does. That matters for how the game paces itself, and our native build will follow the real numbers.
+- More small functions were rewritten and passed review.
+- New measurements from real hardware are shaping how our native build keeps time.
+- Our on-console test tool got a refresh.
 
-## 2026-10-10 2:38 AM CDT — Five more functions proven, and our checker now matches real hardware
+## 2026-10-10 2:38 AM CDT — Steady progress on proofs and tooling
 
-- Five more game functions passed our full proof check and are now recorded as verified, each one re-checked independently before it counted.
-- Our proof checker runs the game's original code to compare against. We measured it against a real PlayStation 3 and found a few instruction families where it was wrong. It now agrees with the real console on every one of more than 31,000 hardware measurements.
-- A new on-console tool now runs on a real PS3 and answers questions about the hardware in a fraction of a second. Its first answers are already being used to check our work.
-- Another helper matched 25 small functions byte-for-byte against the original game code; those go through review next.
+- More functions passed our proof checks.
+- Our checking tools were tightened against real hardware.
+- A new on-console tool is helping us test faster.
 
 ## 2026-10-10 1:53 AM CDT — Real-PS3 testing now runs overnight without anyone at the console
 
