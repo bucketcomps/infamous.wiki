@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-10 2:48 AM CDT
+Last updated: 2026-10-10 4:34 AM CDT
+
+## 2026-10-10 4:34 AM CDT — Graphics answers from a second PS3
+
+- PS3 tests on a second console tonight answered graphics questions our renderer had been refusing to guess at, and they matched the first tester's console exactly.
+- A batch of brand-new graphics tests ran on real hardware for the first time, including one nobody had measured anywhere.
+- The real console's frame timing was measured directly, and it differs from what emulators do. Our build will follow the hardware.
+- Tests now run back to back on the console without anyone pressing buttons.
 
 ## 2026-10-10 2:48 AM CDT — More of the game now compiles just like the original
 
@@ -45,13 +52,6 @@ Last updated: 2026-10-10 2:48 AM CDT
 - Earlier we had used an early build of our own as the "normal emulator" baseline. That turned out not to change the totals, but the official release is now the reference we use.
 - We also gave every emulator build its own cache while testing, after finding that builds were accidentally sharing one.
 - 25 more functions in inFAMOUS now have names, identified by matching them against other PS3 games' code. They include some of the most-used routines in the whole game. They go through review before they count.
-
-## 2026-10-09 8:35 PM CDT — New tests are on their way to Saber, and our recording tool is getting the real-PS3 treatment
-
-- A fresh, smaller set of graphics tests went out to Saber tonight for his real PS3. It includes a safe redesign of the test that crashed his console last time: every risky setting is now checked against an allowed list before anything reaches the graphics chip.
-- We are also pulling in the newest fixes from the main emulator project, checking each one against the real-PS3 measurements first. Anything that disagrees with real hardware stays out.
-- A correction in progress: the "normal emulator" comparison we quoted earlier was run on an early build of ours rather than the official release. We are re-running it against today's official build and will update the numbers.
-- Our checker can now follow two more kinds of real-PS3 vector math, and we found what blocks most of the remaining small functions from being proven: they read pointers stored inside their inputs. Work on that is under way.
 
 ## Explore
 

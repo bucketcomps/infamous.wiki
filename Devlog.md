@@ -2,6 +2,13 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-10 4:34 AM CDT — Graphics answers from a second PS3
+
+- PS3 tests on a second console tonight answered graphics questions our renderer had been refusing to guess at, and they matched the first tester's console exactly.
+- A batch of brand-new graphics tests ran on real hardware for the first time, including one nobody had measured anywhere.
+- The real console's frame timing was measured directly, and it differs from what emulators do. Our build will follow the hardware.
+- Tests now run back to back on the console without anyone pressing buttons.
+
 ## 2026-10-10 2:48 AM CDT — More of the game now compiles just like the original
 
 - A batch of small functions was rewritten so they compile the same way the original game did, and a second agent re-checked each one before it counted.
