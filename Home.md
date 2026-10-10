@@ -20,7 +20,15 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-09 10:00 PM CDT
+Last updated: 2026-10-10 1:53 AM CDT
+
+## 2026-10-10 1:53 AM CDT — Real-PS3 testing now runs overnight without anyone at the console
+
+- Our small hardware tests now run on a real PlayStation 3 by themselves: each test is installed, started, read back and checked without anyone touching the console. Seven test programs ran overnight this way, and their results are checked against their own built-in fingerprints.
+- The results already cover screen timing on real hardware, which matters for getting the game's picture flow right in our native build.
+- Two of the tests behaved differently on the real console than they do in the emulator. That is exactly the kind of difference these tests exist to find, and both are now being followed up.
+- A second helper has started writing original-style code for small functions, and its very first attempt compiled to the exact same bytes as the original game. More are in progress.
+- Behind the scenes we cleared about 80 GB on our test server, so the automated checks can run again.
 
 ## 2026-10-09 10:00 PM CDT — Comparison confirmed against the official emulator release
 
@@ -49,12 +57,6 @@ Last updated: 2026-10-09 10:00 PM CDT
 - The tutorial reacts to the controller the way it should: the "look up" prompt moves on to "look left" after the stick input. The scenes match our earlier reference recording.
 - Along the way we found why scripted button presses were being ignored on system pop-ups, and fixed it in our private emulator.
 - This is our test emulator, which we use as a map and a checking tool. The goal is still the game running from our own decompiled code.
-
-## 2026-10-09 11:37 AM CDT — Our test emulator now matches a real PS3 on every test Saber has run
-
-- One more round of fixes closed the last two disagreements. Every answer in all three of Saber's real-PS3 test batches now matches the hardware exactly, more than 3,000 measurements in all.
-- Nothing that matched before broke along the way. The new fixes were checked by an independent reviewer, who worked the rule out again straight from Saber's raw numbers, and they passed our own graphics card tests.
-- What's next: measure whether the extra accuracy costs speed in real games, and send Saber a fresh set of small tests for the cases nobody has measured yet.
 
 ## Explore
 
