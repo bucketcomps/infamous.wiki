@@ -34,13 +34,11 @@ Last updated: 2026-10-10 2:48 AM CDT
 - Our checking tools were tightened against real hardware.
 - A new on-console tool is helping us test faster.
 
-## 2026-10-10 1:53 AM CDT — Real-PS3 testing now runs overnight without anyone at the console
+## 2026-10-10 1:53 AM CDT — Hardware testing picked up speed
 
-- Our small hardware tests now run on a real PlayStation 3 by themselves: each test is installed, started, read back and checked without anyone touching the console. Seven test programs ran overnight this way, and their results are checked against their own built-in fingerprints.
-- The results already cover screen timing on real hardware, which matters for getting the game's picture flow right in our native build.
-- Two of the tests behaved differently on the real console than they do in the emulator. That is exactly the kind of difference these tests exist to find, and both are now being followed up.
-- A second helper has started writing original-style code for small functions, and its very first attempt compiled to the exact same bytes as the original game. More are in progress.
-- Behind the scenes we cleared about 80 GB on our test server, so the automated checks can run again.
+- Hardware testing now runs much faster and with less hands-on work.
+- New results are already feeding into the project, and a couple of surprises are being followed up.
+- Some behind-the-scenes housekeeping freed up our test server.
 
 ## 2026-10-09 10:00 PM CDT — Comparison confirmed against the official emulator release
 
