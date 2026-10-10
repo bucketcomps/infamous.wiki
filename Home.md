@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-10 1:28 PM CDT
+Last updated: 2026-10-10 4:07 PM CDT
+
+## 2026-10-10 4:07 PM CDT — Real-PS3 answers merged: renderer and CPU
+
+- Merged: our renderer now handles 3,285 of the game's 3,521 shader programs, up from 2,056. The new ones are answered by measurements from a real PS3.
+- Merged: about 114,000 real-PS3 CPU results now give the same answer in all four of our execution paths, with zero wrong answers. Cases the hardware hasn't shown us are refused, not guessed.
+- New: our function-proving tool can now feed functions realistic linked data (lists, tables, nodes). Five functions that used to crash under test now pass with the correct code and fail with wrong or empty code. Not yet counted; that comes after review.
+- In progress: the slow stretch after pressing Start. The helper processors were running one heavy job type the slowest possible way. We've identified it and are switching it to a faster path, and checking that the results stay identical before claiming any speedup.
 
 ## 2026-10-10 1:28 PM CDT — After pressing Start, our build isn't stuck, it's slow
 
@@ -48,13 +55,6 @@ Last updated: 2026-10-10 1:28 PM CDT
 - The renderer can now handle the large majority of the draws in a captured inFAMOUS frame, up from a little over half earlier tonight. Every previously working draw still renders exactly the same.
 - PS3 tests answered more of the questions our renderer and code checker had been refusing to guess at, and those answers are now built in after independent re-checks.
 - Real PS3 tests also unblocked parts of the game's own code that our checker could not verify before; the first of those now pass the full check except for the final compile step.
-
-## 2026-10-10 4:34 AM CDT — Graphics answers from a second PS3
-
-- PS3 tests on a second console tonight answered graphics questions our renderer had been refusing to guess at, and they matched the first tester's console exactly.
-- A batch of brand-new graphics tests ran on real hardware for the first time, including one nobody had measured anywhere.
-- The real console's frame timing was measured directly, and it differs from what emulators do. Our build will follow the hardware.
-- Tests now run back to back on the console without anyone pressing buttons.
 
 ## Explore
 
