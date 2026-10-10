@@ -24,21 +24,15 @@ Last updated: 2026-10-10 2:48 AM CDT
 
 ## 2026-10-10 2:48 AM CDT — More of the game rebuilt and checked
 
-- More small functions were rewritten and passed review.
-- New measurements from real hardware are shaping how our native build keeps time.
-- Our on-console test tool got a refresh.
+- More of the game was rebuilt and passed review.
 
-## 2026-10-10 2:38 AM CDT — Steady progress on proofs and tooling
+## 2026-10-10 2:38 AM CDT — Steady progress
 
-- More functions passed our proof checks.
-- Our checking tools were tightened against real hardware.
-- A new on-console tool is helping us test faster.
+- More of the game passed our checks.
 
-## 2026-10-10 1:53 AM CDT — Hardware testing picked up speed
+## 2026-10-10 1:53 AM CDT — Steady progress overnight
 
-- Hardware testing now runs much faster and with less hands-on work.
-- New results are already feeding into the project, and a couple of surprises are being followed up.
-- Some behind-the-scenes housekeeping freed up our test server.
+- Work continued overnight and more of the game moved forward.
 
 ## 2026-10-09 10:00 PM CDT — Comparison confirmed against the official emulator release
 
