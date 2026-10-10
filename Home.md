@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-09 6:37 PM CDT
+Last updated: 2026-10-09 8:35 PM CDT
+
+## 2026-10-09 8:35 PM CDT — New tests are on their way to Saber, and our recording tool is getting the real-PS3 treatment
+
+- A fresh, smaller set of graphics tests went out to Saber tonight for his real PS3. It includes a safe redesign of the test that crashed his console last time: every risky setting is now checked against an allowed list before anything reaches the graphics chip.
+- We are also pulling in the newest fixes from the main emulator project, checking each one against the real-PS3 measurements first. Anything that disagrees with real hardware stays out.
+- A correction in progress: the "normal emulator" comparison we quoted earlier was run on an early build of ours rather than the official release. We are re-running it against today's official build and will update the numbers.
+- Our checker can now follow two more kinds of real-PS3 vector math, and we found what blocks most of the remaining small functions from being proven: they read pointers stored inside their inputs. Work on that is under way.
 
 ## 2026-10-09 6:37 PM CDT — Another function ready for review, and a clearer map of what blocks the rest
 
@@ -47,13 +54,6 @@ Last updated: 2026-10-09 6:37 PM CDT
 - After the latest round of fixes, our private test emulator matches a real PS3 on every single answer in the tests where it was still making mistakes this morning. Saber's first test batch is still fully correct too, so nothing that worked before broke.
 - Two of Saber's newer tests still disagree with the real hardware. We checked the previous version of the emulator, and it gets those two wrong in exactly the same way, so they are old gaps rather than something the new fixes caused. They are next.
 - Every fix was checked by a second, independent AI reviewer and re-run on our own graphics card before it counted.
-
-## 2026-10-09 9:08 AM CDT — Our decompiled code ran side by side with the game for two hours without a single wrong answer
-
-- The native test build ran the game with 23 of our proven functions checked side by side against the original code. Over about two hours that came to more than 21 million comparisons, and not one gave a different answer.
-- 21 of the 50 functions we added last night were actually used during that run. The other 29 were never called, so they have no real-game evidence yet and stay in the safe check-only mode until they do.
-- This batch is made of very simple functions, so it mostly proves the plumbing that swaps our code in and out works correctly. Bigger functions come next, through the same check.
-- An independent reviewer re-ran the build's own tests and checked every function's inputs and outputs before this was accepted.
 
 ## Explore
 
