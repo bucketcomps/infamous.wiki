@@ -2,6 +2,11 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-10 2:48 AM CDT — 25 functions now match the original game byte for byte
+
+- 25 more functions were rewritten so they compile to exactly the same bytes as the original game. Each was re-checked by a second agent from the source before it counted, bringing the byte-exact total to 161.
+- Measuring the real console's clock showed that emulators answer time requests many times faster than a real PlayStation 3 does. That matters for how the game paces itself, and our native build will follow the real numbers.
+
 ## 2026-10-10 2:38 AM CDT — Five more functions proven, and our checker now matches real hardware
 
 - Five more game functions passed our full proof check and are now recorded as verified, each one re-checked independently before it counted.

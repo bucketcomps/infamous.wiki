@@ -20,7 +20,12 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-10 2:38 AM CDT
+Last updated: 2026-10-10 2:48 AM CDT
+
+## 2026-10-10 2:48 AM CDT — 25 functions now match the original game byte for byte
+
+- 25 more functions were rewritten so they compile to exactly the same bytes as the original game. Each was re-checked by a second agent from the source before it counted, bringing the byte-exact total to 161.
+- Measuring the real console's clock showed that emulators answer time requests many times faster than a real PlayStation 3 does. That matters for how the game paces itself, and our native build will follow the real numbers.
 
 ## 2026-10-10 2:38 AM CDT — Five more functions proven, and our checker now matches real hardware
 
@@ -50,13 +55,6 @@ Last updated: 2026-10-10 2:38 AM CDT
 - We are also pulling in the newest fixes from the main emulator project, checking each one against the real-PS3 measurements first. Anything that disagrees with real hardware stays out.
 - A correction in progress: the "normal emulator" comparison we quoted earlier was run on an early build of ours rather than the official release. We are re-running it against today's official build and will update the numbers.
 - Our checker can now follow two more kinds of real-PS3 vector math, and we found what blocks most of the remaining small functions from being proven: they read pointers stored inside their inputs. Work on that is under way.
-
-## 2026-10-09 6:37 PM CDT — Another function ready for review, and a clearer map of what blocks the rest
-
-- One more piece of the game's code now passes our full proving check and has been independently re-checked. It goes to our banking reviewer next, who runs the check again before it counts.
-- We tried 79 more small pieces of code that already had approved descriptions of their inputs. Most of them stop at the same known gap: the checker does not yet set up the memory those functions read through pointers. Knowing that tells us where the next big gain is.
-- Our checker can now handle two special vector math instructions using numbers measured on a real PS3, instead of refusing them. Two independent reviewers found and fixed a hidden mistake in the first version before it was saved.
-- The count of proven functions has not changed yet. Nothing is counted until the banking reviewer confirms it.
 
 ## Explore
 
