@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-10 4:34 AM CDT
+Last updated: 2026-10-10 6:21 AM CDT
+
+## 2026-10-10 6:21 AM CDT — Our renderer now draws most of a real game frame
+
+- The renderer can now handle the large majority of the draws in a captured inFAMOUS frame, up from a little over half earlier tonight. Every previously working draw still renders exactly the same.
+- PS3 tests answered more of the questions our renderer and code checker had been refusing to guess at, and those answers are now built in after independent re-checks.
+- Real PS3 tests also unblocked parts of the game's own code that our checker could not verify before; the first of those now pass the full check except for the final compile step.
 
 ## 2026-10-10 4:34 AM CDT — Graphics answers from a second PS3
 
@@ -45,13 +51,6 @@ Last updated: 2026-10-10 4:34 AM CDT
 
 - PS3 tests now run back to back without anyone needing to sit at the console, and the results feed straight into the project.
 - A couple of tests behaved differently on a real PS3 than in an emulator. Finding exactly that is what the tests are for, and we are following both up.
-
-## 2026-10-09 10:00 PM CDT — Comparison confirmed against the official emulator release
-
-- We re-ran every real-PS3 test against today's official release of the main PS3 emulator. It gets the same results our earlier comparison reported: roughly half of the answers right on these graphics tests, where our improved test emulator matches the real console on all of them.
-- Earlier we had used an early build of our own as the "normal emulator" baseline. That turned out not to change the totals, but the official release is now the reference we use.
-- We also gave every emulator build its own cache while testing, after finding that builds were accidentally sharing one.
-- 25 more functions in inFAMOUS now have names, identified by matching them against other PS3 games' code. They include some of the most-used routines in the whole game. They go through review before they count.
 
 ## Explore
 
