@@ -2,6 +2,13 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-10 2:38 AM CDT — Five more functions proven, and our checker now matches real hardware
+
+- Five more game functions passed our full proof check and are now recorded as verified, each one re-checked independently before it counted.
+- Our proof checker runs the game's original code to compare against. We measured it against a real PlayStation 3 and found a few instruction families where it was wrong. It now agrees with the real console on every one of more than 31,000 hardware measurements.
+- A new on-console tool now runs on a real PS3 and answers questions about the hardware in a fraction of a second. Its first answers are already being used to check our work.
+- Another helper matched 25 small functions byte-for-byte against the original game code; those go through review next.
+
 ## 2026-10-10 1:53 AM CDT — Real-PS3 testing now runs overnight without anyone at the console
 
 - Our small hardware tests now run on a real PlayStation 3 by themselves: each test is installed, started, read back and checked without anyone touching the console. Seven test programs ran overnight this way, and their results are checked against their own built-in fingerprints.

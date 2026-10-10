@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-10 1:53 AM CDT
+Last updated: 2026-10-10 2:38 AM CDT
+
+## 2026-10-10 2:38 AM CDT — Five more functions proven, and our checker now matches real hardware
+
+- Five more game functions passed our full proof check and are now recorded as verified, each one re-checked independently before it counted.
+- Our proof checker runs the game's original code to compare against. We measured it against a real PlayStation 3 and found a few instruction families where it was wrong. It now agrees with the real console on every one of more than 31,000 hardware measurements.
+- A new on-console tool now runs on a real PS3 and answers questions about the hardware in a fraction of a second. Its first answers are already being used to check our work.
+- Another helper matched 25 small functions byte-for-byte against the original game code; those go through review next.
 
 ## 2026-10-10 1:53 AM CDT — Real-PS3 testing now runs overnight without anyone at the console
 
@@ -50,13 +57,6 @@ Last updated: 2026-10-10 1:53 AM CDT
 - We tried 79 more small pieces of code that already had approved descriptions of their inputs. Most of them stop at the same known gap: the checker does not yet set up the memory those functions read through pointers. Knowing that tells us where the next big gain is.
 - Our checker can now handle two special vector math instructions using numbers measured on a real PS3, instead of refusing them. Two independent reviewers found and fixed a hidden mistake in the first version before it was saved.
 - The count of proven functions has not changed yet. Nothing is counted until the banking reviewer confirms it.
-
-## 2026-10-09 2:49 PM CDT — Our improved test emulator plays inFAMOUS into the first tutorial
-
-- With all of Saber's hardware fixes in, our private test emulator now runs inFAMOUS from power-on, through the title screen and the opening, into the first tutorial. A scripted virtual controller does the button presses.
-- The tutorial reacts to the controller the way it should: the "look up" prompt moves on to "look left" after the stick input. The scenes match our earlier reference recording.
-- Along the way we found why scripted button presses were being ignored on system pop-ups, and fixed it in our private emulator.
-- This is our test emulator, which we use as a map and a checking tool. The goal is still the game running from our own decompiled code.
 
 ## Explore
 
