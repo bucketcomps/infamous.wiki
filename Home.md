@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-10 6:21 AM CDT
+Last updated: 2026-10-10 9:07 AM CDT
+
+## 2026-10-10 9:07 AM CDT — More of the game proven, and the test tool updates itself
+
+- Another batch of the game's code was confirmed to compile exactly like the original, checked independently before it counted.
+- More functions now carry their real names.
+- Our PS3 test tool can now update itself over the network, so new tests reach the console without anyone touching it.
+- PS3 tests answered more of the questions our code checker refused to guess at, and those answers were re-checked before being used.
 
 ## 2026-10-10 6:21 AM CDT — Our renderer now draws most of a real game frame
 
@@ -46,11 +53,6 @@ Last updated: 2026-10-10 6:21 AM CDT
 - Five more functions passed our full proof check and were re-checked independently before they counted.
 - PS3 tests turned up a few places where the tool we use to check our work disagreed with the real console. It now agrees with every one of them.
 - A new tool lets us ask the console questions live, which makes testing much faster.
-
-## 2026-10-10 1:53 AM CDT — PS3 testing now runs on its own
-
-- PS3 tests now run back to back without anyone needing to sit at the console, and the results feed straight into the project.
-- A couple of tests behaved differently on a real PS3 than in an emulator. Finding exactly that is what the tests are for, and we are following both up.
 
 ## Explore
 

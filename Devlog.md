@@ -2,6 +2,13 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-10 9:07 AM CDT — More of the game proven, and the test tool updates itself
+
+- Another batch of the game's code was confirmed to compile exactly like the original, checked independently before it counted.
+- More functions now carry their real names.
+- Our PS3 test tool can now update itself over the network, so new tests reach the console without anyone touching it.
+- PS3 tests answered more of the questions our code checker refused to guess at, and those answers were re-checked before being used.
+
 ## 2026-10-10 6:21 AM CDT — Our renderer now draws most of a real game frame
 
 - The renderer can now handle the large majority of the draws in a captured inFAMOUS frame, up from a little over half earlier tonight. Every previously working draw still renders exactly the same.
