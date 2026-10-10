@@ -2,17 +2,23 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
-## 2026-10-10 2:48 AM CDT — More of the game rebuilt and checked
+## 2026-10-10 2:48 AM CDT — More of the game now compiles just like the original
 
-- More of the game was rebuilt and passed review.
+- A batch of small functions was rewritten so they compile the same way the original game did, and a second agent re-checked each one before it counted.
+- PS3 tests showed how the real console's clock behaves, and it differs from what emulators assume. Our native build will follow the real console.
+- Our PS3 test tool got a fresh new look.
 
-## 2026-10-10 2:38 AM CDT — Steady progress
+## 2026-10-10 2:38 AM CDT — More functions proven, and our checker now agrees with real PS3 tests
 
-- More of the game passed our checks.
+- Five more functions passed our full proof check and were re-checked independently before they counted.
+- PS3 tests turned up a few places where the tool we use to check our work disagreed with the real console. It now agrees with every one of them.
+- A new tool lets us ask the console questions live, which makes testing much faster.
 
-## 2026-10-10 1:53 AM CDT — Steady progress overnight
+## 2026-10-10 1:53 AM CDT — PS3 testing now runs on its own
 
-- Work continued overnight and more of the game moved forward.
+- PS3 tests now run back to back without anyone needing to sit at the console, and the results feed straight into the project.
+- A couple of tests behaved differently on a real PS3 than in an emulator. Finding exactly that is what the tests are for, and we are following both up.
+- Behind the scenes we cleared space on our test server so the automated checks can run again.
 
 ## 2026-10-09 10:00 PM CDT — Comparison confirmed against the official emulator release
 
