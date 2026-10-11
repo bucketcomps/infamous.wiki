@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-11 12:40 AM CDT
+Last updated: 2026-10-11 3:15 AM CDT
+
+## 2026-10-11 3:15 AM CDT — Overnight: a new batch of real-PS3 answers, a faster core, better tooling
+
+- The test console ran two new sets of hardware measurements tonight: about 2,300 for one of the game's slow maths routines and a 46,000-measurement batch on questions nobody had measured before. Every batch is now checked against everything already measured, so the console only spends time on new questions.
+- Our own build's core got faster again: about 92% of the work now runs as native code, with results identical to the slow reference path. Independent review accepted it.
+- One graphics test that kept failing on the console turned out to be a mistake in our test, not the hardware. It is fixed for the next probe update.
+- New tooling in progress: the probe becomes a tool our agent can call directly, all real-PS3 measurements go into one organised private database, and a safer remote-control layer for the console is being built.
 
 ## 2026-10-11 12:40 AM CDT — Our own build now runs 2-4x faster
 
@@ -51,14 +58,6 @@ Last updated: 2026-10-11 12:40 AM CDT
 - The slowdown is the console's helper processors (SPUs) running one heavy job very slowly in our build. Finding and speeding up that job is now the main task.
 - Today's real-PS3 test data (about 114,000 unique CPU checks) now matches our code with zero wrong answers. Cases the hardware hasn't shown us are refused, not guessed.
 - Unconfirmed: the memory comparison is a coarse measure. A second, independent check is in progress.
-
-## 2026-10-10 12:25 PM CDT — Our CPU emulation now matches the real PS3, measured
-
-- Our four ways of running the game's code now give the same answers as a real PS3 on every case we measured on the owner's console today. That covers rounding modes, NaN handling, vector "flush denormals to zero" behavior, and stores of tiny numbers.
-- Anything the real hardware hasn't shown us is still refused rather than guessed.
-- The console produced about 440,000 more answers today. They're being checked against our code now.
-- A second change is waiting to merge: our renderer can now draw 3,285 of the game's 3,521 shader programs, up from 2,056, using answers measured on the real PS3.
-- The test console is offline until tonight (it got stuck during a remote launch attempt; it needs a power cycle in person).
 
 ## Explore
 
