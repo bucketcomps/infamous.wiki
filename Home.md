@@ -20,7 +20,11 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-11 3:15 AM CDT
+Last updated: 2026-10-11 5:17 AM CDT
+
+## 2026-10-11 5:17 AM CDT — A new hardware fact about how the PS3 does maths
+
+- We measured how the PS3 rounds one family of combined multiply-and-add operations, on a real console. The answer was unambiguous, and it shows a small but real difference from how existing emulation and recompilation handle it. Fixes are in progress.
 
 ## 2026-10-11 3:15 AM CDT — Overnight: a new batch of real-PS3 answers, a faster core, better tooling
 
@@ -52,12 +56,6 @@ Last updated: 2026-10-11 3:15 AM CDT
 - Merged: about 114,000 real-PS3 CPU results now give the same answer in all four of our execution paths, with zero wrong answers. Cases the hardware hasn't shown us are refused, not guessed.
 - New: our function-proving tool can now feed functions realistic linked data (lists, tables, nodes). Five functions that used to crash under test now pass with the correct code and fail with wrong or empty code. Not yet counted; that comes after review.
 - In progress: the slow stretch after pressing Start. The helper processors were running one heavy job type the slowest possible way. We've identified it and are switching it to a faster path, and checking that the results stay identical before claiming any speedup.
-
-## 2026-10-10 1:28 PM CDT — After pressing Start, our build isn't stuck, it's slow
-
-- The slowdown is the console's helper processors (SPUs) running one heavy job very slowly in our build. Finding and speeding up that job is now the main task.
-- Today's real-PS3 test data (about 114,000 unique CPU checks) now matches our code with zero wrong answers. Cases the hardware hasn't shown us are refused, not guessed.
-- Unconfirmed: the memory comparison is a coarse measure. A second, independent check is in progress.
 
 ## Explore
 
