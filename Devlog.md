@@ -2,6 +2,13 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-11 3:42 PM CDT — More real-console answers, a probe upgrade, and bug fixes from hardware data
+
+- Our test console got a probe upgrade with clearer error screens and now runs new tests around the clock.
+- Fresh hardware batches confirmed several more rules and exposed real bugs in our own CPU emulation, which are being fixed.
+- A complete "edge case" map of the PS3's floating-point and vector maths is being measured overnight.
+- Our renderer is getting a high-end lighting mode.
+
 ## 2026-10-11 12:19 PM CDT — Another clean batch of hardware answers, a second game, and a teaser in the works
 
 - A fresh batch of thousands of real-console answers came back, and our maths rules predicted every one we had a rule for. The few we couldn't predict yet are listed honestly as unknowns.

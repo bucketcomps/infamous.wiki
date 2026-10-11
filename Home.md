@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-11 12:19 PM CDT
+Last updated: 2026-10-11 3:42 PM CDT
+
+## 2026-10-11 3:42 PM CDT — More real-console answers, a probe upgrade, and bug fixes from hardware data
+
+- Our test console got a probe upgrade with clearer error screens and now runs new tests around the clock.
+- Fresh hardware batches confirmed several more rules and exposed real bugs in our own CPU emulation, which are being fixed.
+- A complete "edge case" map of the PS3's floating-point and vector maths is being measured overnight.
+- Our renderer is getting a high-end lighting mode.
 
 ## 2026-10-11 12:19 PM CDT — Another clean batch of hardware answers, a second game, and a teaser in the works
 
@@ -46,12 +53,6 @@ Last updated: 2026-10-11 12:19 PM CDT
 - Our own build's core got faster again: about 92% of the work now runs as native code, with results identical to the slow reference path. Independent review accepted it.
 - One graphics test that kept failing on the console turned out to be a mistake in our test, not the hardware. It is fixed for the next probe update.
 - New tooling in progress: the probe becomes a tool our agent can call directly, all real-PS3 measurements go into one organised private database, and a safer remote-control layer for the console is being built.
-
-## 2026-10-11 12:40 AM CDT — Our own build now runs 2-4x faster
-
-- Our decompiled build used to spend most of its time in a slow fallback interpreter. It now runs about 80% of the game's code as native compiled code, up from about 19%.
-- Measured speedup: 2.2-2.4x on the standard test stretch of the boot, and about 4x on a later stretch it wasn't tuned on. The results are byte-for-byte identical to the slow, trusted path, checked independently.
-- Still far from real-console speed. Next: turn the busiest routines into proven compiled code, and widen native coverage further.
 
 ## Explore
 
