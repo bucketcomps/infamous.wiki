@@ -2,6 +2,13 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-11 12:19 PM CDT — Another clean batch of hardware answers, a second game, and a teaser in the works
+
+- A fresh batch of thousands of real-console answers came back, and our maths rules predicted every one we had a rule for. The few we couldn't predict yet are listed honestly as unknowns.
+- The console is working through a new set of graphics tests. Early results answer how the GPU stores half-precision numbers.
+- We've started checking how much of our toolkit already works for a second PS3 title.
+- Our renderer is getting a high-end lighting mode, and a short teaser is being rendered.
+
 ## 2026-10-11 7:28 AM CDT — Faster core merged, more real-hardware answers, better tools
 
 - Our core's speed-up is now in the main build: most of the work runs as native code, with identical results.

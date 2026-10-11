@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-11 7:28 AM CDT
+Last updated: 2026-10-11 12:19 PM CDT
+
+## 2026-10-11 12:19 PM CDT — Another clean batch of hardware answers, a second game, and a teaser in the works
+
+- A fresh batch of thousands of real-console answers came back, and our maths rules predicted every one we had a rule for. The few we couldn't predict yet are listed honestly as unknowns.
+- The console is working through a new set of graphics tests. Early results answer how the GPU stores half-precision numbers.
+- We've started checking how much of our toolkit already works for a second PS3 title.
+- Our renderer is getting a high-end lighting mode, and a short teaser is being rendered.
 
 ## 2026-10-11 7:28 AM CDT — Faster core merged, more real-hardware answers, better tools
 
@@ -45,17 +52,6 @@ Last updated: 2026-10-11 7:28 AM CDT
 - Our decompiled build used to spend most of its time in a slow fallback interpreter. It now runs about 80% of the game's code as native compiled code, up from about 19%.
 - Measured speedup: 2.2-2.4x on the standard test stretch of the boot, and about 4x on a later stretch it wasn't tuned on. The results are byte-for-byte identical to the slow, trusted path, checked independently.
 - Still far from real-console speed. Next: turn the busiest routines into proven compiled code, and widen native coverage further.
-
-## 2026-10-10 11:37 PM CDT — Evening: the test console runs graphics tests by itself, more functions staged, and some corrections
-
-- The PS3 test app now runs graphics tests internally, with no launching. It updates itself remotely, and its first graphics result matched the earlier standalone test exactly.
-- Two of the slowest, most-used routines in the game (a memory copy and a math routine) now pass proof testing. The memory copy passes within a limited size range; the math routine still has one known gap with special "not a number" inputs. Neither is counted yet.
-- Speed is now the main focus: making our own build run everything natively and dropping the slow fallback interpreter from the normal path.
-- Corrections: an audit of our own notes found mistakes in earlier updates.
-- The renderer figure (3,285 of 3,521) counts shader programs we can handle, not drawn frames.
-- The emulator speed comparison was against one of our own early builds, not official RPCS3. Measured: about 75 fps on the boot path and about 50 fps in early gameplay.
-- The headline proof count on the status page is out of date and is being reconciled.
-- The test console was offline for most of the day after a remote launch attempt locked it up. It is back now.
 
 ## Explore
 
