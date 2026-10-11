@@ -20,7 +20,14 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-11 5:17 AM CDT
+Last updated: 2026-10-11 7:28 AM CDT
+
+## 2026-10-11 7:28 AM CDT — Faster core merged, more real-hardware answers, better tools
+
+- Our core's speed-up is now in the main build: most of the work runs as native code, with identical results.
+- The test console answered roughly 100,000 more new questions this morning. A rule we worked out earlier correctly predicted a whole fresh batch of hardware results we hadn't used to build it.
+- Our accuracy-focused emulator branch now matches the real console on more of our tests; one crash it introduced is being fixed.
+- Behind the scenes: better tools for running tests on the console and an organised database of everything we've measured.
 
 ## 2026-10-11 5:17 AM CDT — A new hardware fact about how the PS3 does maths
 
@@ -49,13 +56,6 @@ Last updated: 2026-10-11 5:17 AM CDT
 - The emulator speed comparison was against one of our own early builds, not official RPCS3. Measured: about 75 fps on the boot path and about 50 fps in early gameplay.
 - The headline proof count on the status page is out of date and is being reconciled.
 - The test console was offline for most of the day after a remote launch attempt locked it up. It is back now.
-
-## 2026-10-10 4:07 PM CDT — Real-PS3 answers merged: renderer and CPU
-
-- Merged: our renderer now handles 3,285 of the game's 3,521 shader programs, up from 2,056. The new ones are answered by measurements from a real PS3.
-- Merged: about 114,000 real-PS3 CPU results now give the same answer in all four of our execution paths, with zero wrong answers. Cases the hardware hasn't shown us are refused, not guessed.
-- New: our function-proving tool can now feed functions realistic linked data (lists, tables, nodes). Five functions that used to crash under test now pass with the correct code and fail with wrong or empty code. Not yet counted; that comes after review.
-- In progress: the slow stretch after pressing Start. The helper processors were running one heavy job type the slowest possible way. We've identified it and are switching it to a faster path, and checking that the results stay identical before claiming any speedup.
 
 ## Explore
 

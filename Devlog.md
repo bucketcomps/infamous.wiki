@@ -2,6 +2,13 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-11 7:28 AM CDT — Faster core merged, more real-hardware answers, better tools
+
+- Our core's speed-up is now in the main build: most of the work runs as native code, with identical results.
+- The test console answered roughly 100,000 more new questions this morning. A rule we worked out earlier correctly predicted a whole fresh batch of hardware results we hadn't used to build it.
+- Our accuracy-focused emulator branch now matches the real console on more of our tests; one crash it introduced is being fixed.
+- Behind the scenes: better tools for running tests on the console and an organised database of everything we've measured.
+
 ## 2026-10-11 5:17 AM CDT — A new hardware fact about how the PS3 does maths
 
 - We measured how the PS3 rounds one family of combined multiply-and-add operations, on a real console. The answer was unambiguous, and it shows a small but real difference from how existing emulation and recompilation handle it. Fixes are in progress.
