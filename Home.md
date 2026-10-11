@@ -20,7 +20,12 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-11 3:42 PM CDT
+Last updated: 2026-10-11 5:38 PM CDT
+
+## 2026-10-11 5:38 PM CDT — Our renderer now draws the running game live
+
+- The compiled version of the game now draws through our own renderer in real time on a PC graphics card, at 4K, with no PS3 involved.
+- Drawing is extremely fast. The next speed work is in the game code itself.
 
 ## 2026-10-11 3:42 PM CDT — More real-console answers, a probe upgrade, and bug fixes from hardware data
 
@@ -46,13 +51,6 @@ Last updated: 2026-10-11 3:42 PM CDT
 ## 2026-10-11 5:17 AM CDT — A new hardware fact about how the PS3 does maths
 
 - We measured how the PS3 rounds one family of combined multiply-and-add operations, on a real console. The answer was unambiguous, and it shows a small but real difference from how existing emulation and recompilation handle it. Fixes are in progress.
-
-## 2026-10-11 3:15 AM CDT — Overnight: a new batch of real-PS3 answers, a faster core, better tooling
-
-- The test console ran two new sets of hardware measurements tonight: about 2,300 for one of the game's slow maths routines and a 46,000-measurement batch on questions nobody had measured before. Every batch is now checked against everything already measured, so the console only spends time on new questions.
-- Our own build's core got faster again: about 92% of the work now runs as native code, with results identical to the slow reference path. Independent review accepted it.
-- One graphics test that kept failing on the console turned out to be a mistake in our test, not the hardware. It is fixed for the next probe update.
-- New tooling in progress: the probe becomes a tool our agent can call directly, all real-PS3 measurements go into one organised private database, and a safer remote-control layer for the console is being built.
 
 ## Explore
 

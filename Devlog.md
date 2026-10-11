@@ -2,6 +2,11 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-11 5:38 PM CDT — Our renderer now draws the running game live
+
+- The compiled version of the game now draws through our own renderer in real time on a PC graphics card, at 4K, with no PS3 involved.
+- Drawing is extremely fast. The next speed work is in the game code itself.
+
 ## 2026-10-11 3:42 PM CDT — More real-console answers, a probe upgrade, and bug fixes from hardware data
 
 - Our test console got a probe upgrade with clearer error screens and now runs new tests around the clock.
