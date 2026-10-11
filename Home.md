@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-10 11:37 PM CDT
+Last updated: 2026-10-11 12:40 AM CDT
+
+## 2026-10-11 12:40 AM CDT — Our own build now runs 2-4x faster
+
+- Our decompiled build used to spend most of its time in a slow fallback interpreter. It now runs about 80% of the game's code as native compiled code, up from about 19%.
+- Measured speedup: 2.2-2.4x on the standard test stretch of the boot, and about 4x on a later stretch it wasn't tuned on. The results are byte-for-byte identical to the slow, trusted path, checked independently.
+- Still far from real-console speed. Next: turn the busiest routines into proven compiled code, and widen native coverage further.
 
 ## 2026-10-10 11:37 PM CDT — Evening: the test console runs graphics tests by itself, more functions staged, and some corrections
 
@@ -53,13 +59,6 @@ Last updated: 2026-10-10 11:37 PM CDT
 - The console produced about 440,000 more answers today. They're being checked against our code now.
 - A second change is waiting to merge: our renderer can now draw 3,285 of the game's 3,521 shader programs, up from 2,056, using answers measured on the real PS3.
 - The test console is offline until tonight (it got stuck during a remote launch attempt; it needs a power cycle in person).
-
-## 2026-10-10 9:07 AM CDT — More of the game proven, and the test tool updates itself
-
-- Another batch of the game's code was confirmed to compile exactly like the original, checked independently before it counted.
-- More functions now carry their real names.
-- Our PS3 test tool can now update itself over the network, so new tests reach the console without anyone touching it.
-- PS3 tests answered more of the questions our code checker refused to guess at, and those answers were re-checked before being used.
 
 ## Explore
 
