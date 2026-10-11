@@ -20,7 +20,18 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-10 4:07 PM CDT
+Last updated: 2026-10-10 11:37 PM CDT
+
+## 2026-10-10 11:37 PM CDT — Evening: the test console runs graphics tests by itself, more functions staged, and some corrections
+
+- The PS3 test app now runs graphics tests internally, with no launching. It updates itself remotely, and its first graphics result matched the earlier standalone test exactly.
+- Two of the slowest, most-used routines in the game (a memory copy and a math routine) now pass proof testing. The memory copy passes within a limited size range; the math routine still has one known gap with special "not a number" inputs. Neither is counted yet.
+- Speed is now the main focus: making our own build run everything natively and dropping the slow fallback interpreter from the normal path.
+- Corrections: an audit of our own notes found mistakes in earlier updates.
+- The renderer figure (3,285 of 3,521) counts shader programs we can handle, not drawn frames.
+- The emulator speed comparison was against one of our own early builds, not official RPCS3. Measured: about 75 fps on the boot path and about 50 fps in early gameplay.
+- The headline proof count on the status page is out of date and is being reconciled.
+- The test console was offline for most of the day after a remote launch attempt locked it up. It is back now.
 
 ## 2026-10-10 4:07 PM CDT — Real-PS3 answers merged: renderer and CPU
 
@@ -49,12 +60,6 @@ Last updated: 2026-10-10 4:07 PM CDT
 - More functions now carry their real names.
 - Our PS3 test tool can now update itself over the network, so new tests reach the console without anyone touching it.
 - PS3 tests answered more of the questions our code checker refused to guess at, and those answers were re-checked before being used.
-
-## 2026-10-10 6:21 AM CDT — Our renderer now draws most of a real game frame
-
-- The renderer can now handle the large majority of the draws in a captured inFAMOUS frame, up from a little over half earlier tonight. Every previously working draw still renders exactly the same.
-- PS3 tests answered more of the questions our renderer and code checker had been refusing to guess at, and those answers are now built in after independent re-checks.
-- Real PS3 tests also unblocked parts of the game's own code that our checker could not verify before; the first of those now pass the full check except for the final compile step.
 
 ## Explore
 

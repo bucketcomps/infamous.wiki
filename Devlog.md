@@ -2,6 +2,17 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-10 11:37 PM CDT — Evening: the test console runs graphics tests by itself, more functions staged, and some corrections
+
+- The PS3 test app now runs graphics tests internally, with no launching. It updates itself remotely, and its first graphics result matched the earlier standalone test exactly.
+- Two of the slowest, most-used routines in the game (a memory copy and a math routine) now pass proof testing. The memory copy passes within a limited size range; the math routine still has one known gap with special "not a number" inputs. Neither is counted yet.
+- Speed is now the main focus: making our own build run everything natively and dropping the slow fallback interpreter from the normal path.
+- Corrections: an audit of our own notes found mistakes in earlier updates.
+- The renderer figure (3,285 of 3,521) counts shader programs we can handle, not drawn frames.
+- The emulator speed comparison was against one of our own early builds, not official RPCS3. Measured: about 75 fps on the boot path and about 50 fps in early gameplay.
+- The headline proof count on the status page is out of date and is being reconciled.
+- The test console was offline for most of the day after a remote launch attempt locked it up. It is back now.
+
 ## 2026-10-10 4:07 PM CDT — Real-PS3 answers merged: renderer and CPU
 
 - Merged: our renderer now handles 3,285 of the game's 3,521 shader programs, up from 2,056. The new ones are answered by measurements from a real PS3.
