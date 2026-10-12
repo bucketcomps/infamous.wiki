@@ -20,7 +20,12 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-12 1:57 PM CDT
+Last updated: 2026-10-12 3:46 PM CDT
+
+## 2026-10-12 3:46 PM CDT — Correction, plus housekeeping
+
+- Correction: the 11:56 AM note said the diagnostic-module loading problem was fixed. It wasn't. The real console still refuses the module (see the 12:39 PM entry for the cause and the way around it).
+- One more reviewed function landed in the main project; the proven-function count is unchanged.
 
 ## 2026-10-12 1:57 PM CDT — Found a PS3 timing rule that likely explains a startup freeze
 
