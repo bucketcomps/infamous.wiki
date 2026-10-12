@@ -20,7 +20,12 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-12 5:52 AM CDT
+Last updated: 2026-10-12 8:20 AM CDT
+
+## 2026-10-12 8:20 AM CDT — The smoke-ring bug is found and fixed
+
+- Found the cause of the odd rings in the game's smoke and fire: a special blend mode that emulators, and our own renderer, treated as an ordinary add. Measured on two real PS3s exactly what the console does, and fixed our renderer to match.
+- One last hardware check is queued before it's final.
 
 ## 2026-10-12 5:52 AM CDT — Big night on the real PS3: the smoke bug found, many more hardware answers, and the live render reaches the game world
 
@@ -49,13 +54,6 @@ Last updated: 2026-10-12 5:52 AM CDT
 - Fresh hardware batches confirmed several more rules and exposed real bugs in our own CPU emulation, which are being fixed.
 - A complete "edge case" map of the PS3's floating-point and vector maths is being measured overnight.
 - Our renderer is getting a high-end lighting mode.
-
-## 2026-10-11 12:19 PM CDT — Another clean batch of hardware answers, a second game, and a teaser in the works
-
-- A fresh batch of thousands of real-console answers came back, and our maths rules predicted every one we had a rule for. The few we couldn't predict yet are listed honestly as unknowns.
-- The console is working through a new set of graphics tests. Early results answer how the GPU stores half-precision numbers.
-- We've started checking how much of our toolkit already works for a second PS3 title.
-- Our renderer is getting a high-end lighting mode, and a short teaser is being rendered.
 
 ## Explore
 
