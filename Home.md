@@ -20,7 +20,12 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-12 11:31 AM CDT
+Last updated: 2026-10-12 12:28 PM CDT
+
+## 2026-10-12 12:28 PM CDT — Progress on loading our own code modules on a real PS3
+
+- Narrowed down why our own small code module won't load on real hardware: the console accepts modules from our app just fine, so the fix is on our side, in how the module file is built.
+- The renderer's saved frames now keep their true colors when shared.
 
 ## 2026-10-12 11:31 AM CDT — Renderer now lights the scene correctly, major stability fix, interpreter accuracy improved
 
@@ -50,11 +55,6 @@ Last updated: 2026-10-12 11:31 AM CDT
 - Traced the "chunky smoke" difference between our renders and a real PS3: most of it comes from our own texture upgrade, and a smaller part is still being investigated.
 - Hardware measurement data now lives in its own private area.
 - Built a pixel-history tool so any pixel on screen can be traced back to what drew it.
-
-## 2026-10-11 5:38 PM CDT — Our renderer now draws the running game live
-
-- The compiled version of the game now draws through our own renderer in real time on a PC graphics card, at 4K, with no PS3 involved.
-- Drawing is extremely fast. The next speed work is in the game code itself.
 
 ## Explore
 
