@@ -20,7 +20,15 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-12 8:20 AM CDT
+Last updated: 2026-10-12 11:31 AM CDT
+
+## 2026-10-12 11:31 AM CDT — Renderer now lights the scene correctly, major stability fix, interpreter accuracy improved
+
+- Fixed a memory leak in the renderer that caused textures to stop loading after the first few seconds of the city scene. The renderer now runs the full title city with zero missing textures and zero refused draws.
+- Fixed the lighting pipeline so that visual enhancements actually apply to the game's lit image instead of an unlit intermediate. The scene now looks correct under both accurate and enhanced modes.
+- Decoded the game's final compositing pass and documented exactly what it does.
+- Generated 4K approval stills of the title city — accurate vs. enhanced — with luminance within 1% of reference on most of the frame.
+- Merged interpreter accuracy improvements: zero wrong answers across nearly 290,000 hardware-measured test cases.
 
 ## 2026-10-12 8:20 AM CDT — The smoke-ring bug is found and fixed
 
@@ -47,13 +55,6 @@ Last updated: 2026-10-12 8:20 AM CDT
 
 - The compiled version of the game now draws through our own renderer in real time on a PC graphics card, at 4K, with no PS3 involved.
 - Drawing is extremely fast. The next speed work is in the game code itself.
-
-## 2026-10-11 3:42 PM CDT — More real-console answers, a probe upgrade, and bug fixes from hardware data
-
-- Our test console got a probe upgrade with clearer error screens and now runs new tests around the clock.
-- Fresh hardware batches confirmed several more rules and exposed real bugs in our own CPU emulation, which are being fixed.
-- A complete "edge case" map of the PS3's floating-point and vector maths is being measured overnight.
-- Our renderer is getting a high-end lighting mode.
 
 ## Explore
 
