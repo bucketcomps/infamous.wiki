@@ -20,7 +20,15 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-12 12:33 AM CDT
+Last updated: 2026-10-12 5:52 AM CDT
+
+## 2026-10-12 5:52 AM CDT — Big night on the real PS3: the smoke bug found, many more hardware answers, and the live render reaches the game world
+
+- Measured exactly how the PS3 blends its smoke and fire particles. Other emulators and our renderer get this one blend mode wrong, which explains the odd rings in the smoke. The fix is underway.
+- About 95 more graphics and SPU answers came back from the real console, plus timing data for the clock, screen refresh and GPU sync.
+- Found two hardware limits worth knowing about, and recorded them as data instead of guessing.
+- The probe can now update itself over the network and take its own screenshots safely.
+- Our live renderer now runs the game into its first 3D scene at 4K, after fixing several memory and speed problems.
 
 ## 2026-10-12 12:33 AM CDT — More answers from the real PS3, interpreter fixes, and a rendering bug found
 
@@ -48,13 +56,6 @@ Last updated: 2026-10-12 12:33 AM CDT
 - The console is working through a new set of graphics tests. Early results answer how the GPU stores half-precision numbers.
 - We've started checking how much of our toolkit already works for a second PS3 title.
 - Our renderer is getting a high-end lighting mode, and a short teaser is being rendered.
-
-## 2026-10-11 7:28 AM CDT — Faster core merged, more real-hardware answers, better tools
-
-- Our core's speed-up is now in the main build: most of the work runs as native code, with identical results.
-- The test console answered roughly 100,000 more new questions this morning. A rule we worked out earlier correctly predicted a whole fresh batch of hardware results we hadn't used to build it.
-- Our accuracy-focused emulator branch now matches the real console on more of our tests; one crash it introduced is being fixed.
-- Behind the scenes: better tools for running tests on the console and an organised database of everything we've measured.
 
 ## Explore
 

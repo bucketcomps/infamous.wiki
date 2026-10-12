@@ -2,6 +2,14 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-12 5:52 AM CDT — Big night on the real PS3: the smoke bug found, many more hardware answers, and the live render reaches the game world
+
+- Measured exactly how the PS3 blends its smoke and fire particles. Other emulators and our renderer get this one blend mode wrong, which explains the odd rings in the smoke. The fix is underway.
+- About 95 more graphics and SPU answers came back from the real console, plus timing data for the clock, screen refresh and GPU sync.
+- Found two hardware limits worth knowing about, and recorded them as data instead of guessing.
+- The probe can now update itself over the network and take its own screenshots safely.
+- Our live renderer now runs the game into its first 3D scene at 4K, after fixing several memory and speed problems.
+
 ## 2026-10-12 12:33 AM CDT — More answers from the real PS3, interpreter fixes, and a rendering bug found
 
 - Measured another graphics rule on the real console, which tells our renderer exactly when the PS3 throws away a pixel.
