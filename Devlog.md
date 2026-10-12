@@ -2,6 +2,15 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-12 12:51 PM CDT — More graphics answers from the real PS3
+
+- The real console answered dozens more graphics questions (stencil and half-float blending), and our renderer is being lined up with them.
+- Correction: the smoke-ring fix described this morning is written but not yet in the renderer build; it's being landed now.
+
+## 2026-10-12 12:39 PM CDT — Real-PS3 module loading: cause found
+
+- Found why our own code modules won't load on a real PS3 running HEN: it only accepts modules signed the official way, which we don't do. We're moving our in-game hooks to a different, supported route.
+
 ## 2026-10-12 12:28 PM CDT — Progress on loading our own code modules on a real PS3
 
 - Narrowed down why our own small code module won't load on real hardware: the console accepts modules from our app just fine, so the fix is on our side, in how the module file is built.
@@ -15,7 +24,7 @@ Entries start on 2026-10-01, when the current counting rules took effect. Earlie
 - Generated 4K approval stills of the title city — accurate vs. enhanced — with luminance within 1% of reference on most of the frame.
 - Merged interpreter accuracy improvements: zero wrong answers across nearly 290,000 hardware-measured test cases.
 
-## 2026-10-12 8:20 AM CDT — The smoke-ring bug is found and fixed
+## 2026-10-12 8:20 AM CDT — The smoke-ring bug is found (fix being landed)
 
 - Found the cause of the odd rings in the game's smoke and fire: a special blend mode that emulators, and our own renderer, treated as an ordinary add. Measured on two real PS3s exactly what the console does, and fixed our renderer to match.
 - One last hardware check is queued before it's final.

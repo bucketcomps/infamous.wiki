@@ -20,7 +20,16 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-12 12:28 PM CDT
+Last updated: 2026-10-12 12:51 PM CDT
+
+## 2026-10-12 12:51 PM CDT — More graphics answers from the real PS3
+
+- The real console answered dozens more graphics questions (stencil and half-float blending), and our renderer is being lined up with them.
+- Correction: the smoke-ring fix described this morning is written but not yet in the renderer build; it's being landed now.
+
+## 2026-10-12 12:39 PM CDT — Real-PS3 module loading: cause found
+
+- Found why our own code modules won't load on a real PS3 running HEN: it only accepts modules signed the official way, which we don't do. We're moving our in-game hooks to a different, supported route.
 
 ## 2026-10-12 12:28 PM CDT — Progress on loading our own code modules on a real PS3
 
@@ -35,26 +44,10 @@ Last updated: 2026-10-12 12:28 PM CDT
 - Generated 4K approval stills of the title city — accurate vs. enhanced — with luminance within 1% of reference on most of the frame.
 - Merged interpreter accuracy improvements: zero wrong answers across nearly 290,000 hardware-measured test cases.
 
-## 2026-10-12 8:20 AM CDT — The smoke-ring bug is found and fixed
+## 2026-10-12 8:20 AM CDT — The smoke-ring bug is found (fix being landed)
 
 - Found the cause of the odd rings in the game's smoke and fire: a special blend mode that emulators, and our own renderer, treated as an ordinary add. Measured on two real PS3s exactly what the console does, and fixed our renderer to match.
 - One last hardware check is queued before it's final.
-
-## 2026-10-12 5:52 AM CDT — Big night on the real PS3: the smoke bug found, many more hardware answers, and the live render reaches the game world
-
-- Measured exactly how the PS3 blends its smoke and fire particles. Other emulators and our renderer get this one blend mode wrong, which explains the odd rings in the smoke. The fix is underway.
-- About 95 more graphics and SPU answers came back from the real console, plus timing data for the clock, screen refresh and GPU sync.
-- Found two hardware limits worth knowing about, and recorded them as data instead of guessing.
-- The probe can now update itself over the network and take its own screenshots safely.
-- Our live renderer now runs the game into its first 3D scene at 4K, after fixing several memory and speed problems.
-
-## 2026-10-12 12:33 AM CDT — More answers from the real PS3, interpreter fixes, and a rendering bug found
-
-- Measured another graphics rule on the real console, which tells our renderer exactly when the PS3 throws away a pixel.
-- Our CPU interpreter now matches every one of almost 290,000 real-console test results it can model; anything it can't model yet, it refuses instead of guessing.
-- Traced the "chunky smoke" difference between our renders and a real PS3: most of it comes from our own texture upgrade, and a smaller part is still being investigated.
-- Hardware measurement data now lives in its own private area.
-- Built a pixel-history tool so any pixel on screen can be traced back to what drew it.
 
 ## Explore
 
