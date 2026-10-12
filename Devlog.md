@@ -2,6 +2,15 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-12 1:57 PM CDT — Found a PS3 timing rule that likely explains a startup freeze
+
+- The real console showed exactly how its processors signal each other. This likely explains a freeze in our compiled build's startup, and a fix is in progress.
+
+## 2026-10-12 1:53 PM CDT — SPU math checked against the real PS3
+
+- Pinned down exactly how the PS3's SPU computes two of its fast math estimates, matching every one of more than 160,000 hardware measurements. Our code already gets them right; we also found two small bugs in a popular emulator.
+- Correction: an earlier note said our SPU math disagreed with the hardware here. That came from a measuring mistake on our side.
+
 ## 2026-10-12 12:51 PM CDT — More graphics answers from the real PS3
 
 - The real console answered dozens more graphics questions (stencil and half-float blending), and our renderer is being lined up with them.

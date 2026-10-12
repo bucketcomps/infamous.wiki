@@ -20,7 +20,16 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-12 12:51 PM CDT
+Last updated: 2026-10-12 1:57 PM CDT
+
+## 2026-10-12 1:57 PM CDT — Found a PS3 timing rule that likely explains a startup freeze
+
+- The real console showed exactly how its processors signal each other. This likely explains a freeze in our compiled build's startup, and a fix is in progress.
+
+## 2026-10-12 1:53 PM CDT — SPU math checked against the real PS3
+
+- Pinned down exactly how the PS3's SPU computes two of its fast math estimates, matching every one of more than 160,000 hardware measurements. Our code already gets them right; we also found two small bugs in a popular emulator.
+- Correction: an earlier note said our SPU math disagreed with the hardware here. That came from a measuring mistake on our side.
 
 ## 2026-10-12 12:51 PM CDT — More graphics answers from the real PS3
 
@@ -35,19 +44,6 @@ Last updated: 2026-10-12 12:51 PM CDT
 
 - Narrowed down why our own small code module won't load on real hardware: the console accepts modules from our app just fine, so the fix is on our side, in how the module file is built.
 - The renderer's saved frames now keep their true colors when shared.
-
-## 2026-10-12 11:31 AM CDT — Renderer now lights the scene correctly, major stability fix, interpreter accuracy improved
-
-- Fixed a memory leak in the renderer that caused textures to stop loading after the first few seconds of the city scene. The renderer now runs the full title city with zero missing textures and zero refused draws.
-- Fixed the lighting pipeline so that visual enhancements actually apply to the game's lit image instead of an unlit intermediate. The scene now looks correct under both accurate and enhanced modes.
-- Decoded the game's final compositing pass and documented exactly what it does.
-- Generated 4K approval stills of the title city — accurate vs. enhanced — with luminance within 1% of reference on most of the frame.
-- Merged interpreter accuracy improvements: zero wrong answers across nearly 290,000 hardware-measured test cases.
-
-## 2026-10-12 8:20 AM CDT — The smoke-ring bug is found (fix being landed)
-
-- Found the cause of the odd rings in the game's smoke and fire: a special blend mode that emulators, and our own renderer, treated as an ordinary add. Measured on two real PS3s exactly what the console does, and fixed our renderer to match.
-- One last hardware check is queued before it's final.
 
 ## Explore
 
