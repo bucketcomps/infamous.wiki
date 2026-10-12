@@ -20,7 +20,15 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-11 5:38 PM CDT
+Last updated: 2026-10-12 12:33 AM CDT
+
+## 2026-10-12 12:33 AM CDT — More answers from the real PS3, interpreter fixes, and a rendering bug found
+
+- Measured another graphics rule on the real console, which tells our renderer exactly when the PS3 throws away a pixel.
+- Our CPU interpreter now matches every one of almost 290,000 real-console test results it can model; anything it can't model yet, it refuses instead of guessing.
+- Traced the "chunky smoke" difference between our renders and a real PS3: most of it comes from our own texture upgrade, and a smaller part is still being investigated.
+- Hardware measurement data now lives in its own private area.
+- Built a pixel-history tool so any pixel on screen can be traced back to what drew it.
 
 ## 2026-10-11 5:38 PM CDT — Our renderer now draws the running game live
 
@@ -47,10 +55,6 @@ Last updated: 2026-10-11 5:38 PM CDT
 - The test console answered roughly 100,000 more new questions this morning. A rule we worked out earlier correctly predicted a whole fresh batch of hardware results we hadn't used to build it.
 - Our accuracy-focused emulator branch now matches the real console on more of our tests; one crash it introduced is being fixed.
 - Behind the scenes: better tools for running tests on the console and an organised database of everything we've measured.
-
-## 2026-10-11 5:17 AM CDT — A new hardware fact about how the PS3 does maths
-
-- We measured how the PS3 rounds one family of combined multiply-and-add operations, on a real console. The answer was unambiguous, and it shows a small but real difference from how existing emulation and recompilation handle it. Fixes are in progress.
 
 ## Explore
 

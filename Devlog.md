@@ -2,6 +2,14 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-12 12:33 AM CDT — More answers from the real PS3, interpreter fixes, and a rendering bug found
+
+- Measured another graphics rule on the real console, which tells our renderer exactly when the PS3 throws away a pixel.
+- Our CPU interpreter now matches every one of almost 290,000 real-console test results it can model; anything it can't model yet, it refuses instead of guessing.
+- Traced the "chunky smoke" difference between our renders and a real PS3: most of it comes from our own texture upgrade, and a smaller part is still being investigated.
+- Hardware measurement data now lives in its own private area.
+- Built a pixel-history tool so any pixel on screen can be traced back to what drew it.
+
 ## 2026-10-11 5:38 PM CDT — Our renderer now draws the running game live
 
 - The compiled version of the game now draws through our own renderer in real time on a PC graphics card, at 4K, with no PS3 involved.
