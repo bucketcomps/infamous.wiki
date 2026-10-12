@@ -20,13 +20,7 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-12 11:56 AM CDT
-
-## 2026-10-12 11:56 AM CDT — Hardware probe module fix, emulator accuracy improvements, video remaster underway
-
-- Fixed a compatibility issue that prevented our diagnostic module from loading on the real PS3 hardware. The root cause was an incorrect authority flag in the module's container format. The module now uses the correct format and passes build-time verification.
-- Consumed new hardware measurements into the private emulator and port builds: corrected blend equation handling, memory allocation alignment, and documented divergences in floating-point estimate instructions.
-- Started the full video remaster pipeline: all 147 game cutscenes are being upscaled to 4K with AI enhancement and cleaned audio.
+Last updated: 2026-10-12 11:31 AM CDT
 
 ## 2026-10-12 11:31 AM CDT — Renderer now lights the scene correctly, major stability fix, interpreter accuracy improved
 
