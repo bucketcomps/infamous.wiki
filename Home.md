@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-13 3:50 AM CDT
+Last updated: 2026-10-13 4:51 AM CDT
+
+## 2026-10-13 4:51 AM CDT — First runnable install of our native build, and a full clean-up pass
+
+- Set up a first launchable install of our native build. It shows the opening logos and reaches the title in its logic, but the 3D scenes don't reach the window yet. That's being wired up now.
+- Started a full integration pass so every fix found so far ends up in one build.
+- Pulling in the latest improvements from the wider PS3 recompilation community.
 
 ## 2026-10-13 3:50 AM CDT — Confirmed the whole game is built with one open compiler; learned a lot from a real-console play session
 
@@ -41,10 +47,6 @@ Last updated: 2026-10-13 3:50 AM CDT
 ## 2026-10-12 11:05 PM CDT — Twelve more startup functions proven
 
 - Twelve more of the game's startup functions are now proven correct against the original, with a new way of testing functions that need carefully sized inputs. Eight code updates landed today.
-
-## 2026-10-12 6:56 PM CDT — Our renderer now draws the game's opening scene
-
-- Our own renderer now draws Cole waking up after the blast, with the sun and shadows working, straight from our compiled build's graphics commands. Still being tuned (brightness/colour, 4K), but this is the real scene, drawn by us.
 
 ## Explore
 
