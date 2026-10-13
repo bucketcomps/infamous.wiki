@@ -2,6 +2,11 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-13 5:42 AM CDT — Pulling all our fixes into one build
+
+- Combining all our improvements, plus the best of the wider PS3 recompilation community, into a single build. Each change goes in one at a time and must compile and pass its tests before the next.
+- The first combined build is up and running.
+
 ## 2026-10-13 4:51 AM CDT — First runnable install of our native build, and a full clean-up pass
 
 - Set up a first launchable install of our native build. It shows the opening logos and reaches the title in its logic, but the 3D scenes don't reach the window yet. That's being wired up now.

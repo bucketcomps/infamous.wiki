@@ -20,7 +20,12 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-13 4:51 AM CDT
+Last updated: 2026-10-13 5:42 AM CDT
+
+## 2026-10-13 5:42 AM CDT — Pulling all our fixes into one build
+
+- Combining all our improvements, plus the best of the wider PS3 recompilation community, into a single build. Each change goes in one at a time and must compile and pass its tests before the next.
+- The first combined build is up and running.
 
 ## 2026-10-13 4:51 AM CDT — First runnable install of our native build, and a full clean-up pass
 
@@ -43,10 +48,6 @@ Last updated: 2026-10-13 4:51 AM CDT
 
 - A rebuilt piece of the PS3's background job system now gets the game past its title screen, through the menu and into the opening story, in both test runs. The older path got stuck right after pressing START.
 - The next stop is just after the story intro begins. We're digging into that now.
-
-## 2026-10-12 11:05 PM CDT — Twelve more startup functions proven
-
-- Twelve more of the game's startup functions are now proven correct against the original, with a new way of testing functions that need carefully sized inputs. Eight code updates landed today.
 
 ## Explore
 
