@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-13 1:03 AM CDT
+Last updated: 2026-10-13 3:50 AM CDT
+
+## 2026-10-13 3:50 AM CDT — Confirmed the whole game is built with one open compiler; learned a lot from a real-console play session
+
+- Checked every function in the game: all of it comes from the same open-source compiler we already use, so the whole game can in principle be rebuilt exactly.
+- Logged a real PS3 play session from the title screen into the opening missions. It already points at how the game moves from cutscenes into gameplay.
+- Catalogued the game's scripted moments (dialogue scenes, triggers, cutscenes, checkpoints) by their internal names.
 
 ## 2026-10-13 1:03 AM CDT — Eleven more startup functions locked in; fire and smoke look right; hardware database caught up
 
@@ -39,10 +45,6 @@ Last updated: 2026-10-13 1:03 AM CDT
 ## 2026-10-12 6:56 PM CDT — Our renderer now draws the game's opening scene
 
 - Our own renderer now draws Cole waking up after the blast, with the sun and shadows working, straight from our compiled build's graphics commands. Still being tuned (brightness/colour, 4K), but this is the real scene, drawn by us.
-
-## 2026-10-12 1:57 PM CDT — Found a PS3 timing rule that likely explains a startup freeze
-
-- The real console showed exactly how its processors signal each other. This likely explains a freeze in our compiled build's startup, and a fix is in progress.
 
 ## Explore
 
