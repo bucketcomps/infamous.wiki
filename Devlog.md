@@ -2,6 +2,12 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-13 6:24 AM CDT — Our real-console measurements now check the combined build
+
+- The graphics behaviours we measured on a real PS3 are now in the combined build, each one checked as it went in.
+- For the CPU's floating-point maths, more than 119,000 measurements taken on a real console match the combined build exactly.
+- Testing whether the combined build gets further into the game.
+
 ## 2026-10-13 5:42 AM CDT — Pulling all our fixes into one build
 
 - Combining all our improvements, plus the best of the wider PS3 recompilation community, into a single build. Each change goes in one at a time and must compile and pass its tests before the next.

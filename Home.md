@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-13 5:42 AM CDT
+Last updated: 2026-10-13 6:24 AM CDT
+
+## 2026-10-13 6:24 AM CDT — Our real-console measurements now check the combined build
+
+- The graphics behaviours we measured on a real PS3 are now in the combined build, each one checked as it went in.
+- For the CPU's floating-point maths, more than 119,000 measurements taken on a real console match the combined build exactly.
+- Testing whether the combined build gets further into the game.
 
 ## 2026-10-13 5:42 AM CDT — Pulling all our fixes into one build
 
@@ -43,11 +49,6 @@ Last updated: 2026-10-13 5:42 AM CDT
 
 - Fire and smoke effects in the opening now blend the way they do on a real PS3, instead of breaking into jagged blobs.
 - The hardware measurement database picked up the latest console runs that had been missing.
-
-## 2026-10-13 12:16 AM CDT — Startup gets further: the game reaches its menu and story intro
-
-- A rebuilt piece of the PS3's background job system now gets the game past its title screen, through the menu and into the opening story, in both test runs. The older path got stuck right after pressing START.
-- The next stop is just after the story intro begins. We're digging into that now.
 
 ## Explore
 
