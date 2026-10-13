@@ -20,7 +20,11 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-12 6:56 PM CDT
+Last updated: 2026-10-12 11:05 PM CDT
+
+## 2026-10-12 11:05 PM CDT — Twelve more startup functions proven
+
+- Twelve more of the game's startup functions are now proven correct against the original, with a new way of testing functions that need carefully sized inputs. Eight code updates landed today.
 
 ## 2026-10-12 6:56 PM CDT — Our renderer now draws the game's opening scene
 
@@ -39,10 +43,6 @@ Last updated: 2026-10-12 6:56 PM CDT
 
 - The real console answered dozens more graphics questions (stencil and half-float blending), and our renderer is being lined up with them.
 - Correction: the smoke-ring fix described this morning is written but not yet in the renderer build; it's being landed now.
-
-## 2026-10-12 12:39 PM CDT — Real-PS3 module loading: cause found
-
-- Found why our own code modules won't load on a real PS3 running HEN: it only accepts modules signed the official way, which we don't do. We're moving our in-game hooks to a different, supported route.
 
 ## Explore
 
