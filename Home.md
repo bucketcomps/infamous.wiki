@@ -20,7 +20,12 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-12 11:05 PM CDT
+Last updated: 2026-10-13 12:16 AM CDT
+
+## 2026-10-13 12:16 AM CDT — Startup gets further: the game reaches its menu and story intro
+
+- A rebuilt piece of the PS3's background job system now gets the game past its title screen, through the menu and into the opening story, in both test runs. The older path got stuck right after pressing START.
+- The next stop is just after the story intro begins. We're digging into that now.
 
 ## 2026-10-12 11:05 PM CDT — Twelve more startup functions proven
 
@@ -38,11 +43,6 @@ Last updated: 2026-10-12 11:05 PM CDT
 
 - Pinned down exactly how the PS3's SPU computes two of its fast math estimates, matching every one of more than 160,000 hardware measurements. Our code already gets them right; we also found two small bugs in a popular emulator.
 - Correction: an earlier note said our SPU math disagreed with the hardware here. That came from a measuring mistake on our side.
-
-## 2026-10-12 12:51 PM CDT — More graphics answers from the real PS3
-
-- The real console answered dozens more graphics questions (stencil and half-float blending), and our renderer is being lined up with them.
-- Correction: the smoke-ring fix described this morning is written but not yet in the renderer build; it's being landed now.
 
 ## Explore
 

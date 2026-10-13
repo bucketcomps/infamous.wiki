@@ -2,6 +2,11 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-13 12:16 AM CDT — Startup gets further: the game reaches its menu and story intro
+
+- A rebuilt piece of the PS3's background job system now gets the game past its title screen, through the menu and into the opening story, in both test runs. The older path got stuck right after pressing START.
+- The next stop is just after the story intro begins. We're digging into that now.
+
 ## 2026-10-12 11:05 PM CDT — Twelve more startup functions proven
 
 - Twelve more of the game's startup functions are now proven correct against the original, with a new way of testing functions that need carefully sized inputs. Eight code updates landed today.
