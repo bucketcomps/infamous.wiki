@@ -20,7 +20,12 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-13 12:16 AM CDT
+Last updated: 2026-10-13 1:03 AM CDT
+
+## 2026-10-13 1:03 AM CDT — Eleven more startup functions locked in; fire and smoke look right; hardware database caught up
+
+- Fire and smoke effects in the opening now blend the way they do on a real PS3, instead of breaking into jagged blobs.
+- The hardware measurement database picked up the latest console runs that had been missing.
 
 ## 2026-10-13 12:16 AM CDT — Startup gets further: the game reaches its menu and story intro
 
@@ -38,11 +43,6 @@ Last updated: 2026-10-13 12:16 AM CDT
 ## 2026-10-12 1:57 PM CDT — Found a PS3 timing rule that likely explains a startup freeze
 
 - The real console showed exactly how its processors signal each other. This likely explains a freeze in our compiled build's startup, and a fix is in progress.
-
-## 2026-10-12 1:53 PM CDT — SPU math checked against the real PS3
-
-- Pinned down exactly how the PS3's SPU computes two of its fast math estimates, matching every one of more than 160,000 hardware measurements. Our code already gets them right; we also found two small bugs in a popular emulator.
-- Correction: an earlier note said our SPU math disagreed with the hardware here. That came from a measuring mistake on our side.
 
 ## Explore
 

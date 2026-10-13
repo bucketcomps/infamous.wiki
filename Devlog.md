@@ -2,6 +2,11 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-13 1:03 AM CDT — Eleven more startup functions locked in; fire and smoke look right; hardware database caught up
+
+- Fire and smoke effects in the opening now blend the way they do on a real PS3, instead of breaking into jagged blobs.
+- The hardware measurement database picked up the latest console runs that had been missing.
+
 ## 2026-10-13 12:16 AM CDT — Startup gets further: the game reaches its menu and story intro
 
 - A rebuilt piece of the PS3's background job system now gets the game past its title screen, through the menu and into the opening story, in both test runs. The older path got stuck right after pressing START.
