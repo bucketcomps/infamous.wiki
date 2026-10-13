@@ -20,7 +20,11 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-12 1:57 PM CDT
+Last updated: 2026-10-12 6:56 PM CDT
+
+## 2026-10-12 6:56 PM CDT — Our renderer now draws the game's opening scene
+
+- Our own renderer now draws Cole waking up after the blast, with the sun and shadows working, straight from our compiled build's graphics commands. Still being tuned (brightness/colour, 4K), but this is the real scene, drawn by us.
 
 ## 2026-10-12 1:57 PM CDT — Found a PS3 timing rule that likely explains a startup freeze
 
@@ -39,11 +43,6 @@ Last updated: 2026-10-12 1:57 PM CDT
 ## 2026-10-12 12:39 PM CDT — Real-PS3 module loading: cause found
 
 - Found why our own code modules won't load on a real PS3 running HEN: it only accepts modules signed the official way, which we don't do. We're moving our in-game hooks to a different, supported route.
-
-## 2026-10-12 12:28 PM CDT — Progress on loading our own code modules on a real PS3
-
-- Narrowed down why our own small code module won't load on real hardware: the console accepts modules from our app just fine, so the fix is on our side, in how the module file is built.
-- The renderer's saved frames now keep their true colors when shared.
 
 ## Explore
 
