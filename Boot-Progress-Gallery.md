@@ -74,3 +74,5 @@ Fences, asphalt, a rusty barrel and a character head now render. The sky, the di
 | 2026-10-08 | **Crater ground and ambient light restored** in our renderer ([after](images/port/crater-ground-restored-20261008.png), [before](images/port/crater-before-cube-20261008.png)). Still has a brown quarter-screen panel bug (#2337) | native port frame 5700, UNVERIFIED viewer, INFERRED cube-face rule |
 | 2026-10-08 | **Crater fully lit** ([frame](images/port/crater-full-light-20261008.png)); the brown panel from the earlier row was a renderer nondeterminism bug, now fixed (#2337, #2336) | native port frame 5700, UNVERIFIED viewer, INFERRED cube-face rule |
 | 2026-10-08 | **Crater in 4K (3840x2160) with the 4x textures** ([1080p](images/port/crater-4k-4x-20261008-1080p.jpg), [Cole 1:1](images/port/crater-4k-cole-crop-20261008.jpg)) | native port frame 5700, UNVERIFIED viewer, INFERRED cube-face rule, 4x pack (ENHANCED) |
+
+| 2026-10-14 | **First native gameplay** (owner release decc7be9): title → opening cutscene → crater gameplay → first powers | gallery |
