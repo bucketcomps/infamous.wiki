@@ -20,7 +20,12 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-13 6:24 AM CDT
+Last updated: 2026-10-18 10:39 AM CDT
+
+## 2026-10-18 10:39 AM CDT — A big LittleBigPlanet reference build, and a list of prototypes to work through
+
+- We found a LittleBigPlanet development build that still has its function names. It gives us real names for hundreds of LittleBigPlanet functions on the site.
+- We are keeping a checklist of more than 800 known PS3 prototype builds, to go through one by one and see what each can teach us.
 
 ## 2026-10-13 6:24 AM CDT — Our real-console measurements now check the combined build
 
@@ -44,11 +49,6 @@ Last updated: 2026-10-13 6:24 AM CDT
 - Checked every function in the game: all of it comes from the same open-source compiler we already use, so the whole game can in principle be rebuilt exactly.
 - Logged a real PS3 play session from the title screen into the opening missions. It already points at how the game moves from cutscenes into gameplay.
 - Catalogued the game's scripted moments (dialogue scenes, triggers, cutscenes, checkpoints) by their internal names.
-
-## 2026-10-13 1:03 AM CDT — Eleven more startup functions locked in; fire and smoke look right; hardware database caught up
-
-- Fire and smoke effects in the opening now blend the way they do on a real PS3, instead of breaking into jagged blobs.
-- The hardware measurement database picked up the latest console runs that had been missing.
 
 ## Explore
 

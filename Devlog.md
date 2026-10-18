@@ -2,6 +2,11 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-18 10:39 AM CDT — A big LittleBigPlanet reference build, and a list of prototypes to work through
+
+- We found a LittleBigPlanet development build that still has its function names. It gives us real names for hundreds of LittleBigPlanet functions on the site.
+- We are keeping a checklist of more than 800 known PS3 prototype builds, to go through one by one and see what each can teach us.
+
 ## 2026-10-13 6:24 AM CDT — Our real-console measurements now check the combined build
 
 - The graphics behaviours we measured on a real PS3 are now in the combined build, each one checked as it went in.
