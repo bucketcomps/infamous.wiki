@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-18 10:39 AM CDT
+Last updated: 2026-10-19 11:27 PM CDT
+
+## 2026-10-19 11:27 PM CDT — Live progress is now on our platform
+
+- Live progress for inFAMOUS, plus eight more PS3 games we have started on, is now on **decomp.deucebucket.com**. It shows how far along each game is and what our machines are working on right now, updated as the work happens.
+- The platform is a closed workbench. Anyone can look at the progress; accounts are invite-only for now.
+- Questions and chat: our [Discord](https://discord.gg/SJjcX5Yfuy).
 
 ## 2026-10-18 10:39 AM CDT — A big LittleBigPlanet reference build, and a list of prototypes to work through
 
@@ -43,12 +49,6 @@ Last updated: 2026-10-18 10:39 AM CDT
 - Set up a first launchable install of our native build. It shows the opening logos and reaches the title in its logic, but the 3D scenes don't reach the window yet. That's being wired up now.
 - Started a full integration pass so every fix found so far ends up in one build.
 - Pulling in the latest improvements from the wider PS3 recompilation community.
-
-## 2026-10-13 3:50 AM CDT — Confirmed the whole game is built with one open compiler; learned a lot from a real-console play session
-
-- Checked every function in the game: all of it comes from the same open-source compiler we already use, so the whole game can in principle be rebuilt exactly.
-- Logged a real PS3 play session from the title screen into the opening missions. It already points at how the game moves from cutscenes into gameplay.
-- Catalogued the game's scripted moments (dialogue scenes, triggers, cutscenes, checkpoints) by their internal names.
 
 ## Explore
 

@@ -2,6 +2,12 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-19 11:27 PM CDT — Live progress is now on our platform
+
+- Live progress for inFAMOUS, plus eight more PS3 games we have started on, is now on **decomp.deucebucket.com**. It shows how far along each game is and what our machines are working on right now, updated as the work happens.
+- The platform is a closed workbench. Anyone can look at the progress; accounts are invite-only for now.
+- Questions and chat: our [Discord](https://discord.gg/SJjcX5Yfuy).
+
 ## 2026-10-18 10:39 AM CDT — A big LittleBigPlanet reference build, and a list of prototypes to work through
 
 - We found a LittleBigPlanet development build that still has its function names. It gives us real names for hundreds of LittleBigPlanet functions on the site.
