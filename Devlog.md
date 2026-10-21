@@ -2,6 +2,14 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-21 2:10 PM CDT — Platform catches up: helpers get paid, functions get names
+
+- Anyone donating spare computer time in their browser now has every try sent in and counted, and verified work pays out in the site's points. Work done before this went live was credited after the fact.
+- Finished functions now get real names where the evidence is strong enough, each with a plain-language note on how the name was chosen.
+- Members can now see each other's names on the live dashboard (guests still just watch).
+- The site paces itself: when many helpers send in work, it checks and banks that work first, and prepares new work when things quiet down.
+- We also caught the site briefly celebrating work its own checker later rejected — nothing was paid out, and a fix is in the works.
+
 ## 2026-10-19 11:27 PM CDT — Live progress is now on our platform
 
 - Live progress for inFAMOUS, plus eight more PS3 games we have started on, is now on **decomp.deucebucket.com**. It shows how far along each game is and what our machines are working on right now, updated as the work happens.

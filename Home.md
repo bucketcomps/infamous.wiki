@@ -20,7 +20,15 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-19 11:27 PM CDT
+Last updated: 2026-10-21 2:10 PM CDT
+
+## 2026-10-21 2:10 PM CDT — Platform catches up: helpers get paid, functions get names
+
+- Anyone donating spare computer time in their browser now has every try sent in and counted, and verified work pays out in the site's points. Work done before this went live was credited after the fact.
+- Finished functions now get real names where the evidence is strong enough, each with a plain-language note on how the name was chosen.
+- Members can now see each other's names on the live dashboard (guests still just watch).
+- The site paces itself: when many helpers send in work, it checks and banks that work first, and prepares new work when things quiet down.
+- We also caught the site briefly celebrating work its own checker later rejected — nothing was paid out, and a fix is in the works.
 
 ## 2026-10-19 11:27 PM CDT — Live progress is now on our platform
 
@@ -43,12 +51,6 @@ Last updated: 2026-10-19 11:27 PM CDT
 
 - Combining all our improvements, plus the best of the wider PS3 recompilation community, into a single build. Each change goes in one at a time and must compile and pass its tests before the next.
 - The first combined build is up and running.
-
-## 2026-10-13 4:51 AM CDT — First runnable install of our native build, and a full clean-up pass
-
-- Set up a first launchable install of our native build. It shows the opening logos and reaches the title in its logic, but the 3D scenes don't reach the window yet. That's being wired up now.
-- Started a full integration pass so every fix found so far ends up in one build.
-- Pulling in the latest improvements from the wider PS3 recompilation community.
 
 ## Explore
 
