@@ -20,14 +20,7 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-21 12:00 PM CDT
-
-## 2026-10-21 12:00 PM CDT — Platform catches up: helpers get paid, functions get names
-
-- Anyone donating spare computer time in their browser now has every try sent in and counted, and verified work pays out in the site's points. Work that was done before this went live was credited after the fact.
-- Finished functions now get real names where the evidence is strong enough, each with a plain-language note on how the name was chosen.
-- The site now paces itself: when many helpers are sending in work, it spends its own effort checking and banking that work first, and goes back to preparing new work when things quiet down.
-- Live progress remains on **decomp.deucebucket.com**; accounts are invite-only for now.
+Last updated: 2026-10-19 11:27 PM CDT
 
 ## 2026-10-19 11:27 PM CDT — Live progress is now on our platform
 
