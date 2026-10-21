@@ -20,13 +20,7 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-21 8:35 AM CDT
-
-## 2026-10-21 8:35 AM CDT — Browser helpers now earn credit, and matched functions start getting real names
-
-- Donating CPU in your browser now pays: verified time and verified tries earn drops, with server spot-checks keeping it honest. Nothing your tab computes is thrown away anymore.
-- Matched functions are starting to receive evidence-backed names, each with a plain-language note explaining the proof behind the name.
-- Our live dashboard keeps its exact numbers; the public counter moves when a function is proven, not before.
+Last updated: 2026-10-19 11:27 PM CDT
 
 ## 2026-10-19 11:27 PM CDT — Live progress is now on our platform
 
