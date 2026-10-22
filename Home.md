@@ -20,7 +20,12 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-21 2:10 PM CDT
+Last updated: 2026-10-21 4:40 PM CDT
+
+## 2026-10-21 4:40 PM CDT — New games get checked automatically
+
+- When a new game is added, the platform now verifies on its own which real compiler built it: it samples the game's own functions, recompiles them, and compares against the retail game byte-for-byte before opening that game up for helpers. First up is a game a member reported as stalled.
+- Fixed a hiccup where the site briefly stopped handing out fresh work even though helpers were connected and waiting.
 
 ## 2026-10-21 2:10 PM CDT — Platform catches up: helpers get paid, functions get names
 
@@ -46,11 +51,6 @@ Last updated: 2026-10-21 2:10 PM CDT
 - The graphics behaviours we measured on a real PS3 are now in the combined build, each one checked as it went in.
 - For the CPU's floating-point maths, more than 119,000 measurements taken on a real console match the combined build exactly.
 - Testing whether the combined build gets further into the game.
-
-## 2026-10-13 5:42 AM CDT — Pulling all our fixes into one build
-
-- Combining all our improvements, plus the best of the wider PS3 recompilation community, into a single build. Each change goes in one at a time and must compile and pass its tests before the next.
-- The first combined build is up and running.
 
 ## Explore
 

@@ -2,6 +2,11 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-21 4:40 PM CDT — New games get checked automatically
+
+- When a new game is added, the platform now verifies on its own which real compiler built it: it samples the game's own functions, recompiles them, and compares against the retail game byte-for-byte before opening that game up for helpers. First up is a game a member reported as stalled.
+- Fixed a hiccup where the site briefly stopped handing out fresh work even though helpers were connected and waiting.
+
 ## 2026-10-21 2:10 PM CDT — Platform catches up: helpers get paid, functions get names
 
 - Anyone donating spare computer time in their browser now has every try sent in and counted, and verified work pays out in the site's points. Work done before this went live was credited after the fact.
