@@ -20,7 +20,12 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-21 4:40 PM CDT
+Last updated: 2026-10-21 9:35 PM CDT
+
+## 2026-10-21 9:35 PM CDT — Queue moves faster, seven more games open
+
+- Fixed a slowdown where some games were re-checked from scratch every cycle and never offered work. They now hand out jobs right away.
+- Seven more games passed their automated compiler check and are open for helpers, including the one a member reported as stuck.
 
 ## 2026-10-21 4:40 PM CDT — New games get checked automatically
 
@@ -45,12 +50,6 @@ Last updated: 2026-10-21 4:40 PM CDT
 
 - We found a LittleBigPlanet development build that still has its function names. It gives us real names for hundreds of LittleBigPlanet functions on the site.
 - We are keeping a checklist of more than 800 known PS3 prototype builds, to go through one by one and see what each can teach us.
-
-## 2026-10-13 6:24 AM CDT — Our real-console measurements now check the combined build
-
-- The graphics behaviours we measured on a real PS3 are now in the combined build, each one checked as it went in.
-- For the CPU's floating-point maths, more than 119,000 measurements taken on a real console match the combined build exactly.
-- Testing whether the combined build gets further into the game.
 
 ## Explore
 

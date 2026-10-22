@@ -2,6 +2,11 @@
 
 Entries start on 2026-10-01, when the current counting rules took effect. Earlier numbers used a looser, since-corrected method and are not comparable.
 
+## 2026-10-21 9:35 PM CDT — Queue moves faster, seven more games open
+
+- Fixed a slowdown where some games were re-checked from scratch every cycle and never offered work. They now hand out jobs right away.
+- Seven more games passed their automated compiler check and are open for helpers, including the one a member reported as stuck.
+
 ## 2026-10-21 4:40 PM CDT — New games get checked automatically
 
 - When a new game is added, the platform now verifies on its own which real compiler built it: it samples the game's own functions, recompiles them, and compares against the retail game byte-for-byte before opening that game up for helpers. First up is a game a member reported as stalled.
