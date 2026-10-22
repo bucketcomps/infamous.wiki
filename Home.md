@@ -20,7 +20,13 @@ Screenshots document progress only.
 
 [Join the community on Discord](https://discord.gg/SJjcX5Yfuy)
 
-Last updated: 2026-10-21 9:35 PM CDT
+Last updated: 2026-10-22 7:00 AM CDT
+
+## 2026-10-22 7:00 AM CDT — Smoother job flow, and an honest bug report
+
+- Fixed the pause that sometimes stopped the site from offering fresh work while helpers waited.
+- A dedicated helper machine joined the fleet (it works for the site itself and never appears on member leaderboards).
+- Found a bug where in-browser helpers' finished work wasn't reaching the site for checking. Fixing it is the top priority; affected helpers will be credited once work flows correctly.
 
 ## 2026-10-21 9:35 PM CDT — Queue moves faster, seven more games open
 
@@ -45,11 +51,6 @@ Last updated: 2026-10-21 9:35 PM CDT
 - Live progress for inFAMOUS, plus eight more PS3 games we have started on, is now on **decomp.deucebucket.com**. It shows how far along each game is and what our machines are working on right now, updated as the work happens.
 - The platform is a closed workbench. Anyone can look at the progress; accounts are invite-only for now.
 - Questions and chat: our [Discord](https://discord.gg/SJjcX5Yfuy).
-
-## 2026-10-18 10:39 AM CDT — A big LittleBigPlanet reference build, and a list of prototypes to work through
-
-- We found a LittleBigPlanet development build that still has its function names. It gives us real names for hundreds of LittleBigPlanet functions on the site.
-- We are keeping a checklist of more than 800 known PS3 prototype builds, to go through one by one and see what each can teach us.
 
 ## Explore
 
